@@ -35,7 +35,7 @@ with sync_playwright() as p:
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
     E(pg,"()=>{const K=window.__k2;K.S.night=3;K.S.mort=2;K.joinComp('kirien');K.joinComp('ibre');K.joinComp('barg');K.S.party='kirien';K.grantBase()}");okpop(pg)
     E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{pit:1,manor:1,mr:3,eda:1,acad:1,fac:1,mg:1,mgh:'hide',rev:1,revd:1,a2:6,h2:5,orx:{kasimir:1,ibre:1},mgt:{kasimir:1,ibre:1},rvt:{kasimir:1,ibre:1},loc:'base'});K.S.vis.academy=1;K.render()}")
-    base="()=>{const K=window.__k2;Object.assign(K.S,{a3:1,a3h:1,h2:6,abel:'i',amn:null,rq:3,rqId:'oswin',taken:null,hq:3,hald:2,c3:4,r3a:1,r3b:1,route:null,end:null,loc:'base',party:'kirien',rom:'kirien',sex:'f',magp:3,rvt:{kirien:1,ibre:1},mgt:{kirien:1,ibre:1},aff:Object.assign(K.S.aff,{kirien:40,ibre:40})});K.render()}"
+    base="()=>{const K=window.__k2;Object.assign(K.S,{a3:1,a3h:1,h2:6,abel:'i',amn:null,rq:3,rqId:'oswin',taken:null,hdq:5,hald:2,c3:4,r3a:1,r3b:1,route:null,end:null,loc:'base',party:'kirien',rom:'kirien',sex:'f',magp:3,rvt:{kirien:1,ibre:1},mgt:{kirien:1,ibre:1},aff:Object.assign(K.S.aff,{kirien:40,ibre:40})});K.render()}"
     E(pg,base)
     pg.click('button[data-c=c3r]');choose(pg,'목자의 길');choose(pg,'이 길로 간다');choose(pg,'자리에 앉는다')
     t=pg.inner_text('#ov');assert '일곱 의자' in t;choose(pg,'찻잔을 든다')

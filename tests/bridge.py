@@ -31,7 +31,7 @@ with sync_playwright() as p:
     choose(pg,'빵을 나눠 먹는다');okpop(pg);assert E(pg,"window.__k2.S.idM")==1
     go(pg,'church');assert pg.locator('.M button[data-c=h2abel]').count()==1
     # 2막 끝 → 다리
-    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{h2:6,a3:1,a3h:1,amn:'oswin',taken:null,rqId:null,rq:0,hq:1,hald:0});K.render()}")
+    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{h2:6,a3:1,a3h:1,amn:'oswin',taken:null,rqId:null,rq:0,hdq:1,hald:0});K.render()}")
     go(pg,'base');assert pg.locator('.M button[data-c=rq0]').count()==0,'잊은 사람은 다리 뒤'
     assert '바뀐 공고' in pg.inner_text('.goalc')
     go(pg,'street');pg.click('.M button[data-c=br1]');assert '돌아오는 형제를 환영함' in pg.inner_text('#ov');choose(pg,'공고를 뗀다');okpop(pg)

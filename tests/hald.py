@@ -24,13 +24,22 @@ with sync_playwright() as p:
     assert pg.locator('button[data-c=hald]').count()==1
     pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '겨울 시대' in t and '키리엔' in t;oil=E(pg,"window.__k2.S.inv.oil||0")
     a0=E(pg,"window.__k2.S.aff.kirien");choose(pg,'불은 있어야 해');assert '기름 두 병' in pg.inner_text('#ov');choose(pg,'회랑을 나선다')
-    s=E(pg,"window.__k2.S");assert s['hq']==1 and s['hald']==1 and s['inv']['oil']==oil+2 and s['aff']['kirien']==a0-1
+    s=E(pg,"window.__k2.S");assert s['hdq']==1 and s['hald']==1 and s['inv']['oil']==oil+2 and s['aff']['kirien']==a0-1
     assert pg.locator('button[data-c=hald]').count()==0
-    E(pg,"()=>{const K=window.__k2;K.S.a2=4;K.render()}");pg.click('button[data-c=hald]');assert '먼저 등을 돌렸습니다' in pg.inner_text('#ov');choose(pg,'그 벗이 누군데');choose(pg,'회랑을 나선다')
-    assert E(pg,"window.__k2.S.hq")==2 and E(pg,"window.__k2.S.hald")==1
+    E(pg,"()=>{const K=window.__k2;K.S.a2=5;K.render()}");pg.click('button[data-c=hald]');assert '먼저 등을 돌렸습니다' in pg.inner_text('#ov');choose(pg,'그 벗이 누군데');choose(pg,'회랑을 나선다')
+    assert E(pg,"window.__k2.S.hdq")==2 and E(pg,"window.__k2.S.hald")==1
     assert pg.locator('button[data-c=hald]').count()==0
-    E(pg,"()=>{const K=window.__k2;K.S.h2=3;K.S.amn='oswin';K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '오스윈 일은 미안합니다' in t and '병에 담아' in t;choose(pg,'믿어 볼게');choose(pg,'회랑을 나선다')
-    s=E(pg,"window.__k2.S");assert s['hq']==3 and s['hald']==2;assert pg.locator('button[data-c=hald]').count()==0
+    E(pg,"()=>{const K=window.__k2;K.S.h2=1;K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '쫓는 것도 나고' in t;choose(pg,'고마워');choose(pg,'회랑을 나선다')
+    assert E(pg,"window.__k2.S.hdq")==3 and E(pg,"window.__k2.S.hald")==2
+    E(pg,"()=>{const K=window.__k2;K.S.h2=3;K.render()}");assert pg.locator('button[data-c=hald]').count()==0,'구호소의 노래 뒤에'
+    E(pg,"()=>{const K=window.__k2;K.S.idM=1;K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '백 사람' in t and '마르테' in t;choose(pg,'사람은 셈이 아니야');assert '똑같은 목소리' in pg.inner_text('#ov');choose(pg,'회랑을 나선다')
+    assert E(pg,"window.__k2.S.hdq")==4 and E(pg,"window.__k2.S.hald")==1
+    E(pg,"()=>{const K=window.__k2;K.S.h2=4;K.render()}");assert pg.locator('button[data-c=hald]').count()==0
+    E(pg,"()=>{const K=window.__k2;K.S.h2=5;K.S.amn='oswin';K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '오스윈 일은 미안합니다' in t and '병에 담아' in t;choose(pg,'믿어 볼게');choose(pg,'회랑을 나선다')
+    s=E(pg,"window.__k2.S");assert s['hdq']==5 and s['hald']==2;assert pg.locator('button[data-c=hald]').count()==0
+    E(pg,"()=>{const K=window.__k2;K.S.hdq=0;K.S.a2=4;K.S.loc='barracks';K.render()}");assert pg.locator('button[data-c=a2e]').count()==0
+    E(pg,"()=>{const K=window.__k2;K.S.hdq=1;K.render()}");assert pg.locator('button[data-c=a2e]').count()==1
+    E(pg,"()=>{const K=window.__k2;K.S.hdq=5;K.S.a2=6;K.render()}")
     print('hald ok')
     E(pg,"()=>{const K=window.__k2;K.joinComp('kasimir');Object.assign(K.S,{loc:'base',party:'kirien',amn:'kasimir',rev:1,rvt:{kirien:1,ibre:1},mgt:{kirien:1,ibre:1},aev:{kirien:99,ibre:99},chd:{kirien:9,ibre:9},iq:5});K.S.aff.kasimir=90;K.S.aff.kirien=0;K.render()}")
     assert E(pg,"window.__k2.talkSub?window.__k2.talkSub('kasimir'):'x'") in ('이야기를 나눈다','x')
