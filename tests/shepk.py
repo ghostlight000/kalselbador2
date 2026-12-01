@@ -42,7 +42,7 @@ with sync_playwright() as p:
     pg.goto(url);pg.wait_for_timeout(200)
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
     E(pg,"()=>{const K=window.__k2;K.S.night=3;K.S.mort=2;K.joinComp('kirien');K.joinComp('ibre');K.joinComp('kasimir');K.S.party='ibre';K.grantBase()}");okpop(pg)
-    st="()=>{const K=window.__k2;Object.assign(K.S,{pit:1,manor:1,mr:3,eda:1,acad:1,fac:1,mg:1,rev:1,revd:1,a2:6,h2:6,a3:1,a3h:1,abel:'i',amn:null,rq:3,rqId:'kirien',taken:null,hdq:5,e2:5,hc:1,c3:4,r3a:1,r3b:1,route:'shep',end:null,hg:1,sh:3,shc:null,shW:1,shC:1,shI:1,shWk:3,shA:1,shU:1,shR:1,shO:1,shCt:1,shGf:1,shAl:1,rom:null,loc:'base',party:'ibre',hald:%d,bd:6,bm:{1:1,2:2,3:2,4:2,5:1,6:2},shRm:0,zqe:'name',rvt:{kirien:1,ibre:1,kasimir:1},mgt:{kirien:1,ibre:1,kasimir:1},orx:{kasimir:1,ibre:1}});K.S.vis.stairs=1;K.S.vis.church=1;K.render()}"
+    st="()=>{const K=window.__k2;Object.assign(K.S,{pit:1,manor:1,mr:3,eda:1,acad:1,fac:1,mg:1,rev:1,revd:1,a2:6,h2:6,a3:1,a3h:1,abel:'i',amn:null,rq:3,rqId:'kirien',taken:null,hdq:5,e2:5,hc:1,c3:4,r3a:1,r3b:1,route:'shep',end:null,hg:1,sh:3,shc:null,shW:1,shC:1,shI:1,shWk:3,shA:1,shU:1,shR:1,shO:1,shCt:1,shGf:1,shAl:1,shE1:1,idE:1,shBl:'spare',shTh:2,shMt:'give',rom:null,loc:'base',party:'ibre',hald:%d,bd:6,bm:{1:1,2:2,3:2,4:2,5:1,6:2},shRm:0,zqe:'name',rvt:{kirien:1,ibre:1,kasimir:1},mgt:{kirien:1,ibre:1,kasimir:1},orx:{kasimir:1,ibre:1}});K.S.vis.stairs=1;K.S.vis.church=1;K.render()}"
     # 1) 신뢰가 모자라면 셋째 고름이 흐리다
     E(pg,st%1)
     go(pg,'church','ibre');pg.click('.M button[data-c=shx]');choose(pg,'그대로 둔다');choose(pg,'자리를 뜬다')
@@ -66,5 +66,8 @@ with sync_playwright() as p:
     skipcine(pg);t=pg.inner_text('#ov');assert '둘째 의자' in t and '이제 같이 세자' in t and '다른 대답을 여러 번' in t,t;choose(pg,'이야기를 덮는다')
     assert E(pg,"window.__k2.S.end")=='shepK'
     pg.click('button[data-c=tab][data-a=story]');pg.wait_for_timeout(150);t=pg.inner_text('.M');assert '베렌의 병' in t and '7/7' in t and '떠나던 밤' in t,t[:400]
+    E(pg,"()=>{const K=window.__k2;K.S.hp=999;K.S.bstory='shbl';K.startBattle('fight','squad')}");pg.wait_for_function('window.__k2.G.on');pg.click('#bov .btn.pri');pg.wait_for_timeout(100)
+    E(pg,"()=>{const G=window.__k2.G;G.fhp=G.fmax=9999}");E(pg,"window.__k2.bact('atk')");pg.wait_for_timeout(1500)
+    lg=pg.inner_text('#bov') if False else pg.inner_text('body');assert '이데른 —' in lg and '흰 불이 적을' not in lg,lg[-400:]
     b.close()
 print('errors',errs);assert not errs;print('ALL OK')

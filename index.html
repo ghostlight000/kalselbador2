@@ -287,6 +287,19 @@ input[type=range]{width:100%;accent-color:var(--a)}
 
 /* ===== 시작 연출 (1편 엔딩 슬라이드 방식) ===== */
 #pv{display:none}#pv.on{display:block}
+/* 회상(베렌의 병): 세피아 빛 바랜 기억 — 가장자리가 어둡고 필름 결이 떨린다 (v101) */
+#pv.sepia .eo{background:radial-gradient(ellipse at 50% 45%,#6b5338 0%,#45331f 42%,#1c130a 100%);color:#efdfbf;overflow:hidden}
+#pv.sepia .eo::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(12,7,2,.82) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .75  0 0 0 .14 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:sflk 2.4s steps(3) infinite}
+#pv.sepia .eo::after{content:'';position:absolute;top:0;bottom:0;left:23%;width:1px;background:rgba(255,236,200,.12);pointer-events:none;animation:sscr 7s linear infinite}
+#pv.sepia .ei{position:relative;z-index:1}
+#pv.sepia .eh{color:#d4ad72;letter-spacing:.35em}
+#pv.sepia .el{animation-name:smem;text-shadow:0 0 8px rgba(255,214,150,.18)}
+#pv.sepia .el .m{color:#c2a47a}
+#pv.sepia .eo>div:last-child,#pv.sepia .eo small{color:#a88a62}
+@keyframes smem{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+@keyframes sflk{0%{opacity:.92}50%{opacity:1}100%{opacity:.86}}
+@keyframes sscr{0%{left:23%;opacity:0}10%{opacity:1}60%{left:71%;opacity:.6}100%{left:88%;opacity:0}}
+body.mem #ov .pcard{filter:sepia(.7) saturate(.85) brightness(.97)}
 .eo{position:fixed;inset:0;z-index:80;background:#07090c;color:#d3dae4;display:flex;align-items:center;justify-content:center;padding:30px 24px;cursor:pointer}
 .ei{max-width:600px;text-align:center}
 .el,.eh{text-wrap:balance}
@@ -393,7 +406,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v100';
+const K='kalsel2',VER='v101';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -954,9 +967,9 @@ function proSlides(){
 }
 let PV=null;
 function prologue(){PV={i:0,s:proSlides()};proShow()}
-function cine(slides,cb,btn){PV={i:0,s:slides,cb,btn};proShow()}
+function cine(slides,cb,btn,o){PV={i:0,s:slides,cb,btn,sepia:!!(o&&o.sepia)};proShow()}
 function proShow(){
-  const el=$('#pv'),sl=PV.s[PV.i],last=PV.i===PV.s.length-1,st=sl.c==='fin'?900:400,gap=1300;
+  const el=$('#pv');el.classList.toggle('sepia',!!PV.sepia);const sl=PV.s[PV.i],last=PV.i===PV.s.length-1,st=sl.c==='fin'?900:400,gap=1300;
   PV.t=Date.now();PV.d=st+sl.L.length*gap+400;(PV.kt||[]).forEach(clearTimeout);PV.kt=[];
   sl.L.forEach((x,j)=>{if(x.includes('문을 거칠게 두드린다'))PV.kt.push(setTimeout(()=>{if(PV)knock()},st+j*gap+150))});
   el.innerHTML=`<div class="eo ${sl.c||''}" data-pv="next"><div class="ei">${sl.h?`<p class="eh">${sl.h}</p>`:''}${sl.L.map((x,j)=>`<p class="el${sl.c==='fin'?' ek':''}" style="animation-delay:${st+j*gap}ms">${x}</p>`).join('')}
@@ -3116,7 +3129,7 @@ const CHASES={
 const CHHINT={kirien:['이쪽 냄새가 깨끗해. 사람 냄새가 없어.',1],eno:['이쪽 물이 우리 편이에요.',1],barg:['바람 아래로 가라. 놈들은 코가 없다.',1],ibre:['제가 길을 막겠습니다. 저쪽으로.',1],kasimir:['어두운 쪽입니다. 저는 밤길에 익숙하지요.',1],oswin:['불빛을 피하십시오. 당신 쪽으로 기웁니다.',1]};
 const chT=()=>CFG.diff===0?7:CFG.diff===2?4:5.5;
 function chStart(id){const C=CHASES[id];CHS={id,i:0,d:C.d0,tok:0,log:[]};TAON=true;save();chNode()}
-function chNode(){const C=CHASES[CHS.id],N=C.nodes[CHS.i];CHS.tok++;const tok=CHS.tok,gauge=`<div class="chg"><span class="m">쫓는 자와의 거리</span><div class="bar"><i style="width:${CHS.d/C.max*100}%"></i></div></div>`;
+function chNode(){const C=CHASES[CHS.id],N=C.nodes[CHS.i];CHS.tok++;const tok=CHS.tok,gauge=`<div class="chg"><span class="m">${C.lbl||'쫓는 자와의 거리'}</span><div class="bar"><i style="width:${CHS.d/C.max*100}%"></i></div></div>`;
   if(N.q){CHS.q0=Date.now()+60;ev(N.h,`<p>${N.p}</p>${gauge}<div class="chq"><div class="chr" style="animation-duration:1.2s"></div><div class="chc"></div></div><p class="m">고리가 가운데 원에 닿는 순간 누른다. (Space 또는 F)</p>`,[['피한다',()=>chQ(tok)]]);
     setTimeout(()=>{if(CHS&&CHS.tok===tok&&EV0)chQ(tok,1)},2200);return}
   const ord=N.o.map((o,i)=>i).sort(()=>Math.random()-.5),hint=CHHINT[S.party]&&Math.random()<.6?CHHINT[S.party][0]:'';
@@ -3127,9 +3140,9 @@ function chNode(){const C=CHASES[CHS.id],N=C.nodes[CHS.i];CHS.tok++;const tok=CH
 function chQ(tok,late){if(!CHS||CHS.tok!==tok)return;const e=Date.now()-CHS.q0,ok=!late&&Math.abs(e-1200)<=DF().d*1.3;chRes(ok?1:-1,ok?'몸을 낮춘다. 바람이 머리 위를 스친다.':'발목에 걸린다. 겨우 빠져나오지만 거리가 좁혀졌다.',ok?0:6)}
 function chPick(tok,i){if(!CHS||CHS.tok!==tok)return;const N=CHASES[CHS.id].nodes[CHS.i];if(i<0){chRes(-1,'머뭇거리는 사이 발소리가 가까워진다.',0);return}const v=N.o[i][2];chRes(v,v>0?'뒤에서 발소리가 멀어진다.':v<-1?'등불이 일제히 나를 가리킨다. 호루라기가 울린다.':'막다른 곳이다. 되돌아 나온다.',0)}
 function chRes(v,t,hurt){const C=CHASES[CHS.id];CHS.tok++;CHS.d=Math.max(0,Math.min(C.max,CHS.d+v));if(hurt)S.hp=Math.max(1,S.hp-hurt);CHS.log.push(v>0);
-  if(CHS.d<=0){const id=CHS.id;CHS=null;TAON=false;ev('따라잡혔다',`<p>${t}</p><p>회색 옷들이 앞뒤를 막는다. 향로 사슬이 돈다.</p>`,[['맞선다',()=>{S.bstory=CHASES[id].win.replace(/W$/,'');save();startBattle('fight',CHASES[id].lose)}]],1);return}
+  if(CHS.d<=0){const id=CHS.id,K=CHASES[id];CHS=null;TAON=false;ev(K.loseH||'따라잡혔다',`<p>${t}</p><p>${K.loseT||'회색 옷들이 앞뒤를 막는다. 향로 사슬이 돈다.'}</p>`,[[K.loseB||'맞선다',()=>{S.bstory=K.loseS||K.win.replace(/W$/,'');save();startBattle('fight',K.lose,K.losePack||undefined)}]],1);return}
   CHS.i++;if(CHS.i>=C.nodes.length){const id=CHS.id,good=CHS.log.filter(Boolean).length;CHS=null;TAON=false;SCENE[C.win](good);return}
-  ev(C.nodes[CHS.i-1].h,`<p>${t}</p><div class="chg"><span class="m">쫓는 자와의 거리</span><div class="bar"><i style="width:${CHS.d/C.max*100}%"></i></div></div>`,[['계속 달린다',()=>chNode()]],1)}
+  ev(C.nodes[CHS.i-1].h,`<p>${t}</p><div class="chg"><span class="m">${C.lbl||'쫓는 자와의 거리'}</span><div class="bar"><i style="width:${CHS.d/C.max*100}%"></i></div></div>`,[['계속 달린다',()=>chNode()]],1)}
 document.addEventListener('keydown',e=>{if(!CHS||!EV0||!EV0.ta)return;const N=CHASES[CHS.id].nodes[CHS.i];if(N&&N.q&&(e.code==='Space'||e.code==='KeyF')){e.preventDefault();const tok=CHS.tok;EV0=null;chQ(tok)}});
 const chImg=()=>CHS?`<img class="taim" src="${SIMG[CHASES[CHS.id].bg]}" alt="">`:null;
 
@@ -3969,7 +3982,7 @@ const easyB=B=>{if(!easyOn())return B;const o=B.slice(0,2).map(b=>Object.assign(
 function enemyTurn(){
   if(!G.on)return;
   if($('#sov').classList.contains('on')){G.cur=G.next;G.paused='enemy';return}
-  if(G.kind==='fight'&&(bcomp()||hGuest())&&!G.cDone){G.cDone=true;G.st='wait';brender();if(bcomp())compAct();if(hGuest())haldAct();if(checkEnd())return;const g=G;setTimeout(()=>{if(G===g&&G.on&&!checkEnd())maybePhase(enemyTurn)},750);return}
+  if(G.kind==='fight'&&(bcomp()||hGuest()||(typeof idG==='function'&&idG()))&&!G.cDone){G.cDone=true;G.st='wait';brender();if(bcomp())compAct();if(hGuest()&&S.bstory!=='shbl')haldAct();if(typeof idG==='function'&&idG())idernAct();if(checkEnd())return;const g=G;setTimeout(()=>{if(G===g&&G.on&&!checkEnd())maybePhase(enemyTurn)},750);return}
   if(pkOn()&&!G.atkQ){pkQueue();bbars();brender()}
   if(G.brk>0){G.brk=0;G.st='wait';G.beats=[];bjudge('무너져 있다','dodge');blog(bfoe().n+'이(가) 무너진 채 일어나지 못한다.');brender();setTimeout(()=>{if(G.on)pkNext(playerTurn)},800);return}
   if(G.shmax&&G.sh===0){G.sh=G.shmax;blog(bfoe().n+'이(가) 다시 자세를 잡는다. 실드가 차올랐다.');bbars()}
@@ -4563,7 +4576,7 @@ function endShow(k,lead){const E=ENDS[k],g=E.g?1:0;S.end=k;jr(`엔딩 「${E.n}�
   sl.push({h:'',L:[E.n,'<span class="esub">엔딩</span>'],c:'fin'});
   cine(sl,sum,'이야기를 덮는다')}
 const routeStep=s=>typeof lnDue==='function'&&lnDue(s)?['마지막 밤','갈 곳이 하나 남았다. 그 전에 저택에서 모두와 밤을 보내자.','base']:routeStep0(s);
-const routeStep0=s=>{if(s.route==='shep'&&typeof shNext==='function'){const k=shNext(s);const T={robe:['흰 옷을 입다','할데온이 대성당에서 흰 옷 한 벌을 내민다.','church'],sh1:['교단 안쪽','할데온과 함께 정화자 숙소에 간다.','barracks'],conf:['고해소의 하루','할데온 곁에서 고해를 받는다.','confess'],idq:['이데른의 질문','숙소 뒤뜰에서 이데른이 기다린다.','barracks'],walk:['할데온과 걷는 날',`할데온과 구역을 걷는다. 부두·학술원·하칸골·변두리·가스등 거리·시계탑 광장 가운데 셋. (${s.shWk||0}/3)`,null],sh2:['언덕의 헌금','은방울 언덕 꼭대기 저택에서 가문들이 기억을 바친다.','silver'],acad:['학술원과의 거래','학술원장이 할데온과 표본실을 두고 흥정한다.','academy'],ulrik:['형제단 토벌','정화자들과 지하 예배실로 내려간다.','chapel'],winter:['겨울의 기록','회랑 할데온의 방에 표지 없는 장부가 있다.','church'],oppose:['동료들의 반대','저택에서 동료들이 기다린다.','base'],sh3:['불 앞에서 쉬는 일','일곱째 밤을 사흘 앞두고 할데온이 옛 불 앞에서 쉬자고 한다.','stairs'],bottle:['베렌의 병',`할데온이 병 하나를 내민다. 어디서든 마실 수 있다. (${s.bd||0}/7)`,null],cart:['멈춘 마차','부두 회색 마차 마구간에 할데온과 간다.','docks'],gift:['할데온의 선물','할데온이 저택에 동료들 몫의 선물을 가져온다.','base'],alley:['꺼진 등의 골목','하칸골 노 하나가 멈췄다. 가스등 거리 뒷골목이 어둡다.','street'],room:['기다린 방','회랑 위층 끝에 할데온이 그대로 둔 방이 있다.','church'],romw:['흰 옷을 벗어',(s.rom?cn(s.rom):'')+'이(가) 저택에서 기다린다.','base'],b1:s.shc==='turn'?['흰 옷 사제들 모으기','구호소 뒷방에 이데른이 사제들을 모은다.','church']:s.shc==='keep'?['의자를 비우는 밤','옛 불의 방에서 헌금 병을 거둔다.','stairs']:['일곱 의자 채우기','옛 불의 방에 헌금 병을 놓는다.','stairs'],b2:s.shc==='turn'?['숙소 장악','정화자 숙소를 되찾는다.','barracks']:s.shc==='keep'?['이름을 부르는 축일','이름 바치기 축일. 할데온 옆 발코니.','church']:['마지막 축일','이름 바치기 축일. 할데온 옆 발코니.','church'],sh4:s.shc==='turn'?['흰 옷의 문','대성당 아래 계단으로 간다.','stairs']:s.shc==='keep'?['일곱째 밤','몸은 주지 않는다. 대성당 아래 계단으로 간다.','stairs']:['일곱째 밤','일곱 의자가 찬다. 대성당 아래 계단으로 간다.','stairs']}[k];if(T)return [T[0],T[1],T[2],['sh1','sh2','sh3','sh4','shx','shwalk','shbot']]}
+const routeStep0=s=>{if(s.route==='shep'&&typeof shNext==='function'){const k=shNext(s);const T={robe:['흰 옷을 입다','할데온이 대성당에서 흰 옷 한 벌을 내민다.','church'],sh1:['교단 안쪽','할데온과 함께 정화자 숙소에 간다.','barracks'],conf:['고해소의 하루','할데온 곁에서 고해를 받는다.','confess'],idq:['이데른의 질문','숙소 뒤뜰에서 이데른이 기다린다.','barracks'],walk:['할데온과 걷는 날',`할데온과 구역을 걷는다. 부두·학술원·하칸골·변두리·가스등 거리·시계탑 광장 가운데 셋. (${s.shWk||0}/3)`,null],sh2:['언덕의 헌금','은방울 언덕 꼭대기 저택에서 가문들이 기억을 바친다.','silver'],acad:['학술원과의 거래','학술원장이 할데온과 표본실을 두고 흥정한다.','academy'],ulrik:['형제단 토벌','정화자들과 지하 예배실로 내려간다.','chapel'],winter:['겨울의 기록','회랑 할데온의 방에 표지 없는 장부가 있다.','church'],oppose:['동료들의 반대','저택에서 동료들이 기다린다.','base'],sh3:['불 앞에서 쉬는 일','일곱째 밤을 사흘 앞두고 할데온이 옛 불 앞에서 쉬자고 한다.','stairs'],esc:['그림자 호위','이데른이 대성당 계단에서 기다린다.','church'],blade:['흰 옷의 칼','고해소를 나서는 밤.','confess'],theft:['도둑맞은 병','회랑 위층 창이 깨졌다. 다섯째 병이 없다.','church'],marte:['마르테의 병','할데온이 구호소 앞에서 이데른에게 병 하나를 건넨다.','church'],bottle:['베렌의 병',`할데온이 병 하나를 내민다. 어디서든 마실 수 있다. (${s.bd||0}/7)`,null],cart:['멈춘 마차','부두 회색 마차 마구간에 할데온과 간다.','docks'],gift:['할데온의 선물','할데온이 저택에 동료들 몫의 선물을 가져온다.','base'],alley:['꺼진 등의 골목','하칸골 노 하나가 멈췄다. 가스등 거리 뒷골목이 어둡다.','street'],room:['기다린 방','회랑 위층 끝에 할데온이 그대로 둔 방이 있다.','church'],romw:['흰 옷을 벗어',(s.rom?cn(s.rom):'')+'이(가) 저택에서 기다린다.','base'],b1:s.shc==='turn'?['흰 옷 사제들 모으기','구호소 뒷방에 이데른이 사제들을 모은다.','church']:s.shc==='keep'?['의자를 비우는 밤','옛 불의 방에서 헌금 병을 거둔다.','stairs']:['일곱 의자 채우기','옛 불의 방에 헌금 병을 놓는다.','stairs'],b2:s.shc==='turn'?['숙소 장악','정화자 숙소를 되찾는다.','barracks']:s.shc==='keep'?['이름을 부르는 축일','이름 바치기 축일. 할데온 옆 발코니.','church']:['마지막 축일','이름 바치기 축일. 할데온 옆 발코니.','church'],sh4:s.shc==='turn'?['흰 옷의 문','대성당 아래 계단으로 간다.','stairs']:s.shc==='keep'?['일곱째 밤','몸은 주지 않는다. 대성당 아래 계단으로 간다.','stairs']:['일곱째 밤','일곱 의자가 찬다. 대성당 아래 계단으로 간다.','stairs']}[k];if(T)return [T[0],T[1],T[2],['sh1','sh2','sh3','sh4','shx','shwalk','shbot']]}
   if(s.route==='shep'){const q=s.sh||0;return q<=1?['교단 안쪽','할데온과 함께 정화자 숙소에 간다. 회색 옷들이 기다린다.','barracks',['sh1']]:q===2?['언덕의 헌금','은방울 언덕 꼭대기 저택에서 가문들이 기억을 바친다. 할데온과 함께 간다.','silver',['sh2']]:q===3?['불 앞에서 쉬는 일','일곱째 밤을 사흘 앞두고 할데온이 옛 불 앞에서 쉬자고 한다.','stairs',['sh3']]:s.shc==='turn'?['흰 옷의 문','이데른이 흰 옷 사제들 쪽 문을 안다. 대성당 아래 계단으로 간다.','stairs',['sh4']]:['일곱째 밤','일곱 의자가 찬다. 대성당 아래 계단으로 간다.','stairs',['sh4']]}
   if(s.route==='ret'&&typeof rtNext==='function'){const k=rtNext(s),L=k&&RTL[k];if(L)return [L[3],L[4],L[0],['rt1','rt2','rt3','rt4','rtx']]}
   if(s.route==='ret'){const q=s.rt||0;return q<=1?['빈 이마','지하 예배실에서 울릭이 기다린다. 이마에 첫 줄을 긋는다.','chapel',['rt1']]:q===2?['천막촌의 노래','천막촌 끝에 이름을 부르는 노래가 있다.','outskirts',['rt2']]:q===3?['불 앞의 거울','대성당 아래 계단. 불 속의 목소리가 기다린다.','stairs',['rt3']]:['불로 된 사람','불이 사람 모양으로 일어섰다. 대성당 아래 계단.','stairs',['rt4']]}
@@ -4626,7 +4639,7 @@ Object.assign(SCENE,{
 Object.assign(CMD,{htalk:()=>{if(!S.act&&hGuest())SCENE.htalk()},sh1:()=>{if(!S.act&&S.route==='shep'&&S.sh===1)SCENE.sh1()},sh2:()=>{if(!S.act&&S.route==='shep'&&S.sh===2)SCENE.sh2()},sh3:()=>{if(!S.act&&S.route==='shep'&&S.sh===3)SCENE.sh3()},sh4:()=>{if(!S.act&&S.route==='shep'&&S.sh===4&&!S.end)SCENE.sh4()}});
 
 /* ===== 4막 목자의 길 확장 (v071, 사용자: 갈래 하나가 1~2막 메인보다 크게) — 단계 순서 shNext(): 흰 옷을 입다 → 회색 옷의 경례 → 고해소의 하루 → 이데른의 질문 → 할데온과 걷는 날(구역 셋) → 언덕의 헌금 → 학술원과의 거래 → 형제단 토벌 → 겨울의 기록 → 동료들의 반대 → 불 앞에서 쉬는 일 → (따른다) 일곱 의자 채우기 · 마지막 축일 / (등을 돌린다) 흰 옷 사제들 모으기 · 숙소 장악 → 마지막 ===== */
-const SHORD=[['bottle',s=>typeof bDue==='function'&&bDue(s)],['robe',s=>!s.shW],['sh1',s=>s.sh===1],['cart',s=>(s.sh||0)>=2&&(s.sh||0)<4&&!s.shCt],['conf',s=>!s.shC],['idq',s=>!s.shI],['walk',s=>(s.shWk||0)<3],['sh2',s=>s.sh===2],['gift',s=>s.sh===3&&!s.shGf],['acad',s=>!s.shA],['alley',s=>s.sh===3&&!s.shAl],['ulrik',s=>!s.shU],['winter',s=>!s.shR],['room',s=>s.sh===3&&!s.shRm],['oppose',s=>!s.shO],['romw',s=>s.sh===3&&!s.shRw&&typeof romW==='function'&&!!romW(s)],['sh3',s=>s.sh===3],['b1',s=>s.sh===4&&!s.shB1],['b2',s=>s.sh===4&&!s.shB2],['sh4',s=>s.sh===4&&!s.end]];
+const SHORD=[['bottle',s=>typeof bDue==='function'&&bDue(s)],['robe',s=>!s.shW],['esc',s=>(s.sh||0)<4&&!s.shE1],['sh1',s=>s.sh===1],['cart',s=>(s.sh||0)>=2&&(s.sh||0)<4&&!s.shCt],['conf',s=>!s.shC],['blade',s=>(s.sh||0)<4&&!s.shBl],['idq',s=>!s.shI],['walk',s=>(s.shWk||0)<3],['sh2',s=>s.sh===2],['gift',s=>s.sh===3&&!s.shGf],['theft',s=>s.sh===3&&s.shTh!==2],['acad',s=>!s.shA],['alley',s=>s.sh===3&&!s.shAl],['ulrik',s=>!s.shU],['winter',s=>!s.shR],['marte',s=>s.sh===3&&!s.shMt],['room',s=>s.sh===3&&!s.shRm],['oppose',s=>!s.shO],['romw',s=>s.sh===3&&!s.shRw&&typeof romW==='function'&&!!romW(s)],['sh3',s=>s.sh===3],['b1',s=>s.sh===4&&!s.shB1],['b2',s=>s.sh===4&&!s.shB2],['sh4',s=>s.sh===4&&!s.end]];
 const shNext=(s=S)=>{if(s.route!=='shep'||!s.sh)return null;const r=SHORD.find(([k,f])=>f(s));return r?r[0]:null};
 const HWALK={docks:'<p>부두 끝 첫 가스등 아래. 할데온이 등 기둥에 손을 댄다.</p><p>할데온 — “이 등을 축복하던 날 그대가 옆에 있었습니다. 등이 켜지자 그대가 말했습니다. 겨울이 끝났다고. 그날은 셈도 그렇게 나왔습니다.”</p><p class="m">부두 아이들이 흰 옷을 보고 길을 비킨다. 그중 하나가 피트와 같은 갈고리를 들었다.</p>',
  academy:'<p>깨진 돔 아래. 할데온이 바닥의 분필 원을 내려다본다.</p><p>할데온 — “그대는 여기서 학생들에게 말을 가르쳤습니다. 주문이 아니라 말을. 주문은 이미 묻은 뒤였습니다.”</p><p>할데온 — “학생 하나가 물었습니다. 선생님은 왜 마법을 묻으셨나요. 그대는 대답하지 않았습니다. 그 대답은 아직 제게도 오지 않았습니다.”</p>',
@@ -4637,7 +4650,7 @@ const HWALK={docks:'<p>부두 끝 첫 가스등 아래. 할데온이 등 기둥�
 const SHOPP={kirien:()=>'그 사람 옆에서 웃는 너 보기 싫어. 흰 옷 입은 날 너한테서 냄새가 하나도 안 났어. 그 사람처럼.',oswin:()=>S.oqe==='burn'?'장부를 태운 제가 할 말은 아니지만… 저 사람의 셈은 두 장입니다. 우리는 늘 둘째 장에 있어요.':'기록을 지우는 사람 곁에 서 계시는군요. 적어 둡니다. 당신이 어디 서 있었는지.',barg:()=>S.bqe==='bound'?'…베렌이 저 사람 옆에 서는 건 처음 본다. 예전엔 등을 돌렸다고 했지. 이번엔 안 돌리냐.':'흰 옷이 안 어울린다. 네 등에 칼 꽂을 놈이 앞에서 웃고 있다.',kasimir:()=>'대담하군요. 적의 찻잔으로 차를 마시다니. 저는 그런 쪽이 좋습니다. 다만 마지막 잔은 확인하십시오.',ibre:()=>'저 사람은 아이들 이름을 맨 뒤로 보낸다고 했습니다. 무색들 이름은 어디로 보내는지 아무도 묻지 않았습니다.',eno:()=>'그 사람 곁에 있으면 당신 안이 말라 가요. 벌써 조금 말랐어요. 손이 차가워요.'};
 const SHGO={kirien:'변두리 엄마 천막에 있을게',eno:'물길에 내려가 있을게요',oswin:'학술원 꼭대기 열람실에 있겠습니다',barg:'운하 다리에 있겠다'};
 const shStepAct=(busy)=>{const k=shNext();if(!k)return null;if(k==='bottle'){const n=(S.bd||0)+1;return B('shbot',`베렌의 병 ${['①','②','③','④','⑤','⑥','⑦'][n-1]}`,{sub:`✦ 할데온이 병을 내민다 — ${BOTTLE[n-1].t}`,dis:busy})}
-  const L={robe:['church','흰 옷을 입다','✦ 할데온이 옷 한 벌을 든다'],cart:['docks','멈춘 마차','✦ 회색 마차 마구간'],gift:['base','할데온의 선물','✦ 할데온이 저택 문을 두드린다'],alley:['street','꺼진 등의 골목','✦ 노 하나가 멈춘 밤'],room:['church','기다린 방','✦ 회랑 위층 끝 방'],romw:['base','흰 옷을 벗어','✦ '+(S.rom?cn(S.rom):'')+'이(가) 기다린다'],conf:['confess','고해소의 하루','✦ 창 너머 사람들이 기다린다'],idq:['barracks','이데른의 질문','✦ 숙소 뒤뜰'],acad:['academy','학술원과의 거래','✦ 원장이 장부를 편다'],ulrik:['chapel','형제단 토벌','✦ 정화자들과 함께 내려간다'],winter:['church','겨울의 기록','✦ 회랑의 작은 방'],oppose:['base','동료들의 반대','✦ 거실이 조용하다'],b1:[S.shc==='turn'?'church':'stairs',S.shc==='turn'?'흰 옷 사제들 모으기':S.shc==='keep'?'의자를 비우는 밤':'일곱 의자 채우기','✦ 일곱째 밤이 다가온다'],b2:[S.shc==='turn'?'barracks':'church',S.shc==='turn'?'숙소 장악':S.shc==='keep'?'이름을 부르는 축일':'마지막 축일','✦ 일곱째 밤 전날']}[k];
+  const L={robe:['church','흰 옷을 입다','✦ 할데온이 옷 한 벌을 든다'],cart:['docks','멈춘 마차','✦ 회색 마차 마구간'],esc:['church','그림자 호위','✦ 세 걸음 뒤의 회색 옷'],blade:['confess','흰 옷의 칼','✦ 고해소 뒤뜰의 등이 꺼졌다'],theft:['church','도둑맞은 병','✦ 회랑 위층이 소란하다'],marte:['church','마르테의 병','✦ 구호소 앞'],gift:['base','할데온의 선물','✦ 할데온이 저택 문을 두드린다'],alley:['street','꺼진 등의 골목','✦ 노 하나가 멈춘 밤'],room:['church','기다린 방','✦ 회랑 위층 끝 방'],romw:['base','흰 옷을 벗어','✦ '+(S.rom?cn(S.rom):'')+'이(가) 기다린다'],conf:['confess','고해소의 하루','✦ 창 너머 사람들이 기다린다'],idq:['barracks','이데른의 질문','✦ 숙소 뒤뜰'],acad:['academy','학술원과의 거래','✦ 원장이 장부를 편다'],ulrik:['chapel','형제단 토벌','✦ 정화자들과 함께 내려간다'],winter:['church','겨울의 기록','✦ 회랑의 작은 방'],oppose:['base','동료들의 반대','✦ 거실이 조용하다'],b1:[S.shc==='turn'?'church':'stairs',S.shc==='turn'?'흰 옷 사제들 모으기':S.shc==='keep'?'의자를 비우는 밤':'일곱 의자 채우기','✦ 일곱째 밤이 다가온다'],b2:[S.shc==='turn'?'barracks':'church',S.shc==='turn'?'숙소 장악':S.shc==='keep'?'이름을 부르는 축일':'마지막 축일','✦ 일곱째 밤 전날']}[k];
   if(k==='walk'){if(HWALK[S.loc]&&!(S.shWkL||[]).includes(S.loc))return B('shwalk','할데온과 걷는다',{sub:`✦ 할데온이 이 구역의 옛일을 안다 (${(S.shWk||0)+1}/3)`,dis:busy});return null}
   if(L&&S.loc===L[0])return B('shx',L[1],{sub:L[2],dis:busy});return null};
 const shPick=(n,fn)=>()=>{fn&&fn();save();ev(n.h,n.t,[[n.b||'자리를 뜬다',null]],1)};
@@ -4784,10 +4797,10 @@ const HTALKB=[['내가 지어 준 이름',['끝까지 타는 것. 이름이 생�
 Object.assign(ENDS,{shepK:{n:'둘째 의자',g:0}});
 Object.assign(SCENE,{
  shbot:()=>{const n=(S.bd||0)+1,b=BOTTLE[n-1];if(!b)return;
-  ev(`베렌의 병 — ${b.t}`,hln(b.pre),[['병을 마신다',()=>cine(b.S.map((L,i)=>({h:i?'':`${['①','②','③','④','⑤','⑥','⑦'][n-1]} ${b.t}`,L})),()=>SCENE.shbotQ(n),'그 순간으로')]],1)},
- shbotQ:n=>{const b=BOTTLE[n-1];ev(`베렌의 병 — ${b.t}`,`<p class="m">${b.q}</p>`,[[b.a[0],()=>SCENE.shbotE(n,1)],[b.a[1],()=>SCENE.shbotE(n,2)]])},
- shbotE:(n,k)=>{const b=BOTTLE[n-1];S.bd=n;(S.bm=S.bm||{})[n]=k;jr(b.jr);save();
-  ev(`베렌의 병 — ${b.t}`,hl2(k===1?b.th:b.nw)+'<p class="m">눈을 뜬다. 빈 병이 손 안에서 식어 간다. 할데온이 곁에 있다.</p>'+hln(k===1?b.p1:b.p2),[['빈 병을 돌려준다',null]],1)},
+  ev(`베렌의 병 — ${b.t}`,hln(b.pre),[['병을 마신다',()=>cine(b.S.map((L,i)=>({h:i?'':`${['①','②','③','④','⑤','⑥','⑦'][n-1]} ${b.t}`,L})),()=>SCENE.shbotQ(n),'그 순간으로',{sepia:1})]],1)},
+ shbotQ:n=>{const b=BOTTLE[n-1];document.body.classList.add('mem');ev(`베렌의 병 — ${b.t}`,`<p class="m">${b.q}</p>`,[[b.a[0],()=>SCENE.shbotE(n,1)],[b.a[1],()=>SCENE.shbotE(n,2)]])},
+ shbotE:(n,k)=>{const b=BOTTLE[n-1];document.body.classList.remove('mem');S.bd=n;(S.bm=S.bm||{})[n]=k;jr(b.jr);save();
+  ev(`베렌의 병 — ${b.t}`,hl2(k===1?b.th:b.nw)+'<p class="m">눈을 뜬다. 빈 병이 손 안에서 식어 간다. 할데온이 곁에 있다.</p>'+hln(k===1?b.p1:b.p2)+(S.idE&&typeof IDBOT!=='undefined'?hl2([IDBOT[n-1]].map(x=>x.replace(/ \*/,'|*')).join('|').split('|')):''),[['빈 병을 돌려준다',null]],1)},
  sx_cart:()=>{const id=S.rqId&&S.rqId!=='pit'&&S.comps.includes(S.rqId)&&!(S.left||{})[S.rqId]?S.rqId:null;
   ev('회색 마차 마구간','<p>부두 일곱 번 창고 옆 회색 마차 마구간. 검은 말들이 김을 뿜는다. 마부들이 자루를 싣다가 흰 옷을 보고 손을 멈춘다.</p><p class="m">할데온이 마구간 문 앞에 선다. 흰 끈을 꺼내 문고리에 감고 매듭을 하나씩 묶는다. 일곱.</p>'+hln(['그대 숨들을 데려가는 바퀴는 오늘로 멈춥니다.','덜어 내는 일은 고해소에서만 합니다. 스스로 걸어온 숨에게서만. 그대가 예전에 정한 대로.'])+(id?`<p>${cn(id)} — “${SHCART[id]}”</p>`:S.rqId==='pit'?'<p class="m">피트가 이 소식을 들으면 갈고리를 내던지고 울 것이다.</p>':'')+'<p class="m">마부 하나가 자루를 내려놓는다. 자루 속에서 누군가 기침을 한다. 할데온이 직접 자루 끈을 푼다.</p>',
    [['마구간 문을 오래 본다',()=>{S.shCt=1;jr('할데온이 회색 마차 마구간 문에 일곱 매듭을 묶었다. 내 사람들을 데려가는 바퀴는 오늘로 멈춘다고 했다.');save();render()}]],1)},
@@ -4805,18 +4818,57 @@ Object.assign(SCENE,{
   seq(r,T,R.L,h=>tev(r,T,h,[['흰 옷을 벗는다',()=>{S.shRw=1;aff(r,3);S.hald=(S.hald||0)-1;jr(`${josa(cn(r),'이','가')} 흰 옷을 벗어 달라고 했다. 그날 밤 흰 옷을 벗었다.`);save();tev(r,T,tln(r,R.off),[['곁에 있는다',null]])}],
    ['벗지 않는다',()=>{S.shRw=2;aff(r,-3);jr(`${josa(cn(r),'이','가')} 흰 옷을 벗어 달라고 했다. 벗지 않았다.`);save();tev(r,T,tln(r,R.keep),[['자리를 뜬다',null]])}]]))},
  shConf:()=>{const n=S.bd||0;
-  ev('불 앞의 고백','<p class="m">이데른이 대답을 기다리는데 문이 열린다. 할데온이 나온다. 이데른의 손이 칼자루로 간다. 할데온은 그쪽을 보지 않는다.</p>'+hln(['들으셨군요. 숨기지 않겠습니다.','불 속의 그대만 저를 기억했습니다. 여기 선 그대는 제 이름을 몰랐습니다.'].concat(n>=7?['병 일곱을 다 드렸으니 이제는 아시겠지요. 그 일곱이 제게 남은 그대의 전부였습니다.']:[],['몸을 돌려드리면 그대는 다시 온전해집니다. 우리 같은 것은 반쪽으로 오래 있을 수 없습니다. 이름이 반쪽이면 반만 불립니다. 저는 그 온전한 그대를 기다렸습니다.','잘못된 셈이라는 것도 압니다. 그대가 가르친 셈으로 셌으니까요.']))+'<p>이데른 — “…목자여. 그 말을 믿으라는 겁니까.”</p>'+hln(['믿지 않아도 됩니다, 이데른. 이분이 정합니다. 처음부터 그랬습니다.']),
+  ev('불 앞의 고백','<p class="m">이데른이 대답을 기다리는데 문이 열린다. 할데온이 나온다. 이데른의 손이 칼자루로 간다. 할데온은 그쪽을 보지 않는다.</p>'+hln(['들으셨군요. 숨기지 않겠습니다.','불 속의 그대만 저를 기억했습니다. 여기 선 그대는 제 이름을 몰랐습니다.'].concat(n>=7?['병 일곱을 다 드렸으니 이제는 아시겠지요. 그 일곱이 제게 남은 그대의 전부였습니다.']:[],['몸을 돌려드리면 그대는 다시 온전해집니다. 우리 같은 것은 반쪽으로 오래 있을 수 없습니다. 이름이 반쪽이면 반만 불립니다. 저는 그 온전한 그대를 기다렸습니다.','잘못된 셈이라는 것도 압니다. 그대가 가르친 셈으로 셌으니까요.']))+(S.shMt==='give'?'<p>이데른 — “어머니가 오늘 아침 내 숨을 셌습니다. …목자여. 그 셈으로는 이분을 불에 넣을 수 없습니다.”</p>':S.shMt==='keep'?'<p>이데른 — “저는 아직 어머니의 두려움을 품에 넣고 다닙니다. 그 무게를 압니다. …목자여. 그 말을 믿으라는 겁니까.”</p>':'<p>이데른 — “…목자여. 그 말을 믿으라는 겁니까.”</p>')+hln(['믿지 않아도 됩니다, 이데른. 이분이 정합니다. 처음부터 그랬습니다.']),
    [['끝까지 따른다',()=>SCENE.sh3C('follow')],['이데른과 함께 등을 돌린다',()=>SCENE.sh3C('turn')]].concat(n>=7?[keepOK()?['기억은 내가 되찾아 올게. 몸은 안 줘',()=>SCENE.sh3C('keep')]:['기억은 내가 되찾아 올게. 몸은 안 줘<small>할데온이 아직 그 말을 믿지 못한다</small>',null,{dis:1}]]:[]))},
  shk_b1:()=>ev('옛 불의 방','<p>옛 불의 방. 일곱 의자 앞에 헌금 병이 놓여 있다. 이번에는 할데온이 병을 하나씩 거둔다.</p>'+hln(['의자를 채우는 것은 불 속의 그대를 위한 셈이었습니다. 이제는 필요 없습니다.'])+'<p class="m">꼬리표마다 주인 이름이 있다. 고해소의 짐꾼. 「아내가 떠난 밤」. 언덕 가문들의 병.</p>'+hln(['돌려줄 수 있는 것은 돌려줍니다. 이미 탄 것은 셈으로 남깁니다.'])+'<p class="m">불 속에서 내 목소리가 낮게 운다. “우리를 굶기는구나.”</p>',[['병을 함께 거둔다',()=>{S.shB1=1;jr('할데온과 일곱 의자 앞의 헌금 병을 거뒀다. 돌려줄 수 있는 것은 주인에게 돌려주기로 했다.');save();render()}]],1),
  shk_b2:()=>ev('대성당 발코니','<p>일곱째 밤 전날. 대성당 앞 광장에 이름 바치기 축일이 열린다. 할데온과 발코니에 선다.</p>'+hln(['한 말씀 하십시오. 이번에는 제가 무슨 말이 나올지 모릅니다. 처음입니다.']),
   [['“이름을 불러라”라고 말한다',shPick({h:'대성당 발코니',t:'<p class="m">광장이 조용해진다. 누군가 종이에 적은 이름을 소리 내어 읽는다. 하나둘 따라 부른다. 종이를 불에 던지는 사람이 없다.</p><p>할데온 — “…불이 굶습니다. 이상하게 춥지 않군요.”</p>'},()=>{S.shB2=1;S.shFq=1;jr('마지막 축일에 발코니에서 이름을 부르라고 말했다. 아무도 종이를 불에 던지지 않았다.')})],
    ['그의 이름부터 부른다',shPick({h:'대성당 발코니',t:'<p>“할데온.”</p><p class="m">광장 사람들이 무슨 일인지 모른 채 그 이름을 따라 부른다. 할데온. 할데온. 수천 개의 목소리로.</p><p class="m">할데온이 난간을 붙잡는다. 맥이 뛰지 않던 손이 떨린다.</p>'},()=>{S.shB2=1;S.shHn=1;jr('마지막 축일에 발코니에서 할데온의 이름을 불렀다. 광장이 그 이름을 따라 불렀다.')})]]),
- shk4:()=>ev('일곱째 밤','<p>일곱째 밤. 계단 입구를 이데른과 흰 옷 사제들이 지킨다. 맨발들이 멀리서 지켜본다. 울릭도 대검을 땅에 꽂고 기다린다.</p><p class="m">계단 끝 일곱째 문이 내 목소리에 열린다. 옛 불이 내 키보다 높이 일어선다.</p><p>불 속의 베렌 — “몸을 돌려다오. 돌려주어라. 첫째가 약속했다.”</p>'+hln(['약속을 깨겠습니다. 처음입니다. 그대 곁에 서겠습니다. 불이 제 손을 따르지 않을지도 모릅니다. 상관없습니다.']),
+ shk4:()=>ev('일곱째 밤','<p>일곱째 밤. 계단 입구를 이데른과 흰 옷 사제들이 지킨다. 맨발들이 멀리서 지켜본다. 울릭도 대검을 땅에 꽂고 기다린다.</p><p class="m">'+(S.shMt==='give'?'계단 맨 위에서 이데른이 문을 지킨다. 구호소에서 마르테가 그의 숨을 세며 기다린다고 했다.':'계단 맨 위에서 이데른이 문을 지킨다.')+' 계단 끝 일곱째 문이 내 목소리에 열린다. 옛 불이 내 키보다 높이 일어선다.</p><p>불 속의 베렌 — “몸을 돌려다오. 돌려주어라. 첫째가 약속했다.”</p>'+hln(['약속을 깨겠습니다. 처음입니다. 그대 곁에 서겠습니다. 불이 제 손을 따르지 않을지도 모릅니다. 상관없습니다.']),
   [['맞선다',()=>{S.bstory='shk';save();startBattle('fight','oldB')}],['물러난다',null]]),
  shkW:()=>{const now=bNow()>=4,B=isB();
   endShow('shepK','<p class="m">불 속의 베렌이 무릎을 꿇는다. 불로 된 무릎이다. 바닥의 재가 일어섰다가 다시 내려앉는다.</p><p>불 속의 베렌 — “우리는 베렌이다.”</p>'+(B?'<p>베렌 — “나도 베렌이야. 너보다 늦게 돌아온 베렌.”</p>':`<p>${esc(S.name)} — “나도 베렌이야. 그런데 내게는 이름이 하나 더 있어.”</p>`)+'<p class="m">병 일곱으로 돌아온 기억을 하나씩 불에 대고 부른다. 첫 불. 일곱 의자. 첫 셈. 아이의 첫눈. 첫 가스등. 붉은 병. 떠나던 밤.</p><p class="m">불은 먹지 않는다. 듣는다. 불린 이름은 다시 먹지 못한다. 세레인이 남긴 셈이다.</p><p>불 속의 베렌 — “우리는 온전해야 한다.”</p><p>'+(B?'베렌':esc(S.name))+' — “온전하다는 게 꼭 한 몸이란 뜻은 아니야. 이름은 부르는 쪽에도 있고 불리는 쪽에도 있어.”</p><p>불 속의 베렌 — “…그럼 우리는 둘인 채로 하나다. 부르는 쪽과 불리는 쪽. 우리는 잔다. 네가 다시 부를 때까지.”</p><p class="m">옛 불이 무릎 높이로 낮아진다. 꺼지지 않고 숨 쉬듯 느리게 탄다.</p><p class="m">할데온이 첫째 의자에서 내려온다. 둘째 의자 옆 바닥에 앉는다. 이백 번의 겨울 동안 처음으로 등을 기대지 않고.</p><p>할데온 — “셈이 맞지 않습니다. 처음으로 맞지 않습니다. 그런데 따뜻합니다.”</p>'+(now?'<p>할데온 — “그대는 그때와 다른 대답을 여러 번 하려 했습니다. 그 대답들로 이번 겨울을 세겠습니다.”</p>':'<p>할데온 — “그대는 그때와 같은 대답을 했습니다. 그러니 이번에는 제가 다른 대답을 하겠습니다. 기다리지 않겠습니다. 곁에 있겠습니다.”</p>')+(S.shLt?'<p class="m">품에서 편지를 꺼낸다. 「너는 셈을 잘하니까 내가 없는 겨울도 세어. 그리고」 그다음에 한 줄을 적는다. 「그리고 이제 같이 세자.」</p>':'')+'<p class="m">봄이 오기 전 가스등은 하나씩 줄어든다. 겨울이 오는 거리에는 흰 옷 둘이 찾아가 손으로 불을 일으킨다. 기억을 먹지 않는 불이다.</p><p class="m">죽음은 우리에게 닿지 않는다. 그래도 할데온은 처음으로 늙는 얼굴을 고른다. 손등에 주름이 진다. 그는 그 주름을 오래 들여다본다. 셈하지 않고.</p>')}
 });
 Object.assign(CMD,{shbot:()=>{if(!S.act&&bDue())SCENE.shbot()}});
+
+/* ===== v101 목자의 길 사건 넷 — 그림자 호위(shE1, 이데른이 세 걸음 뒤에서 따른다 S.idE) · 흰 옷의 칼(shBl spare/hald, 이데른이 곁에서 싸운다) · 도둑맞은 병(shTh 2, 형제단이 다섯째 병을 훔쳐 추격) · 마르테의 병(shMt give/keep) ===== */
+const IDBOT=['*이데른이 기둥에 기대 서서 빈 병을 본다. 무엇을 마셨는지 묻지 않는다.',
+ '이데른 — “의자가 일곱이라. 교리에는 첫째 의자 하나만 나온다.”',
+ '*「한 줌에 백」이라는 말에 이데른의 손이 칼자루로 간다. 고해소에서 날마다 듣던 셈이다.',
+ '이데른 — “…아이 것은 뺐다고. 그럼 어머니 것은 왜.” *그는 말을 끝맺지 않는다.',
+ '*이데른이 빈 병을 받아 불빛에 비춘다. 잔에 금이 가던 날을 그가 볼 수는 없다. 그래도 오래 본다.',
+ '이데른 — “붉은 물. 언덕의 노인들. 그대가 시작했고 목자께서 이으셨군.” *말에 원망이 없어서 더 차갑다.',
+ '*세 걸음 뒤에 서 있던 이데른이 한 걸음 다가온다. 처음이다.'];
+const idG=()=>typeof G!=='undefined'&&G&&G.kind==='fight'&&S.bstory==='shbl';
+function idernAct(){G.iT=(G.iT||0)+1;const d=Math.round(8+G.mhp*.06);G.fx.push({k:'parry',t:now(),r:Math.random()});SND.parry();dmgFoe(d,2);
+ blog(['이데른 — 제 부하의 칼을 칼등으로 쳐 낸다.','이데른 — “물러서라.” 칼끝이 향로 사슬을 끊는다.','이데른 — 내 등 쪽으로 들어온 칼을 대신 받는다.'][G.iT%3]+` ${d} 피해.`);bbars()}
+Object.assign(CHASES,{shth:{bg:'church',d0:3,max:5,lose:'pilgrim',lbl:'도둑의 흔적',loseH:'흔적을 잃었다',loseT:'재 냄새가 바람에 흩어진다. 천막촌까지 걸어가자 맨발들이 줄지어 길을 막는다. 순례자 둘이 향로를 든다.',loseB:'뚫고 지나간다',loseS:'shthL',losePack:['pilgrim'],nodes:[
+  {h:'회랑 위층 창',p:'창틀에 재 묻은 맨발 자국이 찍혀 있다. 아래 지붕 위로 그림자 하나가 달아난다. 품에 무언가를 안았다.',o:[['창밖 지붕으로 뛰어내린다','기와가 미끄럽다. 그림자와 같은 길이다.',1],['계단으로 내려가 길로 돈다','빠르지만 지붕이 보이지 않는다.',-1]]},
+  {h:'대성당 지붕',p:'석상 사이로 맨발이 사라진다. 바람에 재가 두 갈래로 흩어진다.',o:[['재가 짙은 쪽','맨발이 밟고 간 자리마다 재가 뭉쳐 있다.',1],['바람이 부는 쪽','재가 가볍게 흩어진다. 일부러 뿌린 것 같다.',-1]]},
+  {q:1,h:'향로',p:'도둑이 품에서 향로를 꺼내 뒤로 던진다. 재가 확 퍼진다.'},
+  {h:'가스등 거리 처마',p:'처마와 처마 사이가 멀다. 아래 골목에서 맨발들이 손을 흔든다. 길을 가리키는 척한다.',o:[['처마를 건너뛴다','발끝이 겨우 닿는다. 그림자가 바로 앞이다.',1],['골목으로 내려간다','맨발들이 길을 막고 엉뚱한 쪽을 가리킨다.',-2]]},
+  {h:'성벽 아래 배수구',p:'도둑이 성벽 밑 배수구로 몸을 던진다. 천막촌으로 이어지는 길이다.',o:[['배수구로 따라 들어간다','좁고 어둡다. 바로 앞에서 숨소리가 들린다.',1],['성문으로 돌아간다','멀다. 그사이 천막촌 사람들이 숨겨 줄 것이다.',-1]]}
+ ],win:'shThW'}});
+Object.assign(SCENE,{
+ sx_esc:()=>ev('대성당 계단','<p>흰 옷을 입고 대성당 계단을 내려선다. 회색 옷 하나가 세 걸음 뒤에 선다. 이데른이다. 향로는 들지 않았고 칼만 찼다.</p>'+hln(['이데른이 그대 곁을 지킵니다. 지키는 일과 지켜보는 일은 같은 일입니다. 둘 다 셈이 맞습니다.'])+'<p>이데른 — “목자의 명이다. 그대가 어디를 가든 세 걸음 뒤에 있겠다.”</p><p>이데른 — “수배서가 붙던 밤 나는 그대 냄새를 쫓아 지붕 셋을 넘었다. 오늘은 그 지붕 아래를 나란히 걷는군. 아니. 세 걸음 뒤에서.”</p>'+pline({kirien:'사냥꾼이 경호원이 됐네. 냄새는 그대로인데.',oswin:'어제의 추격자가 오늘의 호위라. 기록할 맛이 나는군요.',ibre:'저 사람 칼은 빠릅니다. 등 뒤에 두기 싫은 칼입니다.',kasimir:'저 젊은이 눈은 사냥감을 볼 때와 똑같습니다. 사냥감만 바뀌었지요.',barg:'…세 걸음 뒤는 내 자리다.',eno:'저 사람 안에서 누가 계속 숨을 세요. 아이 숨을.'}),
+  [['세 걸음 말고 옆에서 걸어',shPick({h:'대성당 계단',t:'<p>이데른 — “…명령에 없는 일이다.”</p><p class="m">그가 한 걸음 줄인다. 두 걸음 뒤. 그 이상은 다가오지 않는다.</p>'},()=>{S.shE1=1;S.idE=1;S.idT=(S.idT||0)+1;jr('이데른이 호위로 붙었다. 세 걸음 뒤에서 따르겠다는 걸 옆에서 걸으라고 했다. 두 걸음까지 다가왔다.')})],
+   ['뒤에서 지켜봐',shPick({h:'대성당 계단',t:'<p>이데른 — “그게 편하다. 사냥꾼은 뒤에 서는 법만 배웠다.”</p>'},()=>{S.shE1=1;S.idE=1;jr('이데른이 호위로 붙었다. 세 걸음 뒤에서 따른다.')})]]),
+ sx_blade:()=>ev('고해소 뒤뜰','<p>고해소에서 하루를 보내고 나오는 밤. 회랑 뒤뜰의 등이 모두 꺼져 있다. 회색 옷 넷이 길을 막는다. 젊은 얼굴들이고 향로 대신 칼을 들었다.</p><p>젊은 정화자 — “이단자가 흰 옷을 입었다. 목자께서 홀리셨다. 우리가 바로잡는다.”</p><p class="m">등 뒤에서 칼 뽑는 소리가 난다. 이데른이 내 앞으로 나선다.</p><p>이데른 — “물러서라, 레안. 네게 칼을 가르친 게 나다.”</p><p>레안 — “대장님도 홀리셨습니다. 이 사람을 쫓던 대장님은 어디 갔습니까.”</p><p>이데른 — “…여기 있다. 그래서 막는 거다.”</p><p class="m">회랑 창에 할데온의 그림자가 서 있다. 내려오지 않는다. 지켜보는 것도 셈인 모양이다.</p>',
+  [['이데른과 나란히 선다',()=>{S.bstory='shbl';save();startBattle('fight','squad')}],['물러난다',null]]),
+ shblW:()=>ev('고해소 뒤뜰','<p class="m">젊은 정화자들이 칼을 놓친다. 레안이 무릎을 꿇는다. 이데른이 칼끝을 그의 목에 댄다. 손이 흔들리지 않는다.</p><p>이데른 — “목자의 명으로는 처형이다. 내 명으로는….”</p><p class="m">이데른이 나를 본다. 처음으로 무언가를 나에게 묻는 눈이다.</p>',
+  [['살려 줘',shPick({h:'고해소 뒤뜰',t:'<p>이데른 — “…그대가 그렇게 말할 줄 알았다.”</p><p>이데른 — “레안. 성벽 밖으로 가라. 다시는 흰 옷을 입지 마라. 그 옷은 너를 지켜 주지 않는다.”</p><p class="m">레안이 비틀거리며 어둠 속으로 사라진다. 회랑 창의 그림자가 그제야 돌아선다.</p>'},()=>{S.shBl='spare';S.idT=(S.idT||0)+1;jr('고해소 뒤뜰에서 젊은 정화자들이 나를 쳤다. 이데른이 곁에서 막았다. 레안을 살려 보내라고 했다.')})],
+   ['목자에게 넘겨',shPick({h:'고해소 뒤뜰',t:'<p>이데른 — “…그러지.”</p><p class="m">이데른이 레안의 손을 묶는다. 다음 날 숙소 명부에서 레안의 이름이 지워진다. 이데른은 그날부터 다섯 걸음 뒤에 선다.</p>'},()=>{S.shBl='hald';S.hald=(S.hald||0)+1;jr('고해소 뒤뜰에서 젊은 정화자들이 나를 쳤다. 이데른이 곁에서 막았다. 레안을 목자에게 넘기라고 했다.')})]]),
+ sx_theft:()=>ev('회랑 위층','<p>회랑 위층이 소란하다. 흰 옷 사제가 계단을 뛰어 내려온다. “목자의 방 위층 창이 깨졌습니다!”</p><p class="m">할데온이 계단을 오른다. 선반에 남아 있던 병 셋 가운데 하나가 비었다. 깨진 창틀에 재 묻은 맨발 자국이 있다.</p>'+hln(['다섯째입니다. 그대가 아직 마시지 않은 것.','*할데온의 그림자가 처음으로 그보다 먼저 움직인다.','형제단입니다. 그들은 그대 기억을 불 속의 그대에게 바치려 합니다. 그 병이 불에 들어가면 다시는 꺼낼 수 없습니다.'])+(S.idE?'<p>이데른 — “지붕으로 갔다. 아직 멀리 못 갔다.”</p>':''),
+  [['창밖으로 쫓는다',()=>{save();chStart('shth')}],['나중에 쫓는다',null]]),
+ shThW:good=>ev('배수구 끝','<p class="m">배수구 끝에서 도둑의 옷자락을 붙잡는다. 이마에 재로 줄을 그은 젊은 맨발이다. 품에서 병이 떨어져 구른다. 깨지지 않는다.</p><p>젊은 맨발 — “그 기억은 불 속의 그분 것이다! 목자가 훔쳐 둔 거다. 돌려드리려던 거다!”</p><p class="m">맨발이 품에서 향로를 꺼내 휘두른다. 재가 눈앞을 가린다.</p>',[['맞선다',()=>{S.bstory='shth';save();startBattle('fight','pilgrim')}]],1),
+ shthW:()=>SCENE.shthE(),shthLW:()=>SCENE.shthE(),
+ shthE:()=>{S.shTh=2;jr('형제단이 회랑에서 다섯째 병을 훔쳤다. 천막촌까지 쫓아가 되찾았다. 울릭은 마셔 보면 돌아갈 곳을 알 거라고 했다.');save();
+  ev('천막촌 끝','<p class="m">병을 되찾는다. 천막 그늘에서 울릭이 걸어 나온다. 대검은 땅에 꽂아 둔 채다.</p><p>울릭 — “형제단은 훔치지 않는다. 저 아이가 성급했다. 가져가라.”</p><p>울릭 — “다만 마셔라. 마시고 나면 알 것이다. 그대가 돌아갈 곳이 목자의 찻잔 앞인지 불 앞인지.”</p>'+(S.idE?'<p>이데른 — “울릭.”</p><p>울릭 — “대장. 흰 옷 곁에 서 있군. 나는 맨발 곁에 섰고.”</p><p class="m">둘은 한참 서로를 본다. 한때 같은 숙소에서 같은 향로를 들던 사이다. 아무도 칼을 뽑지 않는다.</p>':''),[['병을 품에 넣는다',null]],1)},
+ sx_marte:()=>ev('구호소 앞','<p>구호소 앞. 마르테가 빵을 받고 있다. 오늘 이데른은 갑옷 없이 왔다. 할데온이 작은 병 하나를 이데른에게 건넨다.</p><p class="m">꼬리표에 「이 아이를 잃는 두려움 — 변두리, 서른 해 전」.</p>'+hln(['이것은 불에 넣지 않았습니다. 그대가 열두 살에 제게 온 날부터 따로 두었습니다.','돌려드리면 어머니는 그대를 알아볼 겁니다. 두려움도 함께 돌아옵니다. 서른 해 묵은 두려움입니다. 노인의 몸이 견딜지는 셈할 수 없습니다.'])+'<p class="m">이데른이 병을 쥔 채 오래 서 있다. 그러다 나를 돌아본다.</p><p>이데른 — “그대라면 어떻게 하겠나. …그대는 이름이라 했지. 병 속에서 들었다. 이름은 불러 주는 쪽인가 불리는 쪽인가.”</p>',
+  [['돌려 드려. 네 이름을 불러 주실 거야',shPick({h:'구호소 앞',t:'<p class="m">마르테가 병을 마신다. 손이 떨린다. 빵이 바닥에 떨어진다. 그녀가 이데른의 얼굴을 두 손으로 잡는다.</p><p>마르테 — “…이데른? 우리 이데른이니?”</p><p class="m">그리고 두려움이 한꺼번에 돌아온다. 마르테가 이데른의 손목을 붙잡고 숨을 센다. 하나. 둘. 셋. 서른 해 전 천막에서 세던 그대로.</p><p class="m">이데른이 무릎을 꿇는다. 갑옷이 없어서 무릎이 땅에 그대로 닿는다.</p><p>이데른 — “…예. 여기 있습니다. 숨 쉬고 있습니다.”</p>'},()=>{S.shMt='give';S.idT=(S.idT||0)+2;jr('구호소 앞에서 마르테가 서른 해 전 바친 두려움을 돌려받았다. 이데른을 알아보았다. 그리고 그의 숨을 세기 시작했다.')})],
+   ['두려움은 두고 가. 지금 그대로 행복하셔',shPick({h:'구호소 앞',t:'<p>이데른 — “…그렇군.”</p><p class="m">이데른이 병을 품에 넣는다. 마르테가 빵을 받고 고맙다고 한다. 우리 이데른도 회색 옷 양반만 하게 컸을 거라고.</p><p>이데른 — “이건 내가 갖고 있겠다. 언젠가 내가 대신 무서워할 수 있게.”</p>'},()=>{S.shMt='keep';S.hald=(S.hald||0)+1;jr('구호소 앞에서 마르테의 두려움을 돌려주지 않기로 했다. 이데른이 그 병을 품에 넣었다.')})]])
+});
+Object.assign(CMD,{});
 
 /* ===== 돌아오는 이의 길 (v067) — S.rt 1 빈 이마(지하 예배실, 기억을 태운다 + 학술원 수거인) → 2 천막촌의 노래(막아서는 바르그 또는 정화자) → 3 불 앞의 거울(두 번째 갈림 S.rtc give/stand) → 엔딩 「베렌」/「지금의 이름」
    기억을 태울수록(S.rburn) 싸움에서 주는 피해가 10%씩 늘고 그 동료와 나눈 밤 하나가 하얗게 빈다(호감 −6). 오스윈과 바르그(맹세를 베렌에게 묶지 않았다면)는 호감 70 미만이면 함께 나서지 않는다 ===== */
