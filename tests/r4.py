@@ -41,7 +41,7 @@ with sync_playwright() as p:
             else:choose(pg,pick)
             t=pg.inner_text('#ov');assert want in t,(key,t[-300:]);choose(pg,'자리를 뜬다')
         r4=E(pg,'window.__k2.S.r4');assert len(r4)==5,r4
-    run('shep',"{shW:1,shC:1,shI:1,shWk:1,shA:1}",[('church','choir','원래는','할데온'),('barracks','deser','성벽 밖','접힌 회색 옷'),('silver','hconf','서명한 이름을','이름을'),('church','garden','씨앗을','꼬투리'),('church','hcup','금 간 잔','이백 년')])
+    run('shep',"{shW:1,shC:1,shI:1,shWk:1,shA:1}",[('church','choir','원래는','할데온'),('barracks','deser','성벽 밖','접힌 회색 옷'),('silver','hconf','서명한 이름을','이름을'),('church','garden','씨앗을','꼬투리'),('church','hcup','금 간 잔','이백 번의 겨울')])
     go(pg,'church','kasimir');assert '형제라 부른다' in pg.inner_text('.M')
     run('ret',"{rt:2,rtM:1,rtT:1,rtL:1,rtR:1,rtS:1}",[('street','bkid','이마를 닦아','이름 부르던'),('outskirts','oldl','곁에 앉아','아내 이야기'),('confess','rconf','병을 돌려놓게','이름을 지어'),('outskirts','ulbro','맞선다','토르'),('base','fletter','벽난로에','「같」')])
     run('ext',"{xt:3,xtK:1,xtCu:1,xtD:1,xtO:1,xtSv:1,xtCo:1,xdk:['street']}",[('street','candle','몽땅 사서','처마마다'),('docks','confd','곁에 있어','이름을'),('square','mpdoubt','투구를','스무 살'),('silver','hkid','별 이름을','모르텐'),('street','relit','같이 이름을','촛불 아래서도')])

@@ -42,7 +42,7 @@ with sync_playwright() as p:
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
     E(pg,"()=>{const K=window.__k2;K.S.night=3;K.S.mort=2;K.joinComp('kirien');K.joinComp('ibre');K.joinComp('kasimir');K.S.party='kirien';K.grantBase()}");okpop(pg)
     E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{pit:1,manor:1,mr:3,eda:1,acad:1,fac:1,mg:1,mgh:'hide',rev:1,revd:1,a2:6,h2:5,orx:{kasimir:1,ibre:1},mgt:{kasimir:1,ibre:1},rvt:{kasimir:1,ibre:1},loc:'base'});K.S.vis.academy=1;K.render()}")
-    base="()=>{const K=window.__k2;Object.assign(K.S,{a3:1,a3h:1,h2:6,abel:'i',amn:null,rq:3,rqId:'oswin',taken:null,hdq:5,hald:0,c3:4,r3a:1,r3b:1,route:null,end:null,xt:0,xtc:null,xdk:[],zqe:'keep',oqe:'scatter',loc:'base',party:'kasimir',rom:null,magp:3,rvt:{kirien:1,ibre:1,kasimir:1},mgt:{kirien:1,ibre:1,kasimir:1},aff:Object.assign(K.S.aff,{kirien:40,ibre:40,kasimir:40})});K.render()}"
+    base="()=>{const K=window.__k2;Object.assign(K.S,{a3:1,a3h:1,h2:6,abel:'i',amn:null,rq:3,rqId:'oswin',taken:null,hdq:5,e2:5,hc:1,hald:0,c3:4,r3a:1,r3b:1,route:null,end:null,xt:0,xtc:null,xdk:[],zqe:'keep',oqe:'scatter',loc:'base',party:'kasimir',rom:null,magp:3,rvt:{kirien:1,ibre:1,kasimir:1},mgt:{kirien:1,ibre:1,kasimir:1},aff:Object.assign(K.S.aff,{kirien:40,ibre:40,kasimir:40})});K.render()}"
     E(pg,base);E(pg,"()=>{const K=window.__k2;['xtK','xtKid','xtCu','xtO','xtOp','xtD','xtA','xtCo','xtSv','xtO1','xtO2','xtK1','xtK2'].forEach(k=>delete K.S[k]);['pawn','docks','academy','silver','sanat'].forEach(k=>K.S.vis[k]=1);K.S.inv.oil=2;K.render()}")
     pg.click('button[data-c=c3r]');choose(pg,'불을 끄는 길');choose(pg,'이 길로 간다');choose(pg,'하수구로 내려간다');t=pg.inner_text('#ov');assert '가스관이야' in t and '카시미르는 이 길에는' in t;choose(pg,'하수구를 나선다')
     assert E(pg,"window.__k2.S.party")==None
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     pg.click('button[data-c=xt4]');choose(pg,'옛 불을 끈다');choose(pg,'이렇게 하기로 한다');choose(pg,'계단을 올라간다')
     go(pg,'base','ibre');pg.click('.M button[data-c=xtx]');assert '장작 패는' in pg.inner_text('#ov') or '담요를' in pg.inner_text('#ov');choose(pg,'장작을 나른다');choose(pg,'자리를 뜬다')
     go(pg,'square','ibre');pg.click('.M button[data-c=xtx]');choose(pg,'손을 든다');choose(pg,'자리를 뜬다')
-    lastn(pg,'ibre');go(pg,'stairs','ibre');pg.click('button[data-c=xt4]');assert '마지막으로 이 불을' in pg.inner_text('#ov');choose(pg,"맞선다");win2(pg,"엔딩")
+    lastn(pg,'ibre');go(pg,'stairs','ibre');pg.click('button[data-c=xt4]');assert '이 불의 마지막 숨' in pg.inner_text('#ov');choose(pg,"맞선다");win2(pg,"엔딩")
     skipcine(pg);pg.wait_for_selector('#ov.on h2:has-text("엔딩")',timeout=5000);t=pg.inner_text('#ov');assert '다시 짠 배' in t and '정직한 쪽' in t;choose(pg,'이야기를 덮는다')
     assert E(pg,"window.__k2.S.end")=='extF'
     print('ext out ok')

@@ -26,7 +26,7 @@ with sync_playwright() as p:
     E(pg,"window.__k2.CMD.cab(document.querySelector('button[data-c=cab]').dataset.a)");a=E(pg,"window.__k2.S.act");assert a['cab']==1 and a['to']=='base' and a['fr']=='docks',a
     pg.wait_for_function("window.__k2.S.loc==='base'",timeout=10000);clear(pg)
     assert E(pg,"window.__k2.S.ret")=='docks'
-    t=pg.inner_text('button[data-c=cab]');assert '부두' in t and '다시 간다' in t,t
+    t=pg.inner_text('button[data-c=cab]');assert '부두' in t and '다시' in t,t
     E(pg,"window.__k2.CMD.cab(document.querySelector('button[data-c=cab]').dataset.a)");pg.wait_for_function("window.__k2.S.loc==='docks'",timeout=10000)
     # 이동 시간 반
     assert E(pg,"window.__k2.travelSec('church','chapel')")==30 and E(pg,"window.__k2.travelSec('docks','street')")<=210

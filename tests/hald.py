@@ -29,13 +29,13 @@ with sync_playwright() as p:
     E(pg,"()=>{const K=window.__k2;K.S.a2=5;K.render()}");pg.click('button[data-c=hald]');assert '먼저 등을 돌렸습니다' in pg.inner_text('#ov');choose(pg,'그 벗이 누군데');choose(pg,'회랑을 나선다')
     assert E(pg,"window.__k2.S.hdq")==2 and E(pg,"window.__k2.S.hald")==1
     assert pg.locator('button[data-c=hald]').count()==0
-    E(pg,"()=>{const K=window.__k2;K.S.h2=1;K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '쫓는 것도 나고' in t;choose(pg,'고마워');choose(pg,'회랑을 나선다')
+    E(pg,"()=>{const K=window.__k2;K.S.h2=1;K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '숨기는 것은 제 일' in t;choose(pg,'고마워');choose(pg,'회랑을 나선다')
     assert E(pg,"window.__k2.S.hdq")==3 and E(pg,"window.__k2.S.hald")==2
     E(pg,"()=>{const K=window.__k2;K.S.h2=3;K.render()}");assert pg.locator('button[data-c=hald]').count()==0,'구호소의 노래 뒤에'
     E(pg,"()=>{const K=window.__k2;K.S.idM=1;K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '백 사람' in t and '마르테' in t;choose(pg,'사람은 셈이 아니야');assert '똑같은 목소리' in pg.inner_text('#ov');choose(pg,'회랑을 나선다')
     assert E(pg,"window.__k2.S.hdq")==4 and E(pg,"window.__k2.S.hald")==1
     E(pg,"()=>{const K=window.__k2;K.S.h2=4;K.render()}");assert pg.locator('button[data-c=hald]').count()==0
-    E(pg,"()=>{const K=window.__k2;K.S.h2=5;K.S.amn='oswin';K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '오스윈 일은 미안합니다' in t and '병에 담아' in t;choose(pg,'믿어 볼게');choose(pg,'회랑을 나선다')
+    E(pg,"()=>{const K=window.__k2;K.S.h2=5;K.S.amn='oswin';K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '오스윈 일로 제 불이' in t and '병에 담아' in t;choose(pg,'믿어 볼게');choose(pg,'회랑을 나선다')
     s=E(pg,"window.__k2.S");assert s['hdq']==5 and s['hald']==2;assert pg.locator('button[data-c=hald]').count()==0
     E(pg,"()=>{const K=window.__k2;K.S.hdq=0;K.S.a2=4;K.S.loc='barracks';K.render()}");assert pg.locator('button[data-c=a2e]').count()==0
     E(pg,"()=>{const K=window.__k2;K.S.hdq=1;K.render()}");assert pg.locator('button[data-c=a2e]').count()==1

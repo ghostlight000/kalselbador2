@@ -35,7 +35,7 @@ with sync_playwright() as p:
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
     E(pg,"()=>{const K=window.__k2;K.S.night=3;K.S.mort=2;K.joinComp('kirien');K.joinComp('ibre');K.joinComp('barg');K.S.party='kirien';K.grantBase()}");okpop(pg)
     E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{pit:1,manor:1,mr:3,eda:1,acad:1,fac:1,mg:1,mgh:'hide',rev:1,revd:1,a2:6,h2:5,orx:{kasimir:1,ibre:1},mgt:{kasimir:1,ibre:1},rvt:{kasimir:1,ibre:1},loc:'base'});K.S.vis.academy=1;K.render()}")
-    base="()=>{const K=window.__k2;Object.assign(K.S,{a3:1,a3h:1,h2:6,abel:'i',amn:null,rq:3,rqId:'oswin',taken:null,hdq:5,hald:2,c3:4,r3a:1,r3b:1,route:null,end:null,loc:'base',party:'kirien',rom:'kirien',sex:'f',magp:3,rvt:{kirien:1,ibre:1},mgt:{kirien:1,ibre:1},aff:Object.assign(K.S.aff,{kirien:40,ibre:40})});K.render()}"
+    base="()=>{const K=window.__k2;Object.assign(K.S,{a3:1,a3h:1,h2:6,abel:'i',amn:null,rq:3,rqId:'oswin',taken:null,hdq:5,e2:5,hc:1,hald:2,c3:4,r3a:1,r3b:1,route:null,end:null,loc:'base',party:'kirien',rom:'kirien',sex:'f',magp:3,rvt:{kirien:1,ibre:1},mgt:{kirien:1,ibre:1},aff:Object.assign(K.S.aff,{kirien:40,ibre:40})});K.render()}"
     E(pg,base)
     pg.click('button[data-c=c3r]');choose(pg,'목자의 길');choose(pg,'이 길로 간다');choose(pg,'자리에 앉는다')
     t=pg.inner_text('#ov');assert '일곱 의자' in t;choose(pg,'찻잔을 든다')
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     go(pg,'base','ibre');pg.click('.M button[data-c=shx]');t=pg.inner_text('#ov');assert '흰 옷 입은 날' in t,t;choose(pg,'고개를 끄덕인다') if pg.locator('#ov.on button:has-text("고개를 끄덕인다")').count() else choose(pg,'보내 준다')
     if pg.locator('#ov.on button:has-text("자리를 뜬다")').count():choose(pg,'자리를 뜬다')
     go(pg,'stairs','ibre');pg.click('button[data-c=sh3]');t=pg.inner_text('#ov');assert '몸은 약속대로' in t;choose(pg,'끝까지 따른다');choose(pg,'이렇게 하기로 한다')
-    t=pg.inner_text('#ov');assert '첫눈은 쓰지 않겠습니다' in t;choose(pg,'계단을 올라간다')
+    t=pg.inner_text('#ov');assert '첫눈은 쓰지 않습니다' in t;choose(pg,'계단을 올라간다')
     pg.click('.M button[data-c=shx]');assert '둘째는' in pg.inner_text('#ov');choose(pg,'병을 마저 놓는다')
     go(pg,'church','ibre');pg.click('.M button[data-c=shx]');choose(pg,'아무 말도 하지 않는다');choose(pg,'자리를 뜬다')
     lastn(pg,'ibre');go(pg,'stairs','ibre');pg.click('button[data-c=sh4]');choose(pg,'맞선다');win(pg)

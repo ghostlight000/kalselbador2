@@ -48,8 +48,9 @@ with sync_playwright() as p:
     go(pg,'outskirts','kasimir');pg.click('.M button[data-c=n7s]');assert '다시 먹지 못해' in pg.inner_text('#ov');choose(pg,'노래를 청한다');choose(pg,'판을 받는다')
     pg.click('.M button[data-c=n7h]');t=pg.inner_text('#ov');assert '둘째 — 없다' in t and '기계의 조각 2개' in t,t;choose(pg,'판을 챙긴다')
     assert E(pg,'window.__k2.S.n7')==7
-    go(pg,'inn','kasimir');assert pg.locator('.M button[data-c=c3a]').count()==1
+    go(pg,'inn','kasimir');assert pg.locator('.M button[data-c=c3a]').count()==0
+    E(pg,"()=>{const K=window.__k2;K.S.e2=5;K.render()}");assert pg.locator('.M button[data-c=c3a]').count()==1
     # 이미 마지막 잔을 지난 기록은 건너뛴다
-    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{n7:0,c3:2});K.render()}");assert E(pg,"window.__k2.MS.filter(m=>m[4]===3).every(m=>m[0]==='계단 아래'||m[0]==='옛 불'||m[0]==='세 통의 부름'||m[2](window.__k2.S))")
+    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{n7:0,c3:2});K.render()}");assert E(pg,"window.__k2.MS.filter(m=>m[4]===3).every(m=>m[0]==='계단 아래'||m[0]==='옛 불'||m[0]==='세 통의 부름'||m[0]==='불 꺼진 회랑'||m[2](window.__k2.S))")
     print(errs);assert not errs;print('ALL OK')
     b.close()

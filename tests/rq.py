@@ -23,7 +23,7 @@ with sync_playwright() as p:
     E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{a3:1,a3h:1,br:5,h2:6,abel:'f',amn:'kasimir',taken:null,hdq:5,hald:1,loc:'base',party:'ibre',rvt:{kasimir:1,ibre:1},mgt:{kasimir:1,ibre:1}});K.render()}")
     pg.click('button[data-c=rq0]');t=pg.inner_text('#ov');assert '이유는 모름' in t and '전당포' in t;choose(pg,'병을 찾으러 간다')
     assert E(pg,"window.__k2.S.rq")==1 and E(pg,"window.__k2.PL.pawn.hide(window.__k2.S)")==False
-    go(pg,'church','ibre');pg.click('button[data-c=rq1a]');assert '약속드린 것입니다' in pg.inner_text('#ov');choose(pg,'고맙다고 말하고')
+    go(pg,'church','ibre');pg.click('button[data-c=rq1a]');assert '약속한 것입니다' in pg.inner_text('#ov');choose(pg,'고맙다고 말하고')
     s=E(pg,"window.__k2.S");assert s['rq']==2 and s['rqW']=='hald' and s['hald']==2
     go(pg,'base','ibre');a0=E(pg,"window.__k2.S.aff.kasimir");pg.click('button[data-c=rq2]');listen(pg);t=pg.inner_text('#ov');assert '일곱 매듭을 푼다' in t and '촛불이 기울던' in t,t[:300];choose(pg,'곁에 앉는다')
     s=E(pg,"window.__k2.S");assert s['amn'] is None and s['rq']==3 and s['aff']['kasimir']==a0+4
