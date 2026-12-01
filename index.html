@@ -393,7 +393,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v094';
+const K='kalsel2',VER='v095';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -2685,7 +2685,7 @@ function renderOv(){
   if(EV0&&EV0.w&&EV0.w.k){const k=EV0.w.k,nm=cn(k),sub=COMP[k]?COMP[k].k:NPCT[k]?NPCT[k].sub:TSUB[k]||'',ti=String(EV0.h),sp=ti.indexOf(' — '),t2=sp>0?ti.slice(sp+3):(ti!==nm?ti:'');
     h=`<div class="pcard tk"><div class="tkh">${avSvg(PORT[k]||'i0')}<div><b>${nm}</b><span>${sub}</span></div>${t2?`<em>${t2}</em>`:''}</div><div class="tkb">${sayFmt(EV0.p,nm)}</div><div class="tq">${EV0.b.map((x,i)=>`<button class="btn" data-c="evb" data-a="${i}">${x[0]}</button>`).join('')}</div></div>`}
   else if(EV0&&EV0.ta){h=`<div class="ta"><div class="taimg">${taImg(EV0.h)}</div><div class="tabox"><div class="tah">${EV0.h}</div><div class="tat">${sayFmt(EV0.p)}</div><div class="taq">${EV0.b.map((x,i)=>`<button class="btn" data-c="evb" data-a="${i}" data-n="${i+1}">${x[0]}</button>`).join('')}</div></div></div>`}
-  else if(EV0){const two=EV0.b.length===2;h=`<div class="pcard${EV0.w?' w':''}"><h2>${EV0.h}</h2>${sayFmt(EV0.p)}<div class="btns${two?' two':''}">${EV0.b.map((x,i)=>`<button class="btn${EV0.b.length===1?' pri':''}" data-c="evb" data-a="${i}">${x[0]}</button>`).join('')}</div></div>`}
+  else if(EV0){const two=EV0.b.length===2;h=`<div class="pcard${EV0.w?' w':''}"><h2>${EV0.h}</h2>${sayFmt(EV0.p)}<div class="btns${two?' two':''}">${EV0.b.map((x,i)=>`<button class="btn${EV0.b.length===1?' pri':''}" data-c="evb" data-a="${i}"${x[2]&&x[2].dis?' disabled':''}>${x[0]}</button>`).join('')}</div></div>`}
   else if(POP){const it=Object.entries(POP.i).filter(([,n])=>n);h=`<div class="pcard"><h2>${POP.t}</h2>${POP.n.map(x=>`<p>${x}</p>`).join('')}${it.length||POP.g?`<div class="items">${it.map(([k,n])=>`<span>${esc(itName(k))} ${n>0?'+':''}${n}</span>`).join('')}${POP.g?`<span>동전 +${POP.g}</span>`:''}</div>`:''}<div class="btns"><button class="btn pri" data-c="popok">확인</button></div></div>`}
   if(!EV0)TAON=false;
   o.classList.toggle('on',!!h);o.classList.toggle('ta',!!(EV0&&EV0.ta));
@@ -4103,7 +4103,7 @@ function devOpen(){
   const s=S;const b=(c,l,a)=>`<button class="btn" data-dv="${c}"${a!=null?` data-a="${a}"`:''}>${l}</button>`,G=(h,x)=>`<details class="dvg" open><summary>${h}</summary><div class="seg">${x}</div></details>`;
   $('#dov').innerHTML=`<div class="pcard dev"><h2>개발</h2>
   ${G('시간',b('fast','즉시 완료: '+(FAST||TEST?'켬':'끔'))+b('fmove','이동 건너뛰기: '+(FMOVE?'켬':'끔'))+(s?b('finish','진행 중인 일 끝내기')+b('away','자리를 비운 지 3시간으로')+b('enc','길 위 마주침: '+(ENC_ON?'켬':'끔')):''))}
-  ${s?G('막 이동',b('night','밤 0',0)+b('night','밤 1',1)+b('night','밤 2',2)+b('night','밤 3',3)+b('act1','1막 끝으로 (에다 직전)')+b('h2go','2막 후반으로(언덕길 뒤)')+b('rev','이야기 단계: '+({1:'1막',2:'2막',2.5:'2막 후반',3:'3막'}[actN()]||actN()))+b('a3go','3막 시작으로')+b('c3go','세 통의 부름 직전으로'))
+  ${s?G('막 이동',b('night','밤 0',0)+b('night','밤 1',1)+b('night','밤 2',2)+b('night','밤 3',3)+b('act1','1막 끝으로 (에다 직전)')+b('h2go','2막 후반으로(언덕길 뒤)')+b('rev','이야기 단계: '+({1:'1막',2:'2막',2.5:'2막 후반',3:'3막'}[actN()]||actN()))+b('a3go','3막 시작으로')+b('c3go','세 통의 부름 직전으로')+b('shgo','할데온 루트로 (목자의 길 시작)'))
   +G('자원',b('heal','체력 가득')+b('coin','동전 +50')+b('band','붕대 +5')+b('scrap','고철 +10')+b('mats','재료 +5씩')+b('crN','공방에서 만든 수 +4 ('+(s.crN||0)+')'))
   +G('저택·동료',b('base','본거지 얻기')+b('pit','피트 얻기')+b('smith','오틸리에 들이기')+b('fixall','저택 모두 고치기')+b('mz','노래하는 저택 열기(처음부터)')+b('comp','다음 동료 합류 ('+s.comps.length+')')+b('aff','데려간 동료 호감 +20')+b('aev','데려간 동료 다음 호감 이벤트')+b('kq','키리엔 퀘스트 다음 단계 ('+(s.kq||0)+')'))
   +G('사건',b('mg','주문: '+(s.mg?'깨어남':'아직'))+b('outs','변두리 열기')+b('pqgo','피트 실종 일으키기')+b('tut','가르침 처음부터')+b('chInn','추격: 여관(짧게)')+b('chDoor','추격: 대성당(길게)'))
@@ -4115,6 +4115,7 @@ function devOpen(){
 }
 const DV={
   a3go:()=>{Object.assign(S,{eda:1,acad:1,mg:1,a2:6,rev:1,revd:1,hunt:1,h2:6,a3:1,a3h:1,rq:3,br:5,idM:1});S.vis.academy=1;S.vis.works=1;S.vis.stairs=1;log('[개발] 3막 시작');save()},
+  shgo:()=>{Object.assign(S,{eda:1,acad:1,mg:1,a2:6,rev:1,revd:1,hunt:1,h2:6,a3:1,a3h:1,rq:3,br:5,idM:1,n7:7,e2:5,hc:1,c3:4,route:null,end:null});S.hald=Math.max(2,S.hald||0);S.vis.stairs=1;S.loc='base';log('[개발] 목자의 길로');save();devClose();SCENE.c3rE('shep');return 1},
   c3go:()=>{Object.assign(S,{eda:1,acad:1,mg:1,a2:6,rev:1,revd:1,hunt:1,h2:6,a3:1,a3h:1,rq:3,br:5,idM:1,n7:7,e2:5,hc:1,c3:4,route:null,end:null});S.vis.stairs=1;S.loc='base';log('[개발] 세 통의 부름 직전');save()},
   fast:()=>{FAST=!FAST;try{localStorage.setItem('k2fast',FAST?'1':'0')}catch(e){}},
   mz:()=>{devClose();S.mz={};S.manor=0;SCENE.manorIn();return 1},
@@ -4524,7 +4525,7 @@ Object.assign(SCENE,{
   ev('대성당 아래 계단','<p>이데른이 길을 막지 않는다. 비켜선 채 나를 본다. 무엇을 봐야 할지 모르는 얼굴이다.</p><p class="m">새벽에 저택에 닿는다. 아무도 잠들지 않았다.</p>'+(S.mgB==='h'?'<p class="m">운하 건너 여관 쪽 창에 불이 하나 켜져 있다. 마그다의 창이다.</p>':''),[['문을 잠근다',null]],1)},
  c3r:()=>{const ok=(S.hald||0)>=1;
   ev('세 통의 부름',`<p>사흘 사이에 저택에 세 가지가 닿는다.</p><p class="m">첫째. 서재 책상 위에 흰 끈 일곱 매듭의 편지. ${S.hcA&&HCL[S.hcA]?HCL[S.hcA]:ok?'「이제 오십시오, 형제여. 차를 내던 방은 식지 않았습니다. — 할데온」':'「그대는 아직 저를 믿지 않습니다. 문은 닫지 않습니다. 믿음이 데워지면 오십시오. — 할데온」'}</p><p class="m">둘째. 새벽마다 맨발들이 저택 대문 앞에 무릎을 꿇는다. 이마마다 재로 그은 줄이 있다. 그날 밤 꿈에 불 속의 목소리가 나온다. “돌아오라. 우리가 하나면 아무도 식지 않는다.”</p><p class="m">셋째. 하수구 철창 너머로 브리타와 테오도르가 고개를 내민다. 피트가 그 앞에서 꺼진 등잔을 든다. “가스등을 끄자. 하나씩. 우리가 길을 알아.”</p>`+(ok?'':'<p class="m">할데온에게 가는 길은 아직 열리지 않았다. 그를 믿을 만한 이유가 없다.</p>'),
-   (ok?[['목자의 길 — 할데온에게 간다',()=>SCENE.c3rC('shep')]]:[]).concat([['돌아오는 이의 길 — 불 속 목소리에 답한다',()=>SCENE.c3rC('ret')],['불을 끄는 길 — 하수구로 내려간다',()=>SCENE.c3rC('ext')],['아직 정하지 않는다',null]]))},
+   (ok?[['목자의 길 — 할데온에게 간다',()=>SCENE.c3rC('shep')]]:[['목자의 길 — 할데온이 문을 닫았다<small>회랑에서 그를 믿는 대답이 모자랐다</small>',null,{dis:1}]]).concat([['돌아오는 이의 길 — 불 속 목소리에 답한다',()=>SCENE.c3rC('ret')],['불을 끄는 길 — 하수구로 내려간다',()=>SCENE.c3rC('ext')],['아직 정하지 않는다',null]]))},
  c3rC:k=>ev('세 통의 부름',`<p class="m">${{shep:'할데온과 함께 하늘의 불을 다시 지핀다',ret:'불 속의 베렌에게 돌아간다',ext:'도시의 가스등을 하나씩 끈다'}[k]}. 이 길을 고르면 3막의 이야기가 이 길을 따라 흐른다. 정한 뒤에는 되돌릴 수 없다.</p>`,[['이 길로 간다',()=>SCENE.c3rE(k)],['다시 생각한다',()=>SCENE.c3r()]]),
  c3rE:k=>{S.route=k;jr({shep:'목자의 길을 골랐다. 할데온이 차를 내던 방에서 기다린다.',ret:'돌아오는 이의 길을 골랐다. 맨발들이 대문을 연다.',ext:'불을 끄는 길을 골랐다. 하수구 철창이 열린다.'}[k]);log('3막의 갈래를 정했다.');save();
   ev({shep:'목자의 길',ret:'돌아오는 이의 길',ext:'불을 끄는 길'}[k],{shep:'<p>대성당 회랑의 작은 방에 화로가 켜져 있고 찻잔이 둘이다. 할데온이 흰 천 없이 앉아 있다.</p><p>할데온 — “오셨군요, 베렌. 이번에는 나란히 걷겠습니다. 겨울이 끝날 때까지.”</p>',ret:'<p>저택 대문을 열자 맨발들이 일제히 고개를 숙인다. 맨 앞의 울릭이 대검을 땅에 꽂는다.</p><p>울릭 — “돌아오는 이여. 그분께 가는 길은 우리가 연다.”</p>',ext:'<p>하수구 철창이 열린다. 브리타가 꺼진 등잔을 내민다.</p><p>브리타 — “첫 번째 불은 네가 꺼. 처음 켠 손이 끄는 게 맞지.”</p>'}[k],[[{shep:'자리에 앉는다',ret:'대검 옆을 지나간다',ext:'하수구로 내려간다'}[k],{shep:()=>SCENE.sh0(),ret:()=>SCENE.rt0(),ext:()=>SCENE.xt0()}[k]]],1)}
