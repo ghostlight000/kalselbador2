@@ -56,7 +56,7 @@ with sync_playwright() as p:
     go(pg,'dome','kirien');pg.click('.M button[data-c=rtx]');assert '1줄' in pg.inner_text('#ov');choose(pg,'지금 가진 것으로');choose(pg,'자리를 뜬다')
     go(pg,'street','kirien');pg.click('.M button[data-c=rtx]');choose(pg,'맞선다');win(pg);popd(pg,'수배서를 접어');choose(pg,'수배서를 접어');choose(pg,'자리를 뜬다')
     go(pg,'base','kirien');pg.click('.M button[data-c=rtx]');assert '1줄' in pg.inner_text('#ov');choose(pg,'장부를 읽어');assert '햇볕 받은 돌' in pg.inner_text('#ov');choose(pg,'자리를 뜬다');assert E(pg,"window.__k2.S.rburn")==[]
-    pg.click('.M button[data-c=rtx]');assert '할데온 때문이야' in pg.inner_text('#ov');choose(pg,'그런데 왜');choose(pg,'자리를 뜬다')
+    pg.click('.M button[data-c=rtx]');assert '첫째 때문이다' in pg.inner_text('#ov');choose(pg,'그런데 왜');choose(pg,'자리를 뜬다')
     go(pg,'stairs','kirien');pg.click('button[data-c=rt3]');t=pg.inner_text('#ov');assert '할데온의 웃음' in t and '이브레' in t,t;choose(pg,'지금의 이름으로 선다');choose(pg,'이렇게 하기로 한다');choose(pg,'계단을 올라간다')
     go(pg,'base','kirien');pg.click('.M button[data-c=rtx]');assert '셈의 맨 앞' in pg.inner_text('#ov');choose(pg,'이름을 되뇐다');choose(pg,'자리를 뜬다')
     go(pg,'outskirts','kirien');pg.click('.M button[data-c=rtx]');assert '그대 쪽이다' in pg.inner_text('#ov');choose(pg,'고개를 끄덕인다');choose(pg,'자리를 뜬다')
