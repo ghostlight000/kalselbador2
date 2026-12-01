@@ -413,7 +413,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v106';
+const K='kalsel2',VER='v107';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -1005,7 +1005,9 @@ const cst=id=>{S.cl=S.cl||{};if(!S.cl[id])S.cl[id]={lv:1,xp:0,cp:1,r:{}};return 
 function compXp(n){const id=S.party;if(!id||!CSK[id])return [];const C=cst(id),out=[];C.xp+=n;
   while(C.xp>=xpNeed(C.lv)){C.xp-=xpNeed(C.lv);C.lv++;C.cp++;out.push(`<b class="g">${cn(id)} 레벨 ${C.lv}</b> — 기술 점수 +1. 캐릭터 탭에서 고른다.`);log(`${josa(cn(id),'이','가')} 레벨 ${C.lv}에 올랐다.`)}
   return out}
-const compLine=id=>{const c=COMP[id];return `${c.k}${CSK[id]?` · 레벨 ${cst(id).lv}`:''}`};
+const compLine=id=>{const c=COMP[id];return `${c.k}${CSK[id]?` · 레벨 ${cst(id).lv}`:''} · ${affLbl(id)}`};
+/* v107 호감 단계 표시(사용자): 정확한 수치 대신 불 이름과 단계. 마음을 나눈 사람은 「마음」, 나를 잊은 동안은 가린다 */
+const affLbl=id=>{if(typeof isAmn==='function'&&isAmn(id))return '호감 ？？？';if((S.rom||'')===id)return '호감 마음';return `호감 ${AFT[affTier(id)-1][1]} ${affTier(id)}/10`};
 let CSEL=null;
 
 /* 동료 명단. rom: 'm'=남성 주인공만, 'f'=여성 주인공만, 'any'=성별 무관, null=로맨스 없음. demi=깊은 유대(개인 퀘스트)가 먼저 */
@@ -2616,12 +2618,13 @@ function questView(){
   const dc=nd?`<div class="card">${fh('done',dopen,'끝낸 일',` <span class="m">${nd}</span>`)}${dopen?grp('메인',done.main)+grp('동료들의 이야기',done.comp)+grp('곁가지 이야기',done.side):''}</div>`:'';
   return mh+kc+sc+dc;
 }
+const sfh=(k,t,extra)=>{const o=!((S.fold||{})[k]);return [o,`<h2 class="fold" data-c="fold" data-a="${k}"><span class="fi">${o?'▾':'▸'}</span>${t}${extra||''}</h2>`]};
 function storyView(){
   let h='';
   if(S.legacy){const L=S.legacy;h+=`<div class="card"><h2>1편의 여정</h2><p>${esc(L.name)}의 이야기는 백이십 년 전에 끝났다.${L.end?` 사람들은 그 끝을 『${END1[L.end]}』이라 부르지 않는다. 그 이름을 아는 사람이 이제 없으니까.`:''}</p>${L.end?`<p class="m">${LEGRU[L.end]}</p>`:''}</div>`}
   if(typeof bottleDex==='function')h+=bottleDex();
   if(typeof fishDex==='function')h+=fishDex();
-  h+=`<div class="card"><h2>일지</h2>${S.jr.length?S.jr.map(j=>`<div class="ms"><span class="m">${tfmt(j.t)}</span><div>${j.x}</div></div>`).join(''):'<p class="empty">아직 적을 일이 없다</p>'}</div>`;
+  {const[o,hd]=sfh('jr','일지',` <span class="m">${S.jr.length}</span>`);h+=`<div class="card">${hd}${!o?'':S.jr.length?S.jr.map(j=>`<div class="ms"><span class="m">${tfmt(j.t)}</span><div>${j.x}</div></div>`).join(''):'<p class="empty">아직 적을 일이 없다</p>'}</div>`}
   return h;
 }
 
@@ -2710,7 +2713,7 @@ const TSUB={morten:'경비대 늙은 교관',magda:'녹슨 닻 여관 주인'};
 function pop(t,o){POP={t,i:o.i||{},g:o.g||0,n:o.n||[]};render()}
 function renderOv(){
   const o=$('#ov');let h='';
-  if(EV0&&EV0.w&&EV0.w.k){const k=EV0.w.k,nm=cn(k),sub=COMP[k]?COMP[k].k:NPCT[k]?NPCT[k].sub:TSUB[k]||'',ti=String(EV0.h),sp=ti.indexOf(' — '),t2=sp>0?ti.slice(sp+3):(ti!==nm?ti:'');
+  if(EV0&&EV0.w&&EV0.w.k){const k=EV0.w.k,nm=cn(k),sub=COMP[k]?COMP[k].k+(S.comps.includes(k)?' · '+affLbl(k):''):NPCT[k]?NPCT[k].sub:TSUB[k]||'',ti=String(EV0.h),sp=ti.indexOf(' — '),t2=sp>0?ti.slice(sp+3):(ti!==nm?ti:'');
     h=`<div class="pcard tk"><div class="tkh">${avSvg(PORT[k]||'i0')}<div><b>${nm}</b><span>${sub}</span></div>${t2?`<em>${t2}</em>`:''}</div><div class="tkb">${sayFmt(EV0.p,nm)}</div><div class="tq">${EV0.b.map((x,i)=>`<button class="btn" data-c="evb" data-a="${i}">${x[0]}</button>`).join('')}</div></div>`}
   else if(EV0&&EV0.ta){h=`<div class="ta"><div class="taimg">${taImg(EV0.h)}</div><div class="tabox"><div class="tah">${EV0.h}</div><div class="tat">${sayFmt(EV0.p)}</div><div class="taq">${EV0.b.map((x,i)=>`<button class="btn" data-c="evb" data-a="${i}" data-n="${i+1}">${x[0]}</button>`).join('')}</div></div></div>`}
   else if(EV0){const two=EV0.b.length===2;h=`<div class="pcard${EV0.w?' w':''}"><h2>${EV0.h}</h2>${sayFmt(EV0.p)}<div class="btns${two?' two':''}">${EV0.b.map((x,i)=>`<button class="btn${EV0.b.length===1?' pri':''}" data-c="evb" data-a="${i}"${x[2]&&x[2].dis?' disabled':''}>${x[0]}</button>`).join('')}</div></div>`}
@@ -4789,7 +4792,8 @@ const bDue=(s=S)=>s.route==='shep'&&(s.sh||0)<4&&s.hg===1&&bAvail(s)>(s.bd||0);
 const bNow=()=>(Object.values(S.bm||{}).filter(v=>v===2).length);
 const keepOK=()=>(S.bd||0)>=7&&(S.hald||0)>=3;
 function bottleDex(){const n=S.bd||0;if(S.route!=='shep'||!n)return '';
-  return `<div class="card"><h2>베렌의 병 <span class="m">${n}/7</span></h2>`+BOTTLE.slice(0,n).map((b,i)=>`<details class="ms"><summary><b>${['①','②','③','④','⑤','⑥','⑦'][i]} ${b.t}</b> <span class="m">${(S.bm||{})[i+1]===2?'지금의 나로 대답하려 했다':'그때의 나로 대답했다'}</span></summary><div class="m">${b.jr.replace(/^베렌의 병 — [^.]*\. /,'')}</div></details>`).join('')+(n<7?`<p class="m">할데온이 아직 ${7-n}병을 지니고 있다.</p>`:'')+'</div>'}
+  const[bo,bhd]=sfh('bdex','베렌의 병',` <span class="m">${n}/7</span>`);if(!bo)return `<div class="card">${bhd}</div>`;
+  return `<div class="card">${bhd}`+BOTTLE.slice(0,n).map((b,i)=>`<details class="ms"><summary><b>${['①','②','③','④','⑤','⑥','⑦'][i]} ${b.t}</b> <span class="m">${(S.bm||{})[i+1]===2?'지금의 나로 대답하려 했다':'그때의 나로 대답했다'}</span></summary><div class="m">${b.jr.replace(/^베렌의 병 — [^.]*\. /,'')}</div></details>`).join('')+(n<7?`<p class="m">할데온이 아직 ${7-n}병을 지니고 있다.</p>`:'')+'</div>'}
 const hl2=L=>L.map(x=>x[0]==='*'?`<p class="m">${x.slice(1)}</p>`:`<p>${x}</p>`).join('');
 const SHCART={kirien:'저 마차에 실려 갔었어. 냄새가 아직 그대로야. …멈춘다니까 다리가 풀리네.',oswin:'저 바퀴 소리를 꿈에서 아직 듣습니다. 오늘부터는 안 듣게 될지도 모르겠군요.',barg:'…저 자루 속에 내가 있었다. 끈을 묶는 놈이 이번엔 그쪽이군.',kasimir:'제가 실렸던 마차군요. 고마운 일입니다. 고마워해야 한다는 게 불쾌할 뿐.',ibre:'저 마차에서 셈 하나를 잃었습니다. 멈춘다면 셈 하나가 맞습니다.',eno:'저 안에서 추웠어요. 이제 아무도 안 추웠으면 좋겠어요.'};
 const SHGIFT={kirien:()=>'키리엔에게는 놋쇠 패 하나. 「교단 출입 금지 해제 — 변두리 점술 천막」.|그대 어머니를 쫓아낸 것은 제 사제들이었습니다. 그 천막에 다시 불을 켜도 됩니다.',
@@ -6038,7 +6042,8 @@ const noelBtns=()=>[['미끼를 산다',()=>SCENE.noelBait()],['낚시 도구를
 Object.assign(CMD,{noel:()=>{if(S.act||!noelOK())return;S.rod?SCENE.noel():SCENE.noel0()},fishgo:()=>{if(!S.act&&fishHere())fishOpen()},fishauto:()=>{if(!S.act&&fishHere())fishOpen('auto')}});
 /* 이야기 탭 도감 */
 function fishDex(){if(!S.rod)return '';const op=FP(),tot=Object.keys(FISH).length,mem=Object.keys(FISH).filter(k=>FISH[k].mem).length,memN=Object.keys(S.fm||{}).filter(k=>FISH[k]&&FISH[k].mem).length;
-  return `<div class="card"><h2>물고기 도감 <span class="m">${fdN()}/${tot} · 기억 조각 ${memN}/${mem}</span></h2>`+Object.keys(FSPOT).map(sp=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp===sp);
+  const[fo,fhd]=sfh('fdex','물고기 도감',` <span class="m">${fdN()}/${tot} · 기억 조각 ${memN}/${mem}</span>`);if(!fo)return `<div class="card">${fhd}</div>`;
+  return `<div class="card">${fhd}`+Object.keys(FSPOT).map(sp=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp===sp);
    if(!op.includes(sp))return `<p class="m"><b>？？？</b> 아직 열리지 않은 낚시터 · ${FSPOT[sp].lk}</p>`;
    return `<p><b>${FSPOT[sp].n}</b> <span class="m">${L.filter(([k])=>(S.fd||{})[k]).length}/${L.length} · ${fTitle(sp)?`칭호 「${FTITLE[sp][0]}」 — ${FTITLE[sp][1]}`:`다 만나면 「${FTITLE[sp][0]}」`}</span></p>`+L.map(([k,f])=>{const o=(S.fd||{})[k];
     return o?`<details class="ms"><summary><b>${f.n}</b> <span class="m">${FRAR[f.r]} · 최대 ${o.mx}cm · ${o.n}마리</span></summary><div class="m">${f.d}</div>${f.mem&&(S.fm||{})[k]?`<div class="m">${preH(memOf(f))}</div>`:f.mem?'<div class="m">기억 조각은 직접 낚을 때 나온다.</div>':''}</details>`
