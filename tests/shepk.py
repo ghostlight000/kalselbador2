@@ -47,6 +47,7 @@ with sync_playwright() as p:
     E(pg,st%1)
     go(pg,'church','ibre');pg.click('.M button[data-c=shx]');choose(pg,'그대로 둔다');choose(pg,'자리를 뜬다')
     drink(pg,1);assert E(pg,"window.__k2.S.bd")==7
+    pg.click('button[data-c=htalk]');choose(pg,'몇 번째 얼굴');tt=pg.inner_text('#ov');assert '오르빌이 선생님이라' in tt and '걸음을 셉니다' in tt,tt;choose(pg,'그만둔다')
     t=pg.inner_text('#ov') if pg.locator('#ov.on').count() else ''
     go(pg,'stairs','ibre');pg.click('button[data-c=sh3]');choose(pg,'대답하기 전에')
     assert pg.locator('#ov.on button[disabled]:has-text("몸은 안 줘")').count()==1 and '아직 그 말을 믿지 못한다' in pg.inner_text('#ov')
