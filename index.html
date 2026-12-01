@@ -393,7 +393,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v091';
+const K='kalsel2',VER='v092';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -1450,14 +1450,19 @@ const SCENE={
    [['누구를 찾는지 모르겠지만 도와주겠다',()=>{S.bargP=1;SCENE.bargR2(1)}],['노인부터 구호소로 데려가자',()=>SCENE.bargR2(0)]]),
  bargR2:p=>ev('운하 계단',p?'<p class="m">바르그의 금빛 눈이 나를 한동안 깊이 들여다본다.</p><p>바르그 — “…쉽게 말하는군. 찾는 데 몇 해가 걸릴지 모른다.”</p><p>바르그 — “하. 그래도 손이 하나 느는 게 낫겠지.”</p><p class="m">바르그가 꼬리표를 접어 품에 넣는다.</p>':'<p>바르그 — “…그래. 그게 먼저다.”</p><p class="m">바르그가 노인을 등에 업는다. 칼을 쥐던 손이 놀랄 만큼 조심스럽다.</p><p>바르그 — “기사단에선 이런 걸 먼저 하라고 배웠다. 다들 잊었지만.”</p>',
    [['밤길로 나선다',()=>SCENE.bargN()]],1),
- bargN:()=>ev('바르그',`<p>밤길. 바르그가 말없이 반 걸음 뒤에서 따라온다. 그는 늘 방패를 드는 쪽이다. 운하 다리 위에서 그 걸음이 멈춘다.</p><p>바르그 — “이 도시에 처음 온 밤 여기 섰다. 그 사람이 이 언덕 어딘가에 있다는 소문 하나 듣고서.”</p><p class="m">바르그가 난간을 쥐자 쇠가 삐걱한다.</p><p>바르그 — “평생 곁에 있겠다고 맹세했다. 그런데 그쪽이 먼저 사라졌지. 말 한마디 없이.”</p><p>저택 문 앞에서 바르그가 다시 멈춰 선다.</p><p>바르그 — “바르그다. 내 이름.”</p><p class="m">내 이름을 말한다.</p>${isB()?'<p class="m">바르그의 털이 한꺼번에 선다. 대검 손잡이를 움켜쥐었던 손이 한참 만에 천천히 풀린다.</p><p>바르그 — “…베렌.”</p><p class="m">바르그가 내 얼굴을 오래 들여다본다. 코끝이 한 번 움찔한다.</p><p>바르그 — “아니다. 얼굴이 다르다. …흔한 이름이지.”</p>':`<p>바르그 — “${esc(S.name)}. 기억해 두지.”</p>`}<p>바르그 — “왜 끼어든 거지? 생판 모르는 늙은 늑대 일에.”</p>`,
-   [['자루를 여는 사람이 하나쯤은 있어야 해서',()=>SCENE.bargJ(0)],['도망친 사람을 넘기기 싫어서',()=>SCENE.bargJ(1)]]),
+ bargN:()=>ev('바르그',`<p>밤길. 바르그가 말없이 반 걸음 뒤에서 따라온다. 그는 늘 방패를 드는 쪽이다. 운하 다리 위에서 그 걸음이 멈춘다.</p><p>바르그 — “이 도시에 처음 온 밤 여기 섰다. 그 사람이 이 언덕 어딘가에 있다는 소문 하나 듣고서.”</p><p class="m">바르그가 난간을 쥐자 쇠가 삐걱한다.</p><p>바르그 — “평생 곁에 있겠다고 맹세했다. 그런데 그쪽이 먼저 사라졌지. 말 한마디 없이.”</p><p>저택 문 앞에서 바르그가 다시 멈춰 선다.</p><p>바르그 — “바르그다. 내 이름.”</p><p class="m">내 이름을 말한다.</p>${S.revd?'<p class="m">바르그의 털이 한꺼번에 선다.</p><p>바르그 — “…언덕길에서 정화자들이 너를 뭐라고 불렀는지 들었다. 베렌.”</p><p class="m">바르그가 코로 숨을 한 번 깊게 들이마신다. 대검 손잡이를 쥔 손등에 힘줄이 선다.</p><p>바르그 — “냄새가 같다. 이십 년 전 천막에서 내 손목에 끈을 묶던 손이랑.”</p><p>바르그 — “그런데 너는 나를 모르는 얼굴이군.”</p>':isB()?'<p class="m">바르그의 털이 한꺼번에 선다. 대검 손잡이를 움켜쥐었던 손이 한참 만에 천천히 풀린다.</p><p>바르그 — “…베렌.”</p><p class="m">바르그가 내 얼굴을 오래 들여다본다. 코끝이 한 번 움찔한다.</p><p>바르그 — “아니다. 얼굴이 다르다. …흔한 이름이지.”</p>':`<p>바르그 — “${esc(S.name)}. 기억해 두지.”</p>`}${S.revd?'':'<p>바르그 — “왜 끼어든 거지? 생판 모르는 늙은 늑대 일에.”</p>'}`,
+   S.revd?[['기억은 없어. 그래도 네가 찾던 사람이라면 곁에 있을게',()=>SCENE.bargJR(0)],['나는 네가 찾는 베렌이 아닐지도 몰라',()=>SCENE.bargJR(1)],['갈 길을 가라',()=>SCENE.bargJR(2)]]:[['자루를 여는 사람이 하나쯤은 있어야 해서',()=>SCENE.bargJ(0)],['도망친 사람을 넘기기 싫어서',()=>SCENE.bargJ(1)]]),
+ /* v092 사용자: 베렌이라는 게 밝혀진 뒤(S.revd) 바르그를 만나면 영입 자리에서 바로 알아본다. 그 뒤 「알아보는 밤」(bargKnow)은 건너뛴다(S.bk='stay') */
+ bargJR:k=>{const J='밤 부두에서 회색 마차를 쫓던 늑대 머리의 기사 바르그를 만났다. 그는 내 냄새로 내가 베렌이라는 걸 알아보았다. 이십 년을 찾은 사람이라고 했다.';
+  if(k===2){S.dec.barg=1;jr(J+' 갈 길을 가라고 했다.');save();return ev('바르그','<p>바르그 — “…이십 년 찾은 얼굴을 보고 그냥 가라고. 하.”</p><p class="m">바르그가 대검을 등에 멘다. 꼬리가 한 번 땅을 친다.</p><p>바르그 — “부두 창고 지붕 밑에 있겠다. 이번엔 네가 찾아와라.”</p>',[['돌아선다',null]],1)}
+  joinComp('barg');S.bk='stay';aff('barg',k?3:6);jr(J+(k?' 아닐지도 모른다고 하자 곁에서 보고 정하겠다며 저택에 왔다.':' 기억은 없지만 곁에 있겠다고 하자 저택 문 앞에 서겠다고 했다.'));save();
+  ev('바르그',k?'<p>바르그 — “아닐지도 모른다라. 정직하군. 그 사람도 그랬다. 모르는 건 모른다고 했지.”</p><p class="m">바르그가 품 속 꼬리표를 꺼냈다가 다시 넣는다.</p><p>바르그 — “그럼 곁에서 보겠다. 아니면 그때 떠나지.”</p>':'<p class="m">바르그가 한참 대답하지 않는다. 대검 끝이 땅을 긁는다.</p><p>바르그 — “…이십 년을 찾았다. 찾고 나면 한 대 칠 줄 알았다.”</p><p>바르그 — “기억 없는 놈을 치면 내가 비겁한 놈이 되지. 그것도 화가 난다.”</p><p>바르그 — “저택 문 앞에 서 있겠다. 네가 그 사람인지 아닌지는 내가 보고 정한다.”</p>',[['함께 저택으로 간다',()=>SCENE.joined('barg','…검을 챙기지.')]],1)},
  bargJ:c=>{jr('밤 부두에서 회색 마차를 쫓던 늑대 머리의 기사 바르그를 만났다. 헌병들이 그를 찾고 있었다.'+(S.bargL?' 저택 경비라고 둘러댔다.':' 헌병들을 막아섰다.')+(S.bargP?' 그가 찾는 사람을 같이 찾기로 했다.':''));
    ev('바르그',(c?'<p>바르그 — “…도망친 놈이라.”</p><p class="m">바르그가 그 말을 입 안에서 한참 굴리지만 부정하지는 않는다.</p>':'<p class="m">바르그가 짧게 웃는다. 짖는 소리 같다.</p><p>바르그 — “하! 미련한 놈이군. 나처럼.”</p>')+'<p>바르그 — “난 밤마다 한 이름을 부른다. 시끄러울 거다.”</p>'+(isB()?'<p>바르그 — “네 이름이랑 같은 이름이다. 거슬려도 참아라. 나도 참으니까.”</p>':'')+
    (S.bargP?'<p class="m">바르그가 품 속 꼬리표를 한 번 만진다.</p>':'')+'<p>바르그 — “그래도 문 앞에는 서 있어 주마. 매일.”</p>',
    [['저택에서 지내라',()=>{joinComp('barg');aff('barg',c?6:3);SCENE.joined('barg','…좋다. 네 등 뒤에는 내가 서겠다.')}],['갈 길을 가라',()=>{S.dec.barg=1;save();ev('바르그','<p>바르그 — “…그러지. 부두 창고 지붕 밑에 있겠다. 마차 다니는 길이 보이는 데.”</p><p class="m">바르그는 운하 부두 창고 지붕 밑에 있다.</p>',[['돌아선다',null]],1)}]])},
- bargAgain:()=>ev('부두 창고의 바르그','<p>창고 지붕 그늘에서 바르그가 내려온다. 오늘도 마차를 기다린 얼굴이다.</p><p>바르그 — “…왔냐. 그 저택 문. 아직 지킬 놈이 없냐.”</p>',
-   [['저택에서 지내라',()=>{delete S.dec.barg;joinComp('barg');SCENE.joined('barg','…검을 챙기지.')}],['아직이다',null]]),
+ bargAgain:()=>{const R=S.revd&&!S.bk;ev('부두 창고의 바르그',R?'<p>창고 지붕 그늘에서 바르그가 내려온다.</p><p>바르그 — “…언덕길 이야기 들었다. 정화자들이 너를 베렌이라고 불렀다지.”</p><p class="m">바르그가 코로 숨을 들이마신다. 금빛 눈이 가늘어진다.</p><p>바르그 — “처음 본 밤부터 냄새가 같았다. 모르는 척했을 뿐이다.”</p><p>바르그 — “그 저택 문. 아직 지킬 놈이 없냐.”</p>':'<p>창고 지붕 그늘에서 바르그가 내려온다. 오늘도 마차를 기다린 얼굴이다.</p><p>바르그 — “…왔냐. 그 저택 문. 아직 지킬 놈이 없냐.”</p>',
+   [['저택에서 지내라',()=>{delete S.dec.barg;joinComp('barg');if(R){S.bk='stay';jr('부두 창고 지붕에서 바르그가 내려왔다. 그는 내가 베렌이라는 걸 처음 본 밤부터 알았다고 했다. 저택에 왔다.');save()}SCENE.joined('barg','…검을 챙기지.')}],['아직이다',null]])},
  enoM:()=>ev('물길 아이',`<p>하수구 입구를 나서려는데 물길 가장자리에 그것이 쪼그려 앉아 있다. 손을 물에 담그자 물 위에 떠 있던 푸른 찌꺼기가 손으로 스며든다.</p><p class="m">얼굴이 물에 비친 것처럼 조금씩 흔들리고 눈동자 색이 아까와 다르다.</p>
    <p>물길 아이 — “놀라지 마세요. 나는 원래 이래요.”</p><p>물길 아이 — “이름을 하나 물어봐도 돼요? …아. 먼저 말해야지요. 에노라고 불러요. 그게 내 이름인지는 모르지만요.”</p><p class="m">에노가 철창 쪽을 가리킨다. 물살에 밀려 온 주먹만 한 재 덩어리가 창살에 걸려 있는데 그 안에서 희미하게 자장가가 울린다.</p><p>에노 — “저건 누가 버린 기억이에요. 내 팔은 안 닿아요. 꺼내 줄래요? 많이 차가워요.”</p>`,
    [['철창에 손을 넣는다',()=>SCENE.enoV(1)],['네가 해 봐',()=>SCENE.enoV(0)]]),
@@ -2326,7 +2331,7 @@ function statusCard(){
 }
 function actProg(){
   const a=S.act;if(!a)return '';
-  const lbl=a.t==='m'?`${a.cab?'삯마차로 ':''}${PL[a.to].n}(으)로 가는 중`:a.t==='r'?(S.loc==='base'?'화로 곁에서 쉬는 중':'여관 방에서 쉬는 중'):a.t==='p'?'가스등 거리를 순찰하는 중':a.t==='x'?`${a.l} 중`:a.t==='f'?`${FIX[a.k].n} 고치는 중`:a.t==='b'?'서재에서 책 읽는 중':'';
+  const lbl=a.t==='m'?`${a.cab?'삯마차로 ':''}${PL[a.to].n}(으)로 가는 중`:a.t==='r'?(S.loc==='base'?'화로 곁에서 쉬는 중':'여관 방에서 쉬는 중'):a.t==='p'?'가스등 거리를 순찰하는 중':a.t==='x'?`${a.l} 중`:a.t==='f'?`${FIX[a.k].n} 고치는 중`:a.t==='b'?'서재에서 책 읽는 중':a.t==='q'?'낚싯대를 드리워 두고 기다리는 중':'';
   return `<div class="card prog"><div class="row"><span>${lbl}</span><span id="rm">${fmt((a.t0+a.d*1000-Date.now())/1000)}</span></div>
   <div class="bar"><i id="pb" style="width:${Math.min(100,(Date.now()-a.t0)/(a.d*10))}%"></i></div>${B('cancel','그만두기',{cls:'sm'})}</div>`;
 }
@@ -2442,6 +2447,8 @@ function placeView(){
   if(typeof bqActs==='function')acts.push(...bqActs(busy));
   if(typeof iqnqActs==='function')acts.push(...iqnqActs(busy));
   if(typeof zqActs==='function')acts.push(...zqActs(busy));
+  if(typeof fishActs==='function')acts.push(...fishActs(busy));
+  if(typeof rqeActs==='function')acts.push(...rqeActs(busy));
   if(typeof krActs==='function')acts.push(...krActs(busy));
   if(typeof brActs==='function')acts.push(...brActs(busy));
   if(typeof rqActs==='function')acts.push(...rqActs(busy));
@@ -2585,6 +2592,7 @@ function questView(){
 function storyView(){
   let h='';
   if(S.legacy){const L=S.legacy;h+=`<div class="card"><h2>1편의 여정</h2><p>${esc(L.name)}의 이야기는 백이십 년 전에 끝났다.${L.end?` 사람들은 그 끝을 『${END1[L.end]}』이라 부르지 않는다. 그 이름을 아는 사람이 이제 없으니까.`:''}</p>${L.end?`<p class="m">${LEGRU[L.end]}</p>`:''}</div>`}
+  if(typeof fishDex==='function')h+=fishDex();
   h+=`<div class="card"><h2>일지</h2>${S.jr.length?S.jr.map(j=>`<div class="ms"><span class="m">${tfmt(j.t)}</span><div>${j.x}</div></div>`).join(''):'<p class="empty">아직 적을 일이 없다</p>'}</div>`;
   return h;
 }
@@ -2690,6 +2698,7 @@ function startAct(a){S.act=Object.assign({t0:Date.now()},a);a.d=a.d*SEC();S.act.
 function resolveAct(){
   const a=S.act;if(!a||Date.now()<a.t0+a.d*1000)return false;
   S.act=null;chime('xf'.includes(a.t)?'w':'a');
+  if(a.t==='q'){fishAutoEnd(a);return true}
   if(a.t==='x'){const X=EXP[a.at][a.i],L=X.loot();L.g+=(tal('count')?1:0)+(lin('b',2)?2:0);if(L.i.scrap&&lin('b',1))L.i.scrap++;Object.entries(L.i).forEach(([k,n])=>add(k,n));S.coin+=L.g;log(X.n+'.');
     if(a.at==='outskirts'&&S.hq===1){add('grim',1);S.hq=2;jr('천막 사이 넝마 더미에서 하그의 주문책을 찾았다.');pop(X.n,{i:Object.assign({grim:1},L.i),g:L.g,n:[X.say,'넝마 더미 바닥에서 가죽 표지 책 한 권이 나왔다. 하그의 주문책이다.']});save();return true}
     if(S.base&&!S.pit&&(a.at==='docks'||a.at==='street')){pop(X.n,{i:L.i,g:L.g,n:[X.say]});S.pend='sewer';save();return true}
@@ -4433,6 +4442,32 @@ Object.assign(SCENE,{
 });
 Object.assign(CMD,{rq0:()=>{if(!S.act&&S.a3&&!S.rq&&rqId())SCENE.rq0()},rq1a:()=>{if(!S.act&&S.rq===1&&(S.hdq||0)>=5)SCENE.rq1a()},rq1b:()=>{if(!S.act&&S.rq===1)SCENE.rq1b()},rq2:()=>{if(!S.act&&S.rq===2)SCENE.rq2()}});
 
+/* ===== v092 되찾은 뒤의 밤 — 기억을 되찾은 동료(S.rq 3)가 잊었던 동안 쓴 이름 종이(「집주인. 친절함. 이유는 모름」)를 들고 온다. S.rqE 1 태운다 / 2 간직한다 / 3 이유를 적는다 ===== */
+const RQE={
+ kirien:{t:'담장 위의 종이',a:['*밤이 깊었는데 마당 담장 위에 키리엔이 웅크려 있다. 손에 구겨진 종이 한 장을 쥐었다.','잊었을 때 쓴 거야. 저택 사람들 이름.','네 칸에 뭐라고 적었는지 알아? 「집주인. 친절함. 이유는 모름.」','*키리엔이 코웃음을 친다. 귀는 웃지 않는다.','이상하지. 기억은 없는데 네 냄새가 나면 꼬리가 먼저 알았어.','머리보다 코가 너를 더 오래 붙잡고 있었던 거야.','그래서 말인데. 이 종이 어떡할까?'],
+  r:[['그래. 이제 필요 없지.','*종이가 담장 아래 가스등 불에 닿아 금방 탄다. 키리엔은 재가 날아가는 쪽을 끝까지 눈으로 쫓는다.'],['간직하라고? …알았어.','*키리엔이 종이를 네 번 접어 목걸이 주머니에 넣는다.','또 잊으면 이걸 보고 다시 너를 찾아갈게. 냄새보다 확실하니까.'],['*키리엔이 연필을 받아 「이유는 모름」 위에 줄을 긋는다. 한참 고민하다가 아래에 쓴다. 「냄새가 같아서. 집이라서.」','…보지 마. 다 쓰고 보여 줄 거야.']]},
+ oswin:{t:'서재의 메모',a:['*서재 불이 아직 켜져 있다. 오스윈이 책상에 종이 한 장을 펴 놓고 앉아 있다.','잊었던 동안 제가 쓴 메모입니다. 기억이 없어도 적는 버릇은 남더군요.','당신 칸을 보십시오. 「집주인. 친절함. 이유는 모름.」','*꼬리 끝에서 불꽃 하나가 작게 튄다.','이유를 모르는 채로 친절하다고 적었습니다. 관찰은 정확했고 결론이 비어 있었던 겁니다.','이 종이를 어떻게 할지 정하지 못했습니다. 당신이 정해 주십시오.'],
+  r:[['기록을 태우는 건 제 원칙에 어긋납니다만.','*오스윈이 종이를 꼬리 불꽃에 댄다. 종이가 천천히 말린다.','이번 한 번은 원칙보다 기분을 따르겠습니다.'],['좋습니다. 장부 맨 뒤에 붙여 두지요.','*오스윈이 풀을 꺼내 종이를 꼼꼼히 붙인다.','틀린 기록도 기록입니다. 틀렸던 날을 잊지 않으려면요.'],['*오스윈은 「이유는 모름」을 지우지 않는다. 그 옆에 각주 표시를 달고 쪽 아래에 작은 글씨를 늘어놓는다.','각주가 본문보다 길어지겠군요. 괜찮습니다. 원래 중요한 건 각주에 있습니다.']]},
+ barg:{t:'지붕 위의 종이',a:['*지붕 위에서 대검 닦는 소리가 난다. 올라가 보니 바르그가 칼날 옆에 종이 한 장을 펴 놓았다.','…잊었을 때 쓴 거다. 이름 외우는 종이.','네 칸에는 이렇게 적혀 있다. 「집주인. 친절함. 이유는 모름.」','*바르그가 낮게 웃는다. 웃음이 길지 않다.','{B:이십 년 동안 베렌을 찾았다. 찾은 다음에 또 잊었다.|등 뒤에 둔 놈을 잊었다. 칼잡이한테는 제일 나쁜 일이다.}','두 번은 안 된다. 이걸 어떻게 할지 네가 정해라.'],
+  r:[['그래.','*바르그가 종이를 칼날로 한 번에 가른다. 반쪽씩 지붕 아래 바람에 날려 보낸다.','잊었던 놈은 여기서 끝이다.'],['…갖고 있으라고.','*바르그가 종이를 접어 대검 손잡이의 푸른 끈 사이에 끼운다.','끈 하나 더 묶은 셈 치지.'],['*바르그가 큰 손으로 연필을 쥐고 오래 망설인다. 「이유는 모름」 아래에 삐뚤삐뚤 적는다. {B:「끈을 묶어 준 손이라서.」|「등을 맡겨도 되는 놈.」}','…글씨 못 쓴다고 웃지 마라.']]},
+ kasimir:{t:'촛불 아래의 목록',a:['*응접실에 촛불 하나가 켜져 있다. 카시미르가 장갑 낀 손으로 종이 한 장을 들고 있다.','잊었던 동안 써 둔 목록입니다. 이백삼십 년 동안 이런 걸 써 본 적이 없습니다.','그대 칸이 재미있습니다. 「집주인. 친절함. 이유는 모름.」','*카시미르가 종이를 촛불에 비춰 본다. 제 글씨인데도 낯선 모양이다.','잊은 저도 그대를 친절하다고 적었군요. 저는 남의 친절을 쉽게 적는 사람이 아닌데요.','이걸 어떻게 할까요. 그대가 정하십시오. 저는 결정이 느린 편이라서요.'],
+  r:[['촛불이 마침 여기 있군요.','*종이 귀퉁이에 불이 옮겨 붙는다. 카시미르는 다 탈 때까지 손을 떼지 않는다.','뜨겁지 않습니다. 이 몸은 그런 게 편리하지요.'],['간직하라. 좋습니다.','*카시미르가 종이를 은 담뱃갑에 넣는다. 안에 든 것은 그것뿐이다.','오래 비워 둔 갑입니다. 이제야 넣을 게 생겼군요.'],['*카시미르가 펜촉을 촛불에 한 번 데운다. 「이유는 모름」 아래에 가는 글씨로 쓴다. 「계단에서 촛불이 기울던 저녁.」','이유는 하나면 충분합니다. 나머지는 천천히 적지요.']]},
+ ibre:{t:'현관 계단의 셈',a:['*새벽 순찰 시간인데 이브레가 현관 계단에 앉아 있다. 무릎 위에 종이 한 장이 있다.','잊었을 때 쓴 목록입니다. 저택 사람들 이름입니다. 매일 아침 셌습니다.','당신 칸입니다. 「집주인. 친절함. 이유는 모름.」','*이브레가 손가락으로 그 줄을 짚는다. 두 번 짚는다.','이유를 모르는데도 매일 아침 이 칸을 맨 먼저 셌습니다. 왜 그랬는지 이제 압니다.','이 종이는 셈이 끝났습니다. 어떻게 할지 명령해 주십시오.'],
+  r:[['알겠습니다.','*이브레가 종이를 현관 등잔에 태운다. 재를 손바닥에 모아 마당에 뿌린다.','셈이 끝난 것은 묻습니다. 우리 쪽 풍습입니다.'],['명령이라면 지니겠습니다.','*이브레가 종이를 갑옷 안쪽 비늘 사이에 끼운다.','여기라면 칼이 먼저 닿습니다. 종이는 무사할 겁니다.'],['*이브레가 「이유는 모름」을 지우고 한 글자씩 또박또박 적는다. 「앞에 서고 싶은 사람.」','…셈이 아니라 마음으로 적었습니다. 처음입니다.']]},
+ eno:{t:'물길 계단의 종이',a:['*지하 물길 계단에서 물소리가 난다. 에노가 발을 물에 담그고 종이 한 장을 들고 있다. 귀퉁이가 젖었다.','잊었을 때 쓴 거예요. 이름 외우는 종이.','당신 칸에는 이렇게 썼어요. 「집주인. 친절함. 이유는 모름.」','*에노가 종이를 물에 비춰 본다. 물속 글씨가 거꾸로 흔들린다.','이상해요. 남의 기억은 잔뜩 있는데 이 종이만 진짜 내 거였어요.','잊은 나도 나였나 봐요. 이걸 어떻게 할까요?'],
+  r:[['태우면 연기가 되죠. 연기는 언젠가 물로 돌아와요.','*에노가 종이를 등잔에 댄다. 재가 물길에 떨어져 천천히 흘러간다.','이제 저 아래 물고기들이 기억해 줄 거예요.'],['젖지 않게 할게요.','*에노가 종이를 말아 납작한 유리병에 넣고 마개를 꼭 닫는다.','병에 든 기억이 이제 무섭지 않아요. 내가 담은 거니까요.'],['*에노가 손가락에 물을 묻혀 「이유는 모름」 아래에 쓴다. 물 글씨가 마르기 전에 연필로 따라 쓴다. 「처음 만난 날 물맛이 따뜻해서.」','이것도 빌린 거 아니에요. 내 거예요.']]}
+};
+const rqeDue=()=>S.rq===3&&!S.rqE&&RQE[S.rqId]&&S.comps.includes(S.rqId)&&!(S.left||{})[S.rqId]&&S.taken!==S.rqId;
+const rqeActs=busy=>rqeDue()&&S.loc==='base'?[B('rqe',`${tkN(S.rqId)} — ${RQE[S.rqId].t}`,{sub:'✦ 되찾은 뒤의 밤',dis:busy})]:[];
+Object.assign(SCENE,{
+ rqe:()=>{const id=S.rqId,Q=RQE[id],n=tkN(id),T=`${n} — ${Q.t}`;
+  seq(id,T,Q.a,h=>tev(id,T,h,[['태워 버리자',()=>SCENE.rqeE(1)],['간직해',()=>SCENE.rqeE(2)],['「이유는 모름」 칸을 채우자',()=>SCENE.rqeE(3)]]))},
+ rqeE:k=>{const id=S.rqId,Q=RQE[id],n=tkN(id);S.rqE=k;aff(id,k===3?4:2);
+  jr(`${josa(n,'이','가')} 잊었던 동안 쓴 이름 종이를 들고 왔다. `+(k===1?'함께 태웠다.':k===2?`${n}이(가) 간직하기로 했다.`:'「이유는 모름」 칸에 이유를 적었다.'));save();
+  tev(id,`${n} — ${Q.t}`,tln(id,Q.r[k-1]),[['곁에 있는다',null]])}
+});
+Object.assign(CMD,{rqe:()=>{if(!S.act&&rqeDue()&&S.loc==='base')SCENE.rqe()}});
+
 /* ===== 3막 공통 사건 (v065) — S.c3 0 마지막 잔(여관) → 1 계단 아래(마그다의 배신, S.mgB h 망설임/b 배신) → 2 이데른 → 3 일곱째 문이 내 목소리에 열린다 → 4 옛 불(불 속의 목소리 · 할데온의 정체) → 세 갈래(S.route shep/ret/ext)
    로맨스 상대 이벤트 S.r3a(마지막 잔 전) · S.r3b(옛 불 뒤) ===== */
 Object.assign(FOES,{idern:{xp:60,n:'이데른',hp:300,tier:3,tier2:4,boss:true,pool:['censer','brand','triple'],pool2:['censer','brand','late','triple'],ph2:'이데른이 향로를 내던지고 칼을 두 손으로 쥔다. 맑던 눈이 처음으로 흔들린다.',intro:'회색 옷의 젊은 사내가 계단을 내려온다. 칼은 아직 칼집에 있다. “그대를 구하러 왔다.”',win:'이데른이 무릎을 꿇는다. 향로가 계단을 굴러 문에 부딪힌다.',loot:()=>({i:{band:2},g:R(10,16)})}});
@@ -5515,7 +5550,122 @@ Object.assign(SCENE,{
 Object.assign(CMD,{
  kr1:()=>{if(!S.act&&krDue()&&S.loc==='base')SCENE.kr1()},kr2:()=>{if(!S.act&&S.kr===1&&S.loc==='furn'&&S.party==='kasimir')SCENE.kr2()},kr3:()=>{if(!S.act&&S.kr===2&&S.loc==='silver'&&S.party==='kasimir')SCENE.kr3()},
  bn1:()=>{if(!S.act&&bnDue()&&S.loc==='base')SCENE.bn1()},bn2:()=>{if(!S.act&&S.bn===1&&S.loc==='under'&&S.party==='barg')SCENE.bn2()},bn3:()=>{if(!S.act&&S.bn===2&&S.loc==='rag'&&S.party==='barg')SCENE.bn3()}});
-window.__k2={get EV0(){return EV0},lnDue:()=>lnDue(),romxDue:id=>romxDue(id),QTALK,BQU:()=>BQU,BQC:()=>BQC,dlg:()=>({TALK,QA,QAT,QATX,QA6,MOOD,MOODT,TALKT,DEFL,ORX,RCX,CH,CHX,CMT,CMTN,MGT,RVT,GREETS,TIERL,JEAL,JEALR,QEND}),dbgR:()=>({ROMI,ROMD,ROMQ,ROMKEEP,ROMA,ROMEND,ROMBACK,ROMBK,romAcc}),MS,R4X,payDue,payLines,moodT,talkT,KNOW,PL,isAmn,easyB,MV,CFG,shNext:()=>shNext(),shStep:()=>{const x=shStepAct(false);return x?String(x).slice(0,80):null},bpick,FSIG,setAffk:k=>{AFFK=k},sxEnd,ev,aff,CH,travelSec,sayFmt,CMD,hurt,BW,tln,isB,TAL,STAL,RAB,RX,tal,stal,tlCan,tlAvail,px,skC,mhpB,LVMAX,SX,sxQ,sxStart,sxExplore,XEV,AEV,aevNext,aevFor,actN,met,KIDS,DSP,QA,CSK,cst,affName,TALK,CH,chNext,KQ,FIX,DECO,BOOK,comfort,comfortT,travelSec,roadFoe,get ENC_ON(){return ENC_ON},set ENC_ON(v){ENC_ON=v},SKL,OSK,gainXp,useSkill,get MW(){return MW},COMP,affTier,romOK,romReady,SCENE,EXP,joinComp,grantBase,grantPit,get DEV(){return DEV},get S(){return S},get PV(){return PV},ORIGIN,set S(v){S=v},get G(){return G},get C(){return C},CFG,FOES,TS,MV,press,bact,startBattle,endBattle,render,save,load,tick,scode,sdecode,legacyDecode,BW,TEST};
+/* ===== v092 낚시와 물고기 도감 1판 (설계: 「낚시와 물고기 도감 설계」) — 부두 끝 말뚝 다섯 · 낚시꾼 노엘 · 수동 낚시(전투의 고리 판정을 빌린다) · 드리워 두기(15분) · 이야기 탭 도감.
+   S.rod 낚싯대(노엘) · S.fd[id]={n 마릿수, mx 최대 크기, t 처음 잡은 때} · S.fm[id] 기억 조각을 읽음 ===== */
+const FSPOT={docks:{n:'부두 끝 말뚝',d:'기름 뜬 운하. 흔한 것이 많다.',ok:s=>!!s.rod}};
+const FRAR=['흔함','드묾','귀함','전설'];
+const FBAIT={none:['맨바늘',null],flour:['밀가루 반죽','flour'],moss:['이끼','moss'],meat:['고기 조각','meat']};
+const FISH={
+ gbung:{sp:'docks',n:'운하 잿빛 붕어',r:0,hp:4,sz:[12,24],w:60,bait:{},pat:[[0],[0,520],[0,560]],d:'운하 아랫목에서 잡히는 바로 그 생선. 눈이 흐리다. 기름 냄새가 배어 있어 굽기 전에 소금물에 한참 담가야 한다.',hint:'어떤 미끼든 문다. 맨바늘에도.'},
+ loach:{sp:'docks',n:'기름띠 미꾸리',r:0,hp:5,sz:[9,18],w:45,bait:{moss:2},pat:[[0,380],[0,380,760]],d:'몸에 무지갯빛 기름띠가 둘렀다. 씻어도 빠지지 않는다. 하칸골 배수구 근처에서 자라 부두까지 흘러온다.',hint:'이끼를 좋아한다.'},
+ ayu:{sp:'docks',n:'등불 쫓는 은어',r:1,hp:7,sz:[15,28],w:12,bait:{flour:1.5},pat:[[0,450,900],[0,300],[0,'f',450,750]],d:'밤이면 가스등 그림자를 따라 헤엄친다. 등이 한 번 흐려지면 떼가 한꺼번에 흩어진다.',hint:'가스등 그림자가 길게 눕는 물에서 논다. 드물게.',
+  mem:['*비늘 사이에 그을음 같은 것이 끼어 있다. 손톱으로 긁자 목소리 한 줄이 묻어난다.','「에다, 오늘은 마흔둘 다 켜고 올게. 다 켜면 아빠 이름 불러 줘.」','*목소리가 흩어진다. 은어의 눈이 아주 잠깐 등불처럼 밝다.']},
+ pike:{sp:'docks',n:'그물 찢는 강꼬치',r:1,hp:9,sz:[40,75],w:6,bait:{meat:4},pat:[[0,600],[0,250,500],[0,'f',600,850]],d:'이빨이 바늘처럼 촘촘하다. 부두 어부들의 그물을 찢고 다녀서 미움을 받는다. 고기 냄새에 성질을 못 참는다.',hint:'고기 조각을 달면 성질을 못 참는다.',
+  mem:['*배 속에서 젖은 종잇조각이 나온다. 장부를 찢은 것이다. 글씨가 물에 번지는 대로 목소리가 된다.','「오늘 자루는 가벼웠다. 아이였다. 나는 장부에 어른이라고 적었다. 그래야 값이 맞으니까.」','*종이가 손 안에서 풀어진다. 회색 마차의 바퀴 소리 같은 것이 한 번 지나간다.']},
+ carp:{sp:'docks',n:'닻 문장 잉어',r:2,hp:14,sh:3,sz:[50,90],w:0,bait:{flour:9},pat:[[0,500,1000],[0,'f',350,700],[0,300,600,900],[0,700]],d:'비늘에 닻 모양 무늬가 있다. 오르빌 상회가 배 열두 척을 띄운 해에 운하에 풀었다는 소문이 있다.',hint:'빵 냄새를 좋아한다. 밀가루 반죽에만 문다.',
+  mem:['*아가미 안쪽 비늘 한 장이 유난히 따뜻하다. 떼어 내 손바닥에 올리자 오래된 웃음소리가 난다.','「막내야, 이 잉어 보거라. 닻 문장이 있지. 우리 배가 열두 척이 되던 날 운하에 풀었단다.」','「이 녀석이 백 살이 되면 너도 아버지만큼 늙었겠구나.」','*아이 대답은 들리지 않는다. 비늘이 식는다.']}
+};
+const FP=s=>Object.keys(FSPOT).filter(k=>FSPOT[k].ok(s||S));
+const fishHere=()=>S.rod&&FSPOT[S.loc]&&FSPOT[S.loc].ok(S);
+const fdN=()=>Object.keys(S.fd||{}).filter(k=>FISH[k]).length;
+const noelOK=()=>S.loc==='docks'&&(S.night||0)>=1;
+const fishActs=busy=>{const a=[];if(!noelOK()&&!fishHere())return a;
+  if(noelOK())a.push(B('noel',S.rod?'낚시꾼 노엘':'부두 끝의 늙은 낚시꾼',{sub:S.rod?`잡은 물고기 ${fdN()}가지`:'✦ 찌가 흔들린다',dis:busy}));
+  if(fishHere()){a.push(B('fishgo','낚시한다',{sub:FSPOT[S.loc].n+' · 직접 낚는다',dis:busy}));a.push(B('fishauto','낚싯대를 드리워 둔다',{sub:fmt(900*SEC())+' · 흔한 것 몇 마리',dis:busy}))}
+  return a};
+const fpick=(sp,bait)=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp===sp&&f.r<3).map(([k,f])=>[k,(f.w||0)*((f.bait||{})[bait]||1)+(f.w===0&&(f.bait||{})[bait]?f.bait[bait]:0)]).filter(x=>x[1]>0);
+  let t=L.reduce((a,x)=>a+x[1],0),r=Math.random()*t;for(const[k,w]of L){r-=w;if(r<=0)return k}return L[0][0]};
+const fsize=(f,q)=>{const[a,b]=f.sz;return Math.round((a+(b-a)*Math.min(1,.15+.55*q+.3*Math.random()))*10)/10};
+function fishRecord(id,sz){S.fd=S.fd||{};const o=S.fd[id]||{n:0,mx:0,t:Date.now()},nw=!S.fd[id],rec=sz>o.mx;o.n++;if(rec)o.mx=sz;S.fd[id]=o;
+  if(nw)jr(`물고기 도감에 「${FISH[id].n}」이 올랐다. ${sz}cm.`);return{nw,rec}}
+function fishLoot(id){const f=FISH[id];return f.r>=2?2:1}
+/* 수동 낚시 화면 */
+let FG=null;
+function fishEl(){let o=document.getElementById('fov');if(!o){o=document.createElement('div');o.id='fov';o.className='ovl';o.style.zIndex=36;document.body.appendChild(o)}return o}
+function fishOpen(){if(S.act)return;const o=fishEl();const bs=Object.entries(FBAIT).filter(([k,b])=>!b[1]||(S.inv[b[1]]||0)>0);
+  o.innerHTML=`<div class="pcard"><h2>${FSPOT[S.loc].n}</h2><p class="m">${FSPOT[S.loc].d}</p><p>미끼를 고른다.</p><div class="btns">${bs.map(([k,b])=>`<button class="btn" data-fb="${k}">${b[0]}${b[1]?`<small>${S.inv[b[1]]}개</small>`:'<small>흔한 것만</small>'}</button>`).join('')}<button class="btn" data-fx="1">그만둔다</button></div></div>`;o.classList.add('on')}
+function fishClose(){FG=null;const o=fishEl();o.classList.remove('on');o.innerHTML='';render()}
+function fishCast(bait){const b=FBAIT[bait];if(b[1]){if(!(S.inv[b[1]]>0))return;add(b[1],-1)}readCols();const id=fpick(S.loc,bait),f=FISH[id];
+  FG={id,f,bait,st:'wait',beats:[],ten:0,tmax:3,hp:f.hp,sh:f.sh||0,pq:0,pn:0,msg:'찌가 기름 뜬 물 위에서 천천히 흔들린다.',fx:[],t0:performance.now()};
+  const o=fishEl();o.innerHTML=`<div class="pcard fishc"><h2>${FSPOT[S.loc].n}</h2><p class="m" id="fmsg"></p><canvas id="fcv" width="280" height="280" style="display:block;margin:6px auto;width:280px;height:280px"></canvas><div id="fhud" class="m" style="text-align:center"></div><div class="btns"><button class="btn pri" data-fh="1" id="fbtn">챔질<small><kbd>Space</kbd></small></button></div></div>`;o.classList.add('on');
+  const t=performance.now(),E=S.party==='eno'&&!isAmn('eno')?.6:1,n=Math.random()*3|0;let at=t+900*E;
+  for(let i=0;i<n;i++){at+=(600+Math.random()*900)*E;FG.beats.push({T:at,a:650*DF().sp,f:1,bite:1})}
+  at+=(700+Math.random()*1200)*E;FG.beats.push({T:at,a:650*DF().sp,bite:1});
+  if(E<1)FG.msg='에노가 물가에 쪼그려 앉는다. “저기요. 저 아래에 있어요.”';
+  requestAnimationFrame(fishLoop)}
+function fishPat(){const f=FG.f,P=f.pat[Math.random()*f.pat.length|0],t=performance.now()+700,sp=DF().sp;let fe=0;
+  P.forEach(x=>{if(x==='f'){fe=1;return}FG.beats.push({T:t+x*sp,a:620*sp,f:fe});fe=0})}
+function fishWin(){const D=DF();return{p:D.p,d:D.d*.85}}
+function fishPress(){if(!FG)return;const t=performance.now(),W=fishWin();const nx=FG.beats.filter(b=>!b.res).sort((a,b)=>a.T-b.T)[0];
+  if(FG.st==='wait'){if(!nx)return;const d=Math.abs(t-nx.T);
+    if(d>W.d){FG.msg='너무 일찍 챘다. 찌가 다시 떠오른다.';return}
+    if(nx.f){fishEnd('fake');return}
+    nx.res=1;FG.st='fight';FG.beats=[];FG.msg='걸렸다! 줄이 팽팽해진다. 당길 때마다 박자를 맞춰 감는다.';SND.parry();fishPat();return}
+  if(FG.st!=='fight'||!nx)return;const d=Math.abs(t-nx.T);if(d>W.d*1.4)return;nx.res=1;
+  if(nx.f){FG.ten++;FG.msg='속임수였다. 줄이 한 번 튄다.';FG.fx.push({k:'hit',t});SND.warn();return}
+  if(d<=W.p){FG.pn++;FG.pq++;FG.fx.push({k:'parry',t,r:Math.random()});SND.parry();if(FG.sh>0){FG.sh--;FG.msg=FG.sh?'버티던 힘이 한 번 꺾인다.':'버티던 힘이 다 꺾였다!'}else{FG.hp-=2;FG.msg='딱 맞춰 감았다.'}if(FG.ten>0)FG.ten--}
+  else if(d<=W.d){FG.pn++;FG.pq+=.5;FG.fx.push({k:'dodge',t});SND.dodge();if(FG.sh>0)FG.msg='감았지만 아직 버틴다.';else{FG.hp-=1;FG.msg='감았다.'}}
+  else{FG.ten++;FG.msg='박자가 어긋났다. 줄이 삐걱인다.';FG.fx.push({k:'hit',t});SND.warn()}}
+function fishLoop(){if(!FG||!document.getElementById('fcv'))return;const t=performance.now(),W=fishWin();
+  for(const b of FG.beats){if(b.res)continue;if(t>b.T+W.d*1.4){b.res=1;
+    if(FG.st==='wait'){if(!b.f){fishEnd('miss');return}}
+    else if(!b.f){FG.ten++;FG.msg='놓쳤다. 물고기가 줄을 끌고 간다.';FG.fx.push({k:'hit',t});SND.warn()}}}
+  if(FG.st==='fight'){if(FG.ten>=FG.tmax){fishEnd('snap');return}
+    if(FG.hp<=0){fishEnd('catch');return}
+    if(!FG.beats.some(b=>!b.res)){FG.beats=[];fishPat()}}
+  fishDraw(t);requestAnimationFrame(fishLoop)}
+function fishDraw(t){const c=document.getElementById('fcv').getContext('2d'),M=140,R=36;c.clearRect(0,0,280,280);
+  c.strokeStyle=COL['--b'];c.lineWidth=1;c.beginPath();c.arc(M,M,R*3.4,0,7);c.stroke();
+  c.strokeStyle=COL['--a'];c.lineWidth=2;c.beginPath();c.arc(M,M,R,0,7);c.stroke();
+  c.save();c.translate(M,M);c.strokeStyle=COL['--a'];c.lineWidth=1.5;c.globalAlpha=.7;
+  if(FG.st==='wait'){const y=Math.sin(t/300)*3;c.beginPath();c.moveTo(0,-14+y);c.lineTo(0,10+y);c.stroke();c.beginPath();c.arc(0,-2+y,5,0,7);c.stroke()}
+  else{c.beginPath();c.ellipse(0,0,R*.62,R*.3,0,0,7);c.stroke();c.beginPath();c.moveTo(R*.6,0);c.lineTo(R*.9,-R*.22);c.lineTo(R*.9,R*.22);c.closePath();c.stroke();c.beginPath();c.arc(-R*.32,-R*.06,2,0,7);c.stroke()}
+  c.restore();c.globalAlpha=1;
+  const nx=FG.beats.filter(b=>!b.res).sort((a,b)=>a.T-b.T)[0];
+  for(const b of FG.beats){if(b.res||t<b.T-b.a)continue;let k=1+Math.max(0,(b.T-t)/b.a)*2.4;if(t>b.T)k=Math.max(.55,1-(t-b.T)/400);const first=b===nx;
+    c.globalAlpha=first?1:.38;c.strokeStyle=COL['--t'];c.lineWidth=first?2.6:1.2;if(b.f)c.setLineDash([4,5]);c.beginPath();c.arc(M,M,R*k,0,7);c.stroke();c.setLineDash([])}
+  c.globalAlpha=1;FG.fx=FG.fx.filter(f=>t-f.t<320);
+  for(const f of FG.fx){const q=1-(t-f.t)/320;c.globalAlpha=q;if(f.k==='parry'){c.strokeStyle=COL['--kw'];c.lineWidth=2;c.beginPath();c.arc(M,M,R,0,7);c.stroke()}else if(f.k==='dodge'){c.fillStyle=COL['--t'];c.globalAlpha=q*.16;c.beginPath();c.arc(M,M,R,0,7);c.fill()}else{c.fillStyle=COL['--bad'];c.globalAlpha=q*.4;c.beginPath();c.arc(M,M,R,0,7);c.fill()}}
+  c.globalAlpha=1;
+  const m=document.getElementById('fmsg');if(m&&m.textContent!==FG.msg)m.textContent=FG.msg;
+  const h=document.getElementById('fhud');if(h){const s=FG.st==='fight'?`줄 긴장 ${'◆'.repeat(FG.ten)}${'◇'.repeat(Math.max(0,FG.tmax-FG.ten))}`+(FG.sh>0?` · 버티기 ${'▮'.repeat(FG.sh)}`:'')+` · 힘 ${Math.max(0,FG.hp)}/${FG.f.hp}`:'찌가 쑥 들어갈 때 챈다. 점선은 가짜 입질이다.';if(h.textContent!==s)h.textContent=s}
+  const bt=document.getElementById('fbtn');if(bt){const l=FG.st==='fight'?'감기':'챔질';if(!bt.textContent.startsWith(l))bt.innerHTML=`${l}<small><kbd>Space</kbd></small>`}}
+function fishEnd(k){const f=FG.f,id=FG.id,q=FG.pn?FG.pq/FG.pn:0;FG.st='done';const o=fishEl();let h='',btn='다시 던진다';
+  if(k==='catch'){const sz=fsize(f,q),R=fishRecord(id,sz),n=fishLoot(id);add('fish',n);S.fm=S.fm||{};const mem=f.mem&&R.nw;if(mem)S.fm[id]=1;
+    h=`<h2>${f.n}</h2><p class="m">${FRAR[f.r]} · ${sz}cm${R.rec&&!R.nw?' · 최대 크기 갱신':''}${R.nw?' · 도감에 새로 올랐다':''}</p><p>${f.d}</p>`+(mem?`<div class="card">${preH(f.mem)}</div>`:'')+`<p class="m">생선 ${n} 얻었다.</p>`;SND.perfect&&SND.perfect()}
+  else if(k==='snap')h='<h2>줄이 끊겼다</h2><p>팽팽하던 줄이 툭 끊긴다. 물 아래로 무언가 커다란 그림자가 멀어진다.</p>';
+  else if(k==='fake')h='<h2>헛챔질</h2><p>찌만 흔들렸을 뿐이다. 미끼가 바늘에서 떨어져 나간다. 물 아래에서 무언가 비웃듯 지나간다.</p>';
+  else h='<h2>놓쳤다</h2><p>찌가 쑥 들어갔다가 다시 떠오른다. 미끼만 사라졌다.</p>';
+  save();o.innerHTML=`<div class="pcard">${h}<div class="btns"><button class="btn" data-fr="1">${btn}</button><button class="btn pri" data-fx="1">낚싯대를 거둔다</button></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#fov [data-fb],#fov [data-fx],#fov [data-fh],#fov [data-fr]');if(!b)return;
+  if(b.dataset.fb)fishCast(b.dataset.fb);else if(b.dataset.fh)fishPress();else if(b.dataset.fr)fishOpen();else if(b.dataset.fx)fishClose()});
+document.addEventListener('keydown',e=>{if(FG&&FG.st!=='done'&&(e.code==='Space'||e.code==='KeyF')){e.preventDefault();e.stopPropagation();fishPress()}},true);
+/* 드리워 두기 */
+function fishAutoEnd(a){const sp=a.at,C=Object.entries(FISH).filter(([k,f])=>f.sp===sp&&f.r===0),U=Object.entries(FISH).filter(([k,f])=>f.sp===sp&&f.r===1);
+  const n=2+(Math.random()*3|0)+(a.bait&&a.bait!=='none'?1:0),got={},news=[];
+  for(let i=0;i<n;i++){const[k]=C[Math.random()*C.length|0];got[k]=(got[k]||0)+1}
+  if(U.length&&Math.random()<(a.bait&&a.bait!=='none'?.35:.2)){const[k]=U[Math.random()*U.length|0];got[k]=(got[k]||0)+1}
+  let fishN=0;Object.entries(got).forEach(([k,c])=>{for(let i=0;i<c;i++){const R=fishRecord(k,fsize(FISH[k],.3));if(R.nw)news.push(FISH[k].n)}fishN+=c});add('fish',fishN);
+  log(`${FSPOT[sp].n}에 드리워 둔 낚싯대를 거뒀다.`);save();
+  pop('낚싯대를 거둔다',{i:{fish:fishN},n:[Object.entries(got).map(([k,c])=>`${FISH[k].n} ${c}마리`).join(' · ')+'.',news.length?`도감에 새로 올랐다: ${news.join(' · ')}.`:'',U.some(([k])=>got[k])?'드문 것이 하나 섞였다. 기억 조각은 직접 낚아야 나온다.':''].filter(Boolean)})}
+Object.assign(SCENE,{
+ noel0:()=>ev('부두 끝의 늙은 낚시꾼','<p>부두 끝 말뚝에 늙은 잉그라드 하나가 걸터앉아 있다. 수달 머리에 수염이 하얗다. 낚싯대 끝 찌가 기름 뜬 물 위에서 흔들린다.</p><p>늙은 낚시꾼 — “쉿. 지금 문다. …아니군. 운하 물고기는 거짓말을 잘해.”</p><p>늙은 낚시꾼 — “처음 보는 얼굴이네. 노엘이야. 낚시할 줄 알아? 모르면 배우면 되지. 나도 예순 해 전엔 몰랐어.”</p><p class="m">노엘이 발치의 낡은 낚싯대 하나를 내민다. 손잡이에 이빨 자국이 있다.</p><p>노엘 — “찌가 흔들린다고 다 무는 게 아니야. 찌가 쑥 들어갈 때 채. 칼싸움이랑 같아. 박자야.”</p><p>노엘 — “잡은 놈은 크기를 재서 나한테 알려 줘. 적어 두는 게 내 낙이거든.”</p>'+pline({kirien:'수달 냄새. 오랜만이다. 우리 동네에도 수달 할아버지가 있었어.',oswin:'물고기 크기를 적는 장부라. 그것도 기록은 기록이지요.',ibre:'기다리는 일이라면 저도 잘합니다.',kasimir:'운하에서 낚시라니. 언덕 사람들은 상상도 못 할 취미입니다.',barg:'…칼보다 오래 기다려야 하는 일이군.',eno:'저 물 아래에 많이 있어요. 다들 배고파요.'}),
+  [['낚싯대를 받는다',()=>{S.rod=1;jr('부두 끝에서 늙은 낚시꾼 노엘을 만났다. 낡은 낚싯대를 받았다. 잡은 물고기는 이야기 탭 물고기 도감에 오른다.');save();ev('낚시꾼 노엘','<p>노엘 — “좋아. 미끼는 아무거나 달아도 되지만 놈들도 입맛이 있어. 빵 냄새 좋아하는 놈, 고기 좋아하는 놈.”</p><p>노엘 — “자리가 좋으면 드리워 두고 딴생각을 해도 돼. 그럼 흔한 놈들만 걸리지. 귀한 놈은 손으로 낚아야 해.”</p>',[['고맙다고 한다',null]],1)}]]),
+ noel:()=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp==='docks'&&!(S.fd||{})[k]),H={carp:'닻 문장 잉어는 빵 냄새를 좋아해. 오르빌네 막내가 맨날 빵을 던져 줬다더군.',ayu:'은어는 등불을 쫓아. 가스등 그림자가 물에 길게 누운 데서 놀지. 자주는 안 나와.',pike:'강꼬치는 그물을 찢어. 고기 조각을 달면 성질을 못 참지.',loach:'미꾸리는 이끼를 좋아해. 하칸골에서 흘러온 놈들이라 기름 맛이 나.',gbung:'잿빛 붕어? 그건 맨바늘에도 물어. 눈이 흐려서 뭐든 먹이로 보이거든.'};
+  const best=Object.entries(S.fd||{}).filter(([k])=>FISH[k]).sort((a,b)=>b[1].mx-a[1].mx)[0];
+  ev('낚시꾼 노엘',`<p class="m">노엘이 찌에서 눈을 떼지 않고 고개만 끄덕인다.</p><p>노엘 — “${best?`지금까지 네 기록 중엔 ${FISH[best[0]].n} ${best[1].mx}cm가 제일 크군. 적어 뒀어.`:'아직 아무것도 못 잡았나. 괜찮아. 첫 마리가 제일 어려워.'}”</p><p>노엘 — “${L.length?H[L[Math.random()*L.length|0][0]]:'이 부두 놈들은 다 잡았군. 더 큰 물로 가 봐. 물길 아래엔 기억을 삼킨 메기가 산대. 본 놈들은 다 뭘 잊어버렸다더군.'}”</p>`,[['자리를 뜬다',null]],1)}
+});
+Object.assign(CMD,{noel:()=>{if(S.act||!noelOK())return;S.rod?SCENE.noel():SCENE.noel0()},fishgo:()=>{if(!S.act&&fishHere())fishOpen()},
+ fishauto:()=>{if(S.act||!fishHere())return;const bs=Object.entries(FBAIT).filter(([k,b])=>!b[1]||(S.inv[b[1]]||0)>0);
+  ev('낚싯대를 드리워 둔다',`<p>${FSPOT[S.loc].n}. 낚싯대를 말뚝에 묶어 두고 기다린다. ${fmt(900*SEC())} 동안 다른 일은 못 한다.</p><p class="m">흔한 물고기 몇 마리와 가끔 드문 것 하나. 미끼를 달면 조금 더 잘 문다.</p>`,bs.map(([k,b])=>[b[0]+(b[1]?` (${S.inv[b[1]]})`:''),()=>{if(b[1])add(b[1],-1);startAct({t:'q',at:S.loc,bait:k,l:'낚싯대를 드리워 두기',d:900})}]).concat([['그만둔다',null]]))}});
+/* 이야기 탭 도감 */
+function fishDex(){if(!S.rod)return '';const sps=Object.keys(FSPOT),tot=Object.keys(FISH).length;
+  return `<div class="card"><h2>물고기 도감 <span class="m">${fdN()}/30</span></h2>`+sps.map(sp=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp===sp);
+   return `<p><b>${FSPOT[sp].n}</b> <span class="m">${L.filter(([k])=>(S.fd||{})[k]).length}/${L.length}</span></p>`+L.map(([k,f])=>{const o=(S.fd||{})[k];
+    return o?`<details class="ms"><summary><b>${f.n}</b> <span class="m">${FRAR[f.r]} · 최대 ${o.mx}cm · ${o.n}마리</span></summary><div class="m">${f.d}</div>${f.mem&&(S.fm||{})[k]?`<div class="m">${preH(f.mem)}</div>`:f.mem?'<div class="m">기억 조각은 직접 낚을 때 나온다.</div>':''}</details>`
+     :`<div class="ms"><b>？？？</b> <span class="m">${FRAR[f.r]} · ${f.hint}</span></div>`}).join('')}).join('')+`<p class="m">아직 열리지 않은 낚시터가 다섯 곳 있다.</p></div>`}
+
+window.__k2={get FG(){return FG},FISH,fishPress,fishCast,fishAutoEnd,get EV0(){return EV0},lnDue:()=>lnDue(),romxDue:id=>romxDue(id),QTALK,BQU:()=>BQU,BQC:()=>BQC,dlg:()=>({TALK,QA,QAT,QATX,QA6,MOOD,MOODT,TALKT,DEFL,ORX,RCX,CH,CHX,CMT,CMTN,MGT,RVT,GREETS,TIERL,JEAL,JEALR,QEND}),dbgR:()=>({ROMI,ROMD,ROMQ,ROMKEEP,ROMA,ROMEND,ROMBACK,ROMBK,romAcc}),MS,R4X,payDue,payLines,moodT,talkT,KNOW,PL,isAmn,easyB,MV,CFG,shNext:()=>shNext(),shStep:()=>{const x=shStepAct(false);return x?String(x).slice(0,80):null},bpick,FSIG,setAffk:k=>{AFFK=k},sxEnd,ev,aff,CH,travelSec,sayFmt,CMD,hurt,BW,tln,isB,TAL,STAL,RAB,RX,tal,stal,tlCan,tlAvail,px,skC,mhpB,LVMAX,SX,sxQ,sxStart,sxExplore,XEV,AEV,aevNext,aevFor,actN,met,KIDS,DSP,QA,CSK,cst,affName,TALK,CH,chNext,KQ,FIX,DECO,BOOK,comfort,comfortT,travelSec,roadFoe,get ENC_ON(){return ENC_ON},set ENC_ON(v){ENC_ON=v},SKL,OSK,gainXp,useSkill,get MW(){return MW},COMP,affTier,romOK,romReady,SCENE,EXP,joinComp,grantBase,grantPit,get DEV(){return DEV},get S(){return S},get PV(){return PV},ORIGIN,set S(v){S=v},get G(){return G},get C(){return C},CFG,FOES,TS,MV,press,bact,startBattle,endBattle,render,save,load,tick,scode,sdecode,legacyDecode,BW,TEST};
 applyTheme();load();if(DEV)devInit();render();if(S&&S.pro!==99)prologue();setInterval(tick,500);caps();
 </script>
 </body>

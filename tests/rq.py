@@ -27,6 +27,9 @@ with sync_playwright() as p:
     s=E(pg,"window.__k2.S");assert s['rq']==2 and s['rqW']=='hald' and s['hald']==2
     go(pg,'base','ibre');a0=E(pg,"window.__k2.S.aff.kasimir");pg.click('button[data-c=rq2]');listen(pg);t=pg.inner_text('#ov');assert '일곱 매듭을 푼다' in t and '촛불이 기울던' in t,t[:300];choose(pg,'곁에 앉는다')
     s=E(pg,"window.__k2.S");assert s['amn'] is None and s['rq']==3 and s['aff']['kasimir']==a0+4
+    pg.wait_for_timeout(150);pg.click('button[data-c=rqe]');listen(pg);t=pg.inner_text('#ov');assert '이유는 모름' in t and '은 담뱃갑' not in t,t[:300]
+    choose(pg,'칸을 채우자');t=pg.inner_text('#ov');assert '촛불이 기울던 저녁' in t,t[:300];choose(pg,'곁에 있는다')
+    s=E(pg,"window.__k2.S");assert s['rqE']==3 and s['aff']['kasimir']==a0+8;assert pg.locator('button[data-c=rqe]').count()==0
     assert E(pg,"window.__k2.isAmn('kasimir')")==False
     print('path hald ok')
     E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{amn:'pit',rq:0,br:5,rqId:null,rqW:null,hdq:1,loc:'base'});K.render()}")
