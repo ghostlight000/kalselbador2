@@ -19,12 +19,12 @@ with sync_playwright() as p:
     from collections import Counter
     c=Counter(x[0] for x in F);assert all(v==5 for v in c.values()) and len(c)==6,c
     assert sum(1 for x in F if x[1]==3)==3
-    assert all(x[2] for x in F if x[1] in (1,2)) and not any(x[2] for x in F if x[1] in (0,3))
+    assert all(x[2] for x in F if x[1] in (1,2,3)) and not any(x[2] for x in F if x[1]==0)
     # 낚싯대만 있을 때: 부두만
     E(pg,"()=>{const K=window.__k2;K.S.night=1;K.S.rod=1;K.S.ftut=1;K.S.inv.meat=5;K.S.inv.moss=5;K.S.inv.flour=5;K.S.loc='works';K.render()}")
     assert pg.locator('.M button[data-c=fishgo]').count()==0
     pg.click('button[data-c=tab][data-a=story]');pg.wait_for_timeout(150);t=pg.inner_text('.M')
-    assert '아직 열리지 않은 낚시터' in t and '하칸골 냉각수로' not in t and '/30' in t and '기억 조각 0/' in t,t[:600]
+    assert '아직 열리지 않은 낚시터' in t and '하칸골 냉각수로' not in t and '/30' in t and '기억 조각 0/18' in t,t[:600]
     pg.click('button[data-c=tab][data-a=place]');pg.wait_for_timeout(100)
     # 2막: 하칸골·변두리 · 물길 아래(a2>=2)
     E(pg,"()=>{const K=window.__k2;K.S.eda=1;K.S.a2=2;K.render()}")
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     E(pg,"()=>{const K=window.__k2;K.S.loc='docks';K.render()}")
     pg.click('.M button[data-c=noel]');t=pg.inner_text('#ov');assert '냉각수로' in t,t
     assert set(E(pg,"Object.keys(window.__k2.S.fsn)"))=={'works','outskirts','under'}
-    pg.click('#ov.on .btn');pg.wait_for_timeout(80)
+    pg.click('#ov.on button:has-text("자리를 뜬다")');pg.wait_for_timeout(80)
     # 하칸골 냉각수로에서 직접 낚기: 그 낚시터 물고기만 걸린다
     E(pg,"()=>{const K=window.__k2;K.S.loc='works';K.render()}")
     pg.click('.M button[data-c=fishgo]');pg.click('#fov [data-fm=hand]');pg.click('#fov [data-fb=none]');pg.wait_for_selector('#fcv')
