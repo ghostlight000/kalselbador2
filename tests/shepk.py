@@ -63,7 +63,7 @@ with sync_playwright() as p:
     pg.click('#bov .btn.pri');E(pg,"()=>{const G=window.__k2.G;G.fhp=0}");E(pg,"window.__k2.bact('atk')");pg.wait_for_function('!window.__k2.G.on',timeout=10000)
     pg.wait_for_timeout(300)
     if pg.locator('#ov.on .btn.pri').count():okpop(pg)
-    skipcine(pg);t=pg.inner_text('#ov');assert '둘째 의자' in t and '이제 같이 세자' in t and '다른 대답을 여러 번' in t,t;choose(pg,'이야기를 덮는다')
+    skipcine(pg);t=pg.inner_text('#ov');assert '둘째 의자' in t and '이제 같이 세자' in t and '다른 대답을 여러 번' in t,t;assert '이름부터 묻는다' in t and '아들의 숨을 센다' in t,t;choose(pg,'이야기를 덮는다')
     assert E(pg,"window.__k2.S.end")=='shepK'
     pg.click('button[data-c=tab][data-a=story]');pg.wait_for_timeout(150);t=pg.inner_text('.M');assert '베렌의 병' in t and '7/7' in t and '떠나던 밤' in t,t[:400]
     E(pg,"()=>{const K=window.__k2;K.S.hp=999;K.S.bstory='shbl';K.startBattle('fight','squad')}");pg.wait_for_function('window.__k2.G.on');pg.click('#bov .btn.pri');pg.wait_for_timeout(100)
