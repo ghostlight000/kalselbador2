@@ -393,7 +393,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v093';
+const K='kalsel2',VER='v094';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -3082,8 +3082,8 @@ Object.assign(CMD,CRAFT_CMD);
 Object.assign(FOES,{
  squad:{xp:22,n:'정화자 분대',hp:190,tier:3,pool:['censer','brand','triple'],intro:'회색 옷 셋이 한 몸처럼 움직인다. 향로 사슬이 한꺼번에 돈다.',win:'분대가 흩어진다. 향로 하나가 바닥에서 계속 연기를 뿜는다.',loot:()=>({i:{band:1},g:R(4,8)})},
  pourer:{xp:22,n:'기억을 붓는 일꾼',hp:180,tier:3,pool:['pour','loom','ooze'],intro:'가죽 앞치마를 두른 일꾼이 국자를 든다. 국자 안에서 무언가 속삭인다.',win:'국자가 바닥에 떨어진다. 쏟아진 것이 잠깐 누군가의 웃음소리를 낸다.',loot:()=>({i:{ash:2,oil:1},g:R(3,7)})},
- keeper:{xp:55,n:'노 지기',hp:300,tier:3,tier2:4,boss:true,pool:['pour','hook','stamp'],pool2:['pour','funnel','late','ooze'],ph2:'노 지기가 투구 덮개를 연다. 그 안에도 불이 탄다.',intro:'3번 노 앞에 쇠 투구를 쓴 거구가 선다. 집게 끝에서 푸른 불똥이 떨어진다.',win:'노 지기가 무릎을 꿇는다. 투구 틈으로 새던 불이 꺼진다.',loot:()=>({i:{scrap:3,warm:1},g:R(8,14)})},
- ulrik:{xp:60,n:'울릭',hp:300,tier:3,tier2:4,boss:true,pool:['swing','triple','stamp'],pool2:['swing','voices','late','triple'],ph2:'울릭이 이마의 재를 손바닥으로 문지른다. 눈빛이 비어 간다.',intro:'회색 옷 위에 맨발. 늑대 머리의 기사가 대검을 땅에 꽂는데 이마에 재로 그은 줄이 셋이다.',win:'울릭이 대검을 놓친다. 이마의 줄 하나가 땀에 번져 지워진다.',loot:()=>({i:{band:1},g:R(8,14)})}
+ keeper:{xp:55,n:'노 지기',hp:300,tier:3,tier2:4,boss:true,pool:['pour','hook','stamp'],pool2:['pour','funnel','late','ooze'],ph2:{h:'투구 덮개가 열린다',s:'그 안에도 불이 탄다',l:'노 지기가 투구 덮개를 연다. 그 안에도 불이 탄다.'},intro:'3번 노 앞에 쇠 투구를 쓴 거구가 선다. 집게 끝에서 푸른 불똥이 떨어진다.',win:'노 지기가 무릎을 꿇는다. 투구 틈으로 새던 불이 꺼진다.',loot:()=>({i:{scrap:3,warm:1},g:R(8,14)})},
+ ulrik:{xp:60,n:'울릭',hp:300,tier:3,tier2:4,boss:true,pool:['swing','triple','stamp'],pool2:['swing','voices','late','triple'],ph2:{h:'이마의 재가 번진다',s:'울릭의 눈빛이 비어 간다',l:'울릭이 이마의 재를 손바닥으로 문지른다. 눈빛이 비어 간다.'},intro:'회색 옷 위에 맨발. 늑대 머리의 기사가 대검을 땅에 꽂는데 이마에 재로 그은 줄이 셋이다.',win:'울릭이 대검을 놓친다. 이마의 줄 하나가 땀에 번져 지워진다.',loot:()=>({i:{band:1},g:R(8,14)})}
 });
 // 추격 미니게임 — 저택 글 모험 화면을 빌린다. 갈림길마다 제한 시간, 등불이 기우는 길은 들킨다
 let CHS=null;
@@ -3617,7 +3617,7 @@ function maybePhase(then){
     G.ph=2;G.next=bpick();G.st='wait';if(G.shmax){G.sh=G.shmax;G.brk=0}brender();
     const mdie=G.kind==='fight'&&G.foe==='lamp'&&S.mort===1&&!S.party;if(mdie){G.mdown=1;G.ward=0}
     const awk=G.kind==='fight'&&G.foe==='awc'&&!S.mg;if(awk)G.awk=1;
-    const P2=awk?{h:'목 안쪽이 뜨겁다',s:'모르는 말이 혀끝까지 차오른다',l:'수거인이 풀무 마개를 뽑는다. 강의실의 가스등 불꽃이 일제히 나를 향해 기운다. 목 안쪽에서 처음 듣는 말이 차오른다.'}:mdie?{h:'모르텐이 쓰러진다',s:'등불이 내 머리 위로 떨어진다',l:'모르텐이 나를 밀쳐 내고 대신 등불을 맞는다. 늙은 몸이 돌바닥에 부딪힌다. 일어나지 않는다. 점등꾼의 박자가 더 빠르고 더 비뚤어진다.'}:bfoe().ph2||{h:'재가 일어선다',s:'등불 속 푸른 불이 사람을 잊는다',l:'점등꾼의 박자가 흐트러진다. 더 빠르고 더 비뚤다.'};
+    const P2=awk?{h:'목 안쪽이 뜨겁다',s:'모르는 말이 혀끝까지 차오른다',l:'수거인이 풀무 마개를 뽑는다. 강의실의 가스등 불꽃이 일제히 나를 향해 기운다. 목 안쪽에서 처음 듣는 말이 차오른다.'}:mdie?{h:'모르텐이 쓰러진다',s:'등불이 내 머리 위로 떨어진다',l:'모르텐이 나를 밀쳐 내고 대신 등불을 맞는다. 늙은 몸이 돌바닥에 부딪힌다. 일어나지 않는다. 점등꾼의 박자가 더 빠르고 더 비뚤어진다.'}:(typeof bfoe().ph2==='string'?{h:bfoe().n,s:'격노한다',l:bfoe().ph2}:bfoe().ph2)||{h:'재가 일어선다',s:'등불 속 푸른 불이 사람을 잊는다',l:'점등꾼의 박자가 흐트러진다. 더 빠르고 더 비뚤다.'};
     const d=document.createElement('div');d.className='phase';d.innerHTML=`<b>${P2.h}</b><span>${P2.s}</span>`;document.body.appendChild(d);tone(80,1.4,'sine',.12,50);
     setTimeout(()=>{d.remove();blog(P2.l);const bp=G.kind==='fight'&&BOSSP[G.foe];if(bp&&bp.p2&&!awk&&!mdie)blog(bp.p2);then()},2200);
   }else then();
@@ -4470,7 +4470,7 @@ Object.assign(CMD,{rqe:()=>{if(!S.act&&rqeDue()&&S.loc==='base')SCENE.rqe()}});
 
 /* ===== 3막 공통 사건 (v065) — S.c3 0 마지막 잔(여관) → 1 계단 아래(마그다의 배신, S.mgB h 망설임/b 배신) → 2 이데른 → 3 일곱째 문이 내 목소리에 열린다 → 4 옛 불(불 속의 목소리 · 할데온의 정체) → 세 갈래(S.route shep/ret/ext)
    로맨스 상대 이벤트 S.r3a(마지막 잔 전) · S.r3b(옛 불 뒤) ===== */
-Object.assign(FOES,{idern:{xp:60,n:'이데른',hp:300,tier:3,tier2:4,boss:true,pool:['censer','brand','triple'],pool2:['censer','brand','late','triple'],ph2:'이데른이 향로를 내던지고 칼을 두 손으로 쥔다. 맑던 눈이 처음으로 흔들린다.',intro:'회색 옷의 젊은 사내가 계단을 내려온다. 칼은 아직 칼집에 있다. “그대를 구하러 왔다.”',win:'이데른이 무릎을 꿇는다. 향로가 계단을 굴러 문에 부딪힌다.',loot:()=>({i:{band:2},g:R(10,16)})}});
+Object.assign(FOES,{idern:{xp:60,n:'이데른',hp:300,tier:3,tier2:4,boss:true,pool:['censer','brand','triple'],pool2:['censer','brand','late','triple'],ph2:{h:'향로가 바닥을 구른다',s:'맑던 눈이 처음으로 흔들린다',l:'이데른이 향로를 내던지고 칼을 두 손으로 쥔다. 맑던 눈이 처음으로 흔들린다.'},intro:'회색 옷의 젊은 사내가 계단을 내려온다. 칼은 아직 칼집에 있다. “그대를 구하러 왔다.”',win:'이데른이 무릎을 꿇는다. 향로가 계단을 굴러 문에 부딪힌다.',loot:()=>({i:{band:2},g:R(10,16)})}});
 BOSSP.idern={ep:'정화자 대장',pre:['이데른 — “목자께서는 그대를 해치지 말라 하셨다. 그러니 조금만 다치게 하겠다.”'],p2:'이데른 — “왜 그대여야 하는가. …아니. 묻지 않겠다.”'};
 const mgHes=()=>(S.magp||0)>=3||((S.magp||0)>=2&&S.mgK);
 const c3Due=()=>S.a3&&((S.rq||0)>=3||!(S.rqId||S.amn))&&((S.n7||0)>=7||(S.c3||0)>=1)&&e2Done();
@@ -4585,7 +4585,7 @@ const shActs=busy=>{const a=[];if(S.route!=='shep')return a;const q=S.sh||0;
   if(nk==='sh4'&&S.loc==='stairs')a.push(B('sh4',S.shc==='turn'?'흰 옷의 문':'일곱째 밤',{sub:lnDue()?'저택에서 마지막 밤을 보낸 뒤':'✦ 마지막',dis:busy||lnDue()}));
   if(typeof shStepAct==='function'){const x=shStepAct(busy);if(x)a.push(x)}
   return a};
-Object.assign(FOES,{haldF:{xp:80,n:'할데온',hp:340,tier:3,tier2:4,boss:true,pool:['hum','brand','late'],pool2:['hum','wail','voices','triple'],ph2:'할데온 뒤에서 옛 불이 일어선다. 불 속의 목소리가 그의 손을 빌린다.',intro:'할데온이 바닥에 떨어진 흰 천을 집어 다시 두른다. “그대에게 불을 쓰는 건 처음입니다.”',win:'흰 불이 꺼진다. 할데온이 첫째 의자 앞에 주저앉는다.',loot:()=>({i:{},g:R(20,30)})}});
+Object.assign(FOES,{haldF:{xp:80,n:'할데온',hp:340,tier:3,tier2:4,boss:true,pool:['hum','brand','late'],pool2:['hum','wail','voices','triple'],ph2:{h:'옛 불이 일어선다',s:'불 속의 목소리가 그의 손을 빌린다',l:'할데온 뒤에서 옛 불이 일어선다. 불 속의 목소리가 그의 손을 빌린다.'},intro:'할데온이 바닥에 떨어진 흰 천을 집어 다시 두른다. “그대에게 불을 쓰는 건 처음입니다.”',win:'흰 불이 꺼진다. 할데온이 첫째 의자 앞에 주저앉는다.',loot:()=>({i:{},g:R(20,30)})}});
 BOSSP.haldF={ep:'첫째 마법사',pre:['할데온 — “이백 번이 넘는 겨울을 기다렸습니다. 한 겨울 더 기다리지요.”'],p2:'할데온 — “그대는 예전에도 이랬습니다. 마지막에 등을 돌립니다. 언제나 마지막에.”'};
 Object.assign(SCENE,{
  sh0:()=>{S.hg=1;S.sh=1;if(shepRef(S.party))S.party=null;jr('할데온이 함께 걷는다. 일곱째 밤에 일곱 의자가 차면 하늘의 불을 다시 지핀다고 했다. 그 전에 할 일이 셋 있다.');save();
@@ -4683,7 +4683,7 @@ function burnPick(next){const L=S.comps.filter(c=>!(S.left||{})[c]&&RTB[c]&&!(S.
    ev('빈 이마',`<p class="m">이마에 줄 하나를 긋는다. 「${RTB[c]}」이 불로 간다. 무엇이 있었는지 생각나지 않는다. 그 자리가 하얗다.</p><p class="m">손끝의 불이 더 뜨겁다. 싸움에서 주는 피해가 늘었다.</p>`,[['고개를 든다',next]],1)}]).concat([['그만둔다',null]]))}
 const rtCallers=()=>S.comps.filter(c=>!(S.left||{})[c]&&!(S.rburn||[]).includes(c)&&((S.aff||{})[c]||0)>=30&&S.taken!==c&&!isAmn(c));
 const rtBargBlock=()=>S.comps.includes('barg')&&!(S.left||{}).barg&&S.bqe!=='bound';
-Object.assign(FOES,{oldB:{xp:90,n:'불 속의 베렌',hp:360,tier:3,tier2:4,boss:true,pool:['hum','wail','ash'],pool2:['wail','voices','ash','late'],ph2:'불로 된 사람이 내 목소리로 노래한다. 내가 잊은 노래다.',intro:'불이 사람 모양으로 일어선다. 나와 같은 키. 같은 어깨. 얼굴만 타오른다.',win:'불로 된 사람이 무너진다. 무너지면서도 내 목소리로 말한다.',loot:()=>({i:{},g:0})}});
+Object.assign(FOES,{oldB:{xp:90,n:'불 속의 베렌',hp:360,tier:3,tier2:4,boss:true,pool:['hum','wail','ash'],pool2:['wail','voices','ash','late'],ph2:{h:'불이 노래한다',s:'내 목소리로 내가 잊은 노래를',l:'불로 된 사람이 내 목소리로 노래한다. 내가 잊은 노래다.'},intro:'불이 사람 모양으로 일어선다. 나와 같은 키. 같은 어깨. 얼굴만 타오른다.',win:'불로 된 사람이 무너진다. 무너지면서도 내 목소리로 말한다.',loot:()=>({i:{},g:0})}});
 BOSSP.oldB={ep:'예전의 나',pre:['불 속의 베렌 — “그 이름은 빌린 옷이다. 벗어라. 벗어 다오.”'],p2:'불 속의 베렌 — “우리는 마법을 품었다. 너는 무엇을 품었나. 대답은 필요 없다. 불이 이미 세었다.”'};
 const rtActs=busy=>{const a=[];if(S.route!=='ret'||S.end)return a;const k=typeof rtNext==='function'?rtNext():null;if(!k)return a;const L=RTL[k];
   if(L&&S.loc===L[0]){const legacy={rt1:'rt1',rt2:'rt2',rt3:'rt3',rt4:'rt4'}[k],ln=lnDue();a.push(B(legacy||'rtx',L[1],{sub:ln?'저택에서 마지막 밤을 보낸 뒤':L[2],dis:busy||ln}))}
