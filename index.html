@@ -393,7 +393,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v095';
+const K='kalsel2',VER='v096';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -526,7 +526,12 @@ const TRAVK=.5; // 이동 시간 배수(v081 사용자: 반으로)
 const travelSec=(a,b)=>{const A=pk(a),B=pk(b);if(A===B)return Math.round(60*TRAVK);return Math.round((120+Math.hypot(PL[A].x-PL[B].x,PL[A].y-PL[B].y)*6+(A!==a?60:0)+(B!==b?60:0))*(S&&S.fix&&S.fix.coach?.6:1)*TRAVK)};
 // 길 위의 마주침: 첫 번째 밤을 하나라도 넘긴 뒤, 가스등 거리나 교단 구역을 지나는 길에서. 테스트 모드에서는 꺼 둔다
 let ENC_ON=!TEST;
-const roadFoe=a0=>{if(pk(a0.fr)===pk(a0.to))return null;const a={fr:pk(a0.fr),to:pk(a0.to)};{const F={square:['crows','watch'],under:['eel','drown'],silver:['glove','footman']},k=[a.to,a.fr].find(x=>F[x]);if(ENC_ON&&k&&Math.random()<.22)return F[k][Math.random()*2|0]}if(ENC_ON&&(a.to==='works'||a.fr==='works')&&Math.random()<.25)return Math.random()<.5?'halfw':'slag';if(ENC_ON&&S.hunt&&a.to!=='base'&&a.fr!=='base'&&Math.random()<.2)return 'hunter';if(ENC_ON&&(a.to==='outskirts'||a.fr==='outskirts'))return Math.random()<.25?(Math.random()<.5?'mutt':'hollow'):null;if(!ENC_ON||!S.night||a.fr==='base'&&a.to==='docks'||a.to==='base'&&a.fr==='docks')return null;if(!['street','church'].includes(a.fr)&&!['street','church'].includes(a.to))return null;
+/* 목자의 길을 따르는 동안(등을 돌리기 전)은 교단 쪽 적이 길에서 덤비지 않는다. 대신 형제단 순례자가 나온다(v096) */
+const shepAlly=()=>S.route==='shep'&&S.shc!=='turn'&&!S.end;
+const CULTF=['warden','hunter','preacher','squad','purL'];
+const cultSwap=f=>shepAlly()&&CULTF.includes(f)?'pilgrim':f;
+const roadFoe=a0=>{const f=roadFoe0(a0);return f?cultSwap(f):f};
+const roadFoe0=a0=>{if(pk(a0.fr)===pk(a0.to))return null;const a={fr:pk(a0.fr),to:pk(a0.to)};{const F={square:['crows','watch'],under:['eel','drown'],silver:['glove','footman']},k=[a.to,a.fr].find(x=>F[x]);if(ENC_ON&&k&&Math.random()<.22)return F[k][Math.random()*2|0]}if(ENC_ON&&(a.to==='works'||a.fr==='works')&&Math.random()<.25)return Math.random()<.5?'halfw':'slag';if(ENC_ON&&S.hunt&&a.to!=='base'&&a.fr!=='base'&&Math.random()<.2)return 'hunter';if(ENC_ON&&(a.to==='outskirts'||a.fr==='outskirts'))return Math.random()<.25?(Math.random()<.5?'mutt':'hollow'):null;if(!ENC_ON||!S.night||a.fr==='base'&&a.to==='docks'||a.to==='base'&&a.fr==='docks')return null;if(!['street','church'].includes(a.fr)&&!['street','church'].includes(a.to))return null;
   if(Math.random()>=(S.fix&&S.fix.coach?.08:.18))return null;if(S.mgh==='open'&&Math.random()<.4)return 'hunter';return S.night>=2&&Math.random()<.5?'thief':'dog'};
 const LODGE='녹슨 닻 여관';
 const CABS=15; // 삯마차: 어디서든 거처까지 15초, 거처에서 떠나온 곳까지 15초(사용자: 동료를 바꾸러 오가는 시간이 길다)
@@ -3310,7 +3315,7 @@ function pkPick(i){if(!pkOn()||G.st!=='player'||!(G.pack[i]&&(i===G.pi?G.fhp:G.p
 function pkChips(){if(!pkOn())return '';pkSave();return G.pack.map((p,i)=>{const F=FOES[p.foe],dead=p.fhp<=0,on=i===G.pi;return `<button class="pkc${on?' on':''}${dead?' dead':''}" data-pk="${i}" ${dead?'disabled':''} title="${!dead&&p.next?'다음 — '+MV[p.next].n:''}"><b>${F.n}${p.shmax&&!dead?` <span class="pks">${p.sh?'◆'.repeat(p.sh):'무너짐'}</span>`:''}${dead?' <span class="m">쓰러짐</span>':''}</b><span class="pkb"><i style="width:${Math.max(0,p.fhp)/p.fmax*100}%"></i></span></button>`}).join('')}
 // 무리: 길 위와 탐사에서 가끔 둘이나 셋이 함께 나온다
 const PACKS={dog:['dog'],mutt:['mutt'],thief:['dog'],hunter:['pilgrim'],pilgrim:['pilgrim'],halfw:['slag'],slag:['halfw'],hollow:['mutt'],warden:['hunter'],mp:['warden'],rats:['rats'],clock:['clock'],shade:['shade'],lump:['hollow'],preacher:['pilgrim']};
-function packFor(foe){const P=PACKS[foe];if(!P||!S.night)return null;const a=actN(),ch=a>=2.5?.5:a>=2?.35:.15;if(Math.random()>=ch)return null;const ex=P.slice();if(a>=2.5&&Math.random()<.4)ex.push(P[0]);return ex}
+function packFor(foe){const P=PACKS[foe];if(!P||!S.night)return null;const a=actN(),ch=a>=2.5?.5:a>=2?.35:.15;if(Math.random()>=ch)return null;const ex=P.map(cultSwap);if(a>=2.5&&Math.random()<.4)ex.push(ex[0]);return ex}
 
 async function doImport(){const t=($('#imp2')||{}).value||'';try{const o=await sdecode(t);S=o;migrate();save();EV0=null;render()}catch(e){ev('기록 코드로 이어 하기','<p class="m">코드를 읽지 못했다. 처음부터 끝까지 빠짐없이 붙여 넣었는지 확인하자.</p>',[['닫기',null]])}}
 document.addEventListener('click',e=>{
@@ -5678,7 +5683,7 @@ function fishDex(){if(!S.rod)return '';const sps=Object.keys(FSPOT),tot=Object.k
     return o?`<details class="ms"><summary><b>${f.n}</b> <span class="m">${FRAR[f.r]} · 최대 ${o.mx}cm · ${o.n}마리</span></summary><div class="m">${f.d}</div>${f.mem&&(S.fm||{})[k]?`<div class="m">${preH(f.mem)}</div>`:f.mem?'<div class="m">기억 조각은 직접 낚을 때 나온다.</div>':''}</details>`
      :`<div class="ms"><b>？？？</b> <span class="m">${FRAR[f.r]} · ${f.hint}</span></div>`}).join('')}).join('')+`<p class="m">아직 열리지 않은 낚시터가 다섯 곳 있다.</p></div>`}
 
-window.__k2={get FG(){return FG},FISH,fishPress,fishCast,fishAutoEnd,get EV0(){return EV0},lnDue:()=>lnDue(),romxDue:id=>romxDue(id),QTALK,BQU:()=>BQU,BQC:()=>BQC,dlg:()=>({TALK,QA,QAT,QATX,QA6,MOOD,MOODT,TALKT,DEFL,ORX,RCX,CH,CHX,CMT,CMTN,MGT,RVT,GREETS,TIERL,JEAL,JEALR,QEND}),dbgR:()=>({ROMI,ROMD,ROMQ,ROMKEEP,ROMA,ROMEND,ROMBACK,ROMBK,romAcc}),MS,R4X,payDue,payLines,moodT,talkT,KNOW,PL,isAmn,easyB,MV,CFG,shNext:()=>shNext(),shStep:()=>{const x=shStepAct(false);return x?String(x).slice(0,80):null},bpick,FSIG,setAffk:k=>{AFFK=k},sxEnd,ev,aff,CH,travelSec,sayFmt,CMD,hurt,BW,tln,isB,TAL,STAL,RAB,RX,tal,stal,tlCan,tlAvail,px,skC,mhpB,LVMAX,SX,sxQ,sxStart,sxExplore,XEV,AEV,aevNext,aevFor,actN,met,KIDS,DSP,QA,CSK,cst,affName,TALK,CH,chNext,KQ,FIX,DECO,BOOK,comfort,comfortT,travelSec,roadFoe,get ENC_ON(){return ENC_ON},set ENC_ON(v){ENC_ON=v},SKL,OSK,gainXp,useSkill,get MW(){return MW},COMP,affTier,romOK,romReady,SCENE,EXP,joinComp,grantBase,grantPit,get DEV(){return DEV},get S(){return S},get PV(){return PV},ORIGIN,set S(v){S=v},get G(){return G},get C(){return C},CFG,FOES,TS,MV,press,bact,startBattle,endBattle,render,save,load,tick,scode,sdecode,legacyDecode,BW,TEST};
+window.__k2={get FG(){return FG},packFor,cultSwap,FISH,fishPress,fishCast,fishAutoEnd,get EV0(){return EV0},lnDue:()=>lnDue(),romxDue:id=>romxDue(id),QTALK,BQU:()=>BQU,BQC:()=>BQC,dlg:()=>({TALK,QA,QAT,QATX,QA6,MOOD,MOODT,TALKT,DEFL,ORX,RCX,CH,CHX,CMT,CMTN,MGT,RVT,GREETS,TIERL,JEAL,JEALR,QEND}),dbgR:()=>({ROMI,ROMD,ROMQ,ROMKEEP,ROMA,ROMEND,ROMBACK,ROMBK,romAcc}),MS,R4X,payDue,payLines,moodT,talkT,KNOW,PL,isAmn,easyB,MV,CFG,shNext:()=>shNext(),shStep:()=>{const x=shStepAct(false);return x?String(x).slice(0,80):null},bpick,FSIG,setAffk:k=>{AFFK=k},sxEnd,ev,aff,CH,travelSec,sayFmt,CMD,hurt,BW,tln,isB,TAL,STAL,RAB,RX,tal,stal,tlCan,tlAvail,px,skC,mhpB,LVMAX,SX,sxQ,sxStart,sxExplore,XEV,AEV,aevNext,aevFor,actN,met,KIDS,DSP,QA,CSK,cst,affName,TALK,CH,chNext,KQ,FIX,DECO,BOOK,comfort,comfortT,travelSec,roadFoe,get ENC_ON(){return ENC_ON},set ENC_ON(v){ENC_ON=v},SKL,OSK,gainXp,useSkill,get MW(){return MW},COMP,affTier,romOK,romReady,SCENE,EXP,joinComp,grantBase,grantPit,get DEV(){return DEV},get S(){return S},get PV(){return PV},ORIGIN,set S(v){S=v},get G(){return G},get C(){return C},CFG,FOES,TS,MV,press,bact,startBattle,endBattle,render,save,load,tick,scode,sdecode,legacyDecode,BW,TEST};
 applyTheme();load();if(DEV)devInit();render();if(S&&S.pro!==99)prologue();setInterval(tick,500);caps();
 </script>
 </body>
