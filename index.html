@@ -393,7 +393,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v092';
+const K='kalsel2',VER='v093';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -5571,10 +5571,11 @@ const fdN=()=>Object.keys(S.fd||{}).filter(k=>FISH[k]).length;
 const noelOK=()=>S.loc==='docks'&&(S.night||0)>=1;
 const fishActs=busy=>{const a=[];if(!noelOK()&&!fishHere())return a;
   if(noelOK())a.push(B('noel',S.rod?'낚시꾼 노엘':'부두 끝의 늙은 낚시꾼',{sub:S.rod?`잡은 물고기 ${fdN()}가지`:'✦ 찌가 흔들린다',dis:busy}));
-  if(fishHere()){a.push(B('fishgo','낚시한다',{sub:FSPOT[S.loc].n+' · 직접 낚는다',dis:busy}));a.push(B('fishauto','낚싯대를 드리워 둔다',{sub:fmt(900*SEC())+' · 흔한 것 몇 마리',dis:busy}))}
+  if(fishHere())a.push(B('fishgo','낚시한다',{sub:FSPOT[S.loc].n+(S.ftut?'':' · ✦ 노엘이 가르쳐 준다'),dis:busy}));
   return a};
 const fpick=(sp,bait)=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp===sp&&f.r<3).map(([k,f])=>[k,(f.w||0)*((f.bait||{})[bait]||1)+(f.w===0&&(f.bait||{})[bait]?f.bait[bait]:0)]).filter(x=>x[1]>0);
   let t=L.reduce((a,x)=>a+x[1],0),r=Math.random()*t;for(const[k,w]of L){r-=w;if(r<=0)return k}return L[0][0]};
+const FSPD=1.6,FAPP=1050;/* 감기 박자 간격 배율 · 고리가 다가오는 시간(ms). 가르침은 1.3배 더 느리다 */
 const fsize=(f,q)=>{const[a,b]=f.sz;return Math.round((a+(b-a)*Math.min(1,.15+.55*q+.3*Math.random()))*10)/10};
 function fishRecord(id,sz){S.fd=S.fd||{};const o=S.fd[id]||{n:0,mx:0,t:Date.now()},nw=!S.fd[id],rec=sz>o.mx;o.n++;if(rec)o.mx=sz;S.fd[id]=o;
   if(nw)jr(`물고기 도감에 「${FISH[id].n}」이 올랐다. ${sz}cm.`);return{nw,rec}}
@@ -5582,35 +5583,43 @@ function fishLoot(id){const f=FISH[id];return f.r>=2?2:1}
 /* 수동 낚시 화면 */
 let FG=null;
 function fishEl(){let o=document.getElementById('fov');if(!o){o=document.createElement('div');o.id='fov';o.className='ovl';o.style.zIndex=36;document.body.appendChild(o)}return o}
-function fishOpen(){if(S.act)return;const o=fishEl();const bs=Object.entries(FBAIT).filter(([k,b])=>!b[1]||(S.inv[b[1]]||0)>0);
-  o.innerHTML=`<div class="pcard"><h2>${FSPOT[S.loc].n}</h2><p class="m">${FSPOT[S.loc].d}</p><p>미끼를 고른다.</p><div class="btns">${bs.map(([k,b])=>`<button class="btn" data-fb="${k}">${b[0]}${b[1]?`<small>${S.inv[b[1]]}개</small>`:'<small>흔한 것만</small>'}</button>`).join('')}<button class="btn" data-fx="1">그만둔다</button></div></div>`;o.classList.add('on')}
+function fishOpen(mode){if(S.act)return;const o=fishEl();FG=null;
+  if(!mode){o.innerHTML=`<div class="pcard"><h2>${FSPOT[S.loc].n}</h2><p class="m">${FSPOT[S.loc].d}</p><p>어떻게 낚을까.</p><div class="btns"><button class="btn" data-fm="hand">직접 낚는다<small>${S.ftut?'고리에 맞춰 챔질하고 감는다 · 귀한 것과 기억 조각':'✦ 처음이면 노엘이 가르쳐 준다'}</small></button><button class="btn" data-fm="auto">드리워 둔다<small>${fmt(900*SEC())} · 흔한 것 몇 마리 · 그동안 다른 일을 못 한다</small></button>${S.ftut?'<button class="btn" data-fm="tut">노엘에게 다시 배운다<small>가르침 낚시</small></button>':''}<button class="btn" data-fx="1">그만둔다</button></div></div>`;o.classList.add('on');return}
+  if(mode==='tut'||mode==='hand'&&!S.ftut){fishTutIntro();return}
+  const bs=Object.entries(FBAIT).filter(([k,b])=>!b[1]||(S.inv[b[1]]||0)>0),au=mode==='auto';
+  o.innerHTML=`<div class="pcard"><h2>${FSPOT[S.loc].n} — ${au?'드리워 둔다':'직접 낚는다'}</h2><p>${au?`낚싯대를 말뚝에 묶어 두고 ${fmt(900*SEC())} 기다린다. 미끼를 달면 조금 더 잘 문다.`:'미끼를 고른다. 물고기마다 입맛이 있다.'}</p><div class="btns">${bs.map(([k,b])=>`<button class="btn" data-${au?'fa':'fb'}="${k}">${b[0]}${b[1]?`<small>${S.inv[b[1]]}개</small>`:'<small>흔한 것만</small>'}</button>`).join('')}<button class="btn" data-fo="1">뒤로</button></div></div>`;o.classList.add('on')}
+function fishTutIntro(){const o=fishEl();o.innerHTML=`<div class="pcard"><h2>노엘의 가르침</h2>${preH(['*노엘이 내 손에 낚싯대를 쥐여 주고 제 손을 위에 얹는다. 수달 손바닥이 따뜻하다.','노엘 — “찌를 봐. 물고기가 다가오면 고리가 생겨서 가운데로 줄어들어. 고리가 가운데 원에 닿는 순간에 채.”','노엘 — “점선 고리는 가짜야. 운하 놈들은 거짓말을 잘해. 그건 그냥 보내.”','노엘 — “걸리면 놈이 당길 때마다 또 고리가 와. 그때마다 맞춰 감는 거야. 칼싸움이랑 같아.”','*오늘은 노엘이 줄을 같이 잡아 준다. 고리도 평소보다 느리게 온다.'])}<p class="m">누르기: 가운데 단추 · <kbd>Space</kbd> · <kbd>F</kbd></p><div class="btns"><button class="btn pri" data-ft="1">해 본다</button></div></div>`;o.classList.add('on')}
 function fishClose(){FG=null;const o=fishEl();o.classList.remove('on');o.innerHTML='';render()}
-function fishCast(bait){const b=FBAIT[bait];if(b[1]){if(!(S.inv[b[1]]>0))return;add(b[1],-1)}readCols();const id=fpick(S.loc,bait),f=FISH[id];
-  FG={id,f,bait,st:'wait',beats:[],ten:0,tmax:3,hp:f.hp,sh:f.sh||0,pq:0,pn:0,msg:'찌가 기름 뜬 물 위에서 천천히 흔들린다.',fx:[],t0:performance.now()};
+function fishCast(bait,tut){const b=FBAIT[bait];if(!tut&&b[1]){if(!(S.inv[b[1]]>0))return;add(b[1],-1)}readCols();const id=tut?'gbung':fpick(S.loc,bait),f=FISH[id];
+  FG={id,f,bait,tut:!!tut,st:'wait',beats:[],ten:0,tmax:3,hp:tut?3:f.hp,sh:tut?0:(f.sh||0),pq:0,pn:0,msg:'찌가 기름 뜬 물 위에서 천천히 흔들린다.',fx:[],t0:performance.now()};
   const o=fishEl();o.innerHTML=`<div class="pcard fishc"><h2>${FSPOT[S.loc].n}</h2><p class="m" id="fmsg"></p><canvas id="fcv" width="280" height="280" style="display:block;margin:6px auto;width:280px;height:280px"></canvas><div id="fhud" class="m" style="text-align:center"></div><div class="btns"><button class="btn pri" data-fh="1" id="fbtn">챔질<small><kbd>Space</kbd></small></button></div></div>`;o.classList.add('on');
-  const t=performance.now(),E=S.party==='eno'&&!isAmn('eno')?.6:1,n=Math.random()*3|0;let at=t+900*E;
-  for(let i=0;i<n;i++){at+=(600+Math.random()*900)*E;FG.beats.push({T:at,a:650*DF().sp,f:1,bite:1})}
-  at+=(700+Math.random()*1200)*E;FG.beats.push({T:at,a:650*DF().sp,bite:1});
+  const t=performance.now(),E=S.party==='eno'&&!isAmn('eno')?.6:1,n=Math.random()*3|0,A=fapp();let at=t+900*E;
+  if(tut){FG.beats.push({T:t+2600,a:A,f:1,bite:1},{T:t+5600,a:A,bite:1})}
+  else{for(let i=0;i<n;i++){at+=(900+Math.random()*1100)*E;FG.beats.push({T:at+A,a:A,f:1,bite:1})}
+  at+=(900+Math.random()*1400)*E;FG.beats.push({T:at+A,a:A,bite:1})}
   if(E<1)FG.msg='에노가 물가에 쪼그려 앉는다. “저기요. 저 아래에 있어요.”';
   requestAnimationFrame(fishLoop)}
-function fishPat(){const f=FG.f,P=f.pat[Math.random()*f.pat.length|0],t=performance.now()+700,sp=DF().sp;let fe=0;
-  P.forEach(x=>{if(x==='f'){fe=1;return}FG.beats.push({T:t+x*sp,a:620*sp,f:fe});fe=0})}
-function fishWin(){const D=DF();return{p:D.p,d:D.d*.85}}
+const fapp=()=>FAPP*DF().sp*(FG&&FG.tut?1.3:1);
+function fishPat(){const f=FG.f,P=FG.tut?[0]:f.pat[Math.random()*f.pat.length|0],A=fapp(),t=performance.now()+500+A,k=DF().sp*FSPD*(FG.tut?1.3:1);let fe=0;
+  P.forEach(x=>{if(x==='f'){fe=1;return}FG.beats.push({T:t+x*k,a:A,f:fe});fe=0})}
+function fishWin(){const D=DF(),k=FG&&FG.tut?2:1;return{p:D.p*k,d:D.d*.85*k}}
 function fishPress(){if(!FG)return;const t=performance.now(),W=fishWin();const nx=FG.beats.filter(b=>!b.res).sort((a,b)=>a.T-b.T)[0];
   if(FG.st==='wait'){if(!nx)return;const d=Math.abs(t-nx.T);
-    if(d>W.d){FG.msg='너무 일찍 챘다. 찌가 다시 떠오른다.';return}
-    if(nx.f){fishEnd('fake');return}
-    nx.res=1;FG.st='fight';FG.beats=[];FG.msg='걸렸다! 줄이 팽팽해진다. 당길 때마다 박자를 맞춰 감는다.';SND.parry();fishPat();return}
+    if(d>W.d){FG.msg=FG.tut?'아직이다. 고리가 가운데 원에 닿을 때까지 기다린다.':'너무 일찍 챘다. 찌가 다시 떠오른다.';return}
+    if(nx.f){if(FG.tut){nx.res=1;FG.tmsg='가짜 입질이었다. 점선 고리는 누르지 말고 그냥 보낸다.';fishTutBite();return}fishEnd('fake');return}
+    nx.res=1;FG.st='fight';FG.beats=[];FG.tmsg='';FG.msg=FG.tut?'걸렸다! 이제 놈이 당길 때마다 고리가 온다. 원에 닿을 때 감는다.':'걸렸다! 줄이 팽팽해진다. 당길 때마다 박자를 맞춰 감는다.';SND.parry();fishPat();return}
   if(FG.st!=='fight'||!nx)return;const d=Math.abs(t-nx.T);if(d>W.d*1.4)return;nx.res=1;
   if(nx.f){FG.ten++;FG.msg='속임수였다. 줄이 한 번 튄다.';FG.fx.push({k:'hit',t});SND.warn();return}
   if(d<=W.p){FG.pn++;FG.pq++;FG.fx.push({k:'parry',t,r:Math.random()});SND.parry();if(FG.sh>0){FG.sh--;FG.msg=FG.sh?'버티던 힘이 한 번 꺾인다.':'버티던 힘이 다 꺾였다!'}else{FG.hp-=2;FG.msg='딱 맞춰 감았다.'}if(FG.ten>0)FG.ten--}
   else if(d<=W.d){FG.pn++;FG.pq+=.5;FG.fx.push({k:'dodge',t});SND.dodge();if(FG.sh>0)FG.msg='감았지만 아직 버틴다.';else{FG.hp-=1;FG.msg='감았다.'}}
-  else{FG.ten++;FG.msg='박자가 어긋났다. 줄이 삐걱인다.';FG.fx.push({k:'hit',t});SND.warn()}}
+  else{FG.ten++;FG.msg=FG.tut?'박자가 어긋났다. 줄 긴장 ◆가 하나 찼다. 딱 맞추면 다시 풀린다.':'박자가 어긋났다. 줄이 삐걱인다.';FG.fx.push({k:'hit',t});SND.warn()}}
+function fishTutBite(){const t=performance.now(),A=fapp();FG.beats=FG.beats.filter(b=>!b.res);if(!FG.beats.some(b=>!b.f))FG.beats.push({T:t+1800+A,a:A,bite:1})}
 function fishLoop(){if(!FG||!document.getElementById('fcv'))return;const t=performance.now(),W=fishWin();
   for(const b of FG.beats){if(b.res)continue;if(t>b.T+W.d*1.4){b.res=1;
-    if(FG.st==='wait'){if(!b.f){fishEnd('miss');return}}
-    else if(!b.f){FG.ten++;FG.msg='놓쳤다. 물고기가 줄을 끌고 간다.';FG.fx.push({k:'hit',t});SND.warn()}}}
-  if(FG.st==='fight'){if(FG.ten>=FG.tmax){fishEnd('snap');return}
+    if(FG.st==='wait'){if(b.f&&FG.tut)FG.tmsg='잘 보냈다. 가짜 입질은 그냥 지나간다.';if(!b.f){if(FG.tut){FG.tmsg='놓쳤다. 괜찮다. 다음 고리가 온다.';fishTutBite()}else{fishEnd('miss');return}}}
+    else if(!b.f){FG.ten++;FG.msg=FG.tut?'놓쳤다. 어긋나면 줄 긴장 ◆가 찬다. 셋이 차면 줄이 끊긴다.':'놓쳤다. 물고기가 줄을 끌고 간다.';FG.fx.push({k:'hit',t});SND.warn()}}}
+  if(FG.st==='fight'){if(FG.tut&&FG.ten>=FG.tmax){FG.ten=FG.tmax-1;FG.msg='노엘이 줄을 같이 잡아 버틴다. “괜찮아. 다음 박자.”'}
+    if(FG.ten>=FG.tmax){fishEnd('snap');return}
     if(FG.hp<=0){fishEnd('catch');return}
     if(!FG.beats.some(b=>!b.res)){FG.beats=[];fishPat()}}
   fishDraw(t);requestAnimationFrame(fishLoop)}
@@ -5627,6 +5636,8 @@ function fishDraw(t){const c=document.getElementById('fcv').getContext('2d'),M=1
   c.globalAlpha=1;FG.fx=FG.fx.filter(f=>t-f.t<320);
   for(const f of FG.fx){const q=1-(t-f.t)/320;c.globalAlpha=q;if(f.k==='parry'){c.strokeStyle=COL['--kw'];c.lineWidth=2;c.beginPath();c.arc(M,M,R,0,7);c.stroke()}else if(f.k==='dodge'){c.fillStyle=COL['--t'];c.globalAlpha=q*.16;c.beginPath();c.arc(M,M,R,0,7);c.fill()}else{c.fillStyle=COL['--bad'];c.globalAlpha=q*.4;c.beginPath();c.arc(M,M,R,0,7);c.fill()}}
   c.globalAlpha=1;
+  if(FG.tut&&nx&&t>nx.T-nx.a){const W=fishWin(),now=Math.abs(t-nx.T)<=W.d;c.font='600 15px sans-serif';c.textAlign='center';c.fillStyle=nx.f?COL['--m']:now?COL['--kw']:COL['--t'];c.fillText(nx.f?'가짜 · 보낸다':now?'지금!':'기다려',M,M+R*1.75)}
+  if(FG.tut&&FG.st==='wait'){const vis=FG.beats.filter(b=>!b.res&&t>b.T-b.a).sort((a,b)=>a.T-b.T)[0];FG.msg=FG.tmsg&&!vis?FG.tmsg:vis?(vis.f?'점선 고리다. 가짜 입질이니 누르지 말고 그냥 보낸다.':'실선 고리다. 가운데 원에 닿는 순간 챔질!'):'찌를 지켜본다. 물고기가 다가오면 고리가 생긴다.'}
   const m=document.getElementById('fmsg');if(m&&m.textContent!==FG.msg)m.textContent=FG.msg;
   const h=document.getElementById('fhud');if(h){const s=FG.st==='fight'?`줄 긴장 ${'◆'.repeat(FG.ten)}${'◇'.repeat(Math.max(0,FG.tmax-FG.ten))}`+(FG.sh>0?` · 버티기 ${'▮'.repeat(FG.sh)}`:'')+` · 힘 ${Math.max(0,FG.hp)}/${FG.f.hp}`:'찌가 쑥 들어갈 때 챈다. 점선은 가짜 입질이다.';if(h.textContent!==s)h.textContent=s}
   const bt=document.getElementById('fbtn');if(bt){const l=FG.st==='fight'?'감기':'챔질';if(!bt.textContent.startsWith(l))bt.innerHTML=`${l}<small><kbd>Space</kbd></small>`}}
@@ -5636,9 +5647,12 @@ function fishEnd(k){const f=FG.f,id=FG.id,q=FG.pn?FG.pq/FG.pn:0;FG.st='done';con
   else if(k==='snap')h='<h2>줄이 끊겼다</h2><p>팽팽하던 줄이 툭 끊긴다. 물 아래로 무언가 커다란 그림자가 멀어진다.</p>';
   else if(k==='fake')h='<h2>헛챔질</h2><p>찌만 흔들렸을 뿐이다. 미끼가 바늘에서 떨어져 나간다. 물 아래에서 무언가 비웃듯 지나간다.</p>';
   else h='<h2>놓쳤다</h2><p>찌가 쑥 들어갔다가 다시 떠오른다. 미끼만 사라졌다.</p>';
+  if(FG.tut&&k==='catch'){const first=!S.ftut;S.ftut=1;if(first)jr('노엘에게 낚시를 배웠다. 고리가 가운데 원에 닿을 때 채고 당길 때마다 맞춰 감는다.');
+    h+=preH(['노엘 — “됐어. 그게 다야.”','노엘 — “드문 놈들은 가짜 입질을 섞고 감을 때도 속임수를 써. 귀한 놈은 버티기까지 하지. 그건 직접 겪어 봐.”','노엘 — “바쁘면 드리워 두고 딴 일 해. 흔한 놈들은 그걸로 충분해.”']);btn='이제 혼자 해 본다'}
   save();o.innerHTML=`<div class="pcard">${h}<div class="btns"><button class="btn" data-fr="1">${btn}</button><button class="btn pri" data-fx="1">낚싯대를 거둔다</button></div></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('#fov [data-fb],#fov [data-fx],#fov [data-fh],#fov [data-fr]');if(!b)return;
-  if(b.dataset.fb)fishCast(b.dataset.fb);else if(b.dataset.fh)fishPress();else if(b.dataset.fr)fishOpen();else if(b.dataset.fx)fishClose()});
+document.addEventListener('click',e=>{const b=e.target.closest('#fov button');if(!b)return;const d=b.dataset;
+  if(d.fm)fishOpen(d.fm);else if(d.fb)fishCast(d.fb);else if(d.ft)fishCast('none',1);else if(d.fa)fishAutoGo(d.fa);else if(d.fh)fishPress();else if(d.fr)fishOpen('hand');else if(d.fo)fishOpen();else if(d.fx)fishClose()});
+function fishAutoGo(k){const b=FBAIT[k];if(S.act||!fishHere())return;if(b[1]){if(!(S.inv[b[1]]>0))return;add(b[1],-1)}const o=fishEl();FG=null;o.classList.remove('on');o.innerHTML='';startAct({t:'q',at:S.loc,bait:k,l:'낚싯대를 드리워 두기',d:900})}
 document.addEventListener('keydown',e=>{if(FG&&FG.st!=='done'&&(e.code==='Space'||e.code==='KeyF')){e.preventDefault();e.stopPropagation();fishPress()}},true);
 /* 드리워 두기 */
 function fishAutoEnd(a){const sp=a.at,C=Object.entries(FISH).filter(([k,f])=>f.sp===sp&&f.r===0),U=Object.entries(FISH).filter(([k,f])=>f.sp===sp&&f.r===1);
@@ -5650,14 +5664,12 @@ function fishAutoEnd(a){const sp=a.at,C=Object.entries(FISH).filter(([k,f])=>f.s
   pop('낚싯대를 거둔다',{i:{fish:fishN},n:[Object.entries(got).map(([k,c])=>`${FISH[k].n} ${c}마리`).join(' · ')+'.',news.length?`도감에 새로 올랐다: ${news.join(' · ')}.`:'',U.some(([k])=>got[k])?'드문 것이 하나 섞였다. 기억 조각은 직접 낚아야 나온다.':''].filter(Boolean)})}
 Object.assign(SCENE,{
  noel0:()=>ev('부두 끝의 늙은 낚시꾼','<p>부두 끝 말뚝에 늙은 잉그라드 하나가 걸터앉아 있다. 수달 머리에 수염이 하얗다. 낚싯대 끝 찌가 기름 뜬 물 위에서 흔들린다.</p><p>늙은 낚시꾼 — “쉿. 지금 문다. …아니군. 운하 물고기는 거짓말을 잘해.”</p><p>늙은 낚시꾼 — “처음 보는 얼굴이네. 노엘이야. 낚시할 줄 알아? 모르면 배우면 되지. 나도 예순 해 전엔 몰랐어.”</p><p class="m">노엘이 발치의 낡은 낚싯대 하나를 내민다. 손잡이에 이빨 자국이 있다.</p><p>노엘 — “찌가 흔들린다고 다 무는 게 아니야. 찌가 쑥 들어갈 때 채. 칼싸움이랑 같아. 박자야.”</p><p>노엘 — “잡은 놈은 크기를 재서 나한테 알려 줘. 적어 두는 게 내 낙이거든.”</p>'+pline({kirien:'수달 냄새. 오랜만이다. 우리 동네에도 수달 할아버지가 있었어.',oswin:'물고기 크기를 적는 장부라. 그것도 기록은 기록이지요.',ibre:'기다리는 일이라면 저도 잘합니다.',kasimir:'운하에서 낚시라니. 언덕 사람들은 상상도 못 할 취미입니다.',barg:'…칼보다 오래 기다려야 하는 일이군.',eno:'저 물 아래에 많이 있어요. 다들 배고파요.'}),
-  [['낚싯대를 받는다',()=>{S.rod=1;jr('부두 끝에서 늙은 낚시꾼 노엘을 만났다. 낡은 낚싯대를 받았다. 잡은 물고기는 이야기 탭 물고기 도감에 오른다.');save();ev('낚시꾼 노엘','<p>노엘 — “좋아. 미끼는 아무거나 달아도 되지만 놈들도 입맛이 있어. 빵 냄새 좋아하는 놈, 고기 좋아하는 놈.”</p><p>노엘 — “자리가 좋으면 드리워 두고 딴생각을 해도 돼. 그럼 흔한 놈들만 걸리지. 귀한 놈은 손으로 낚아야 해.”</p>',[['고맙다고 한다',null]],1)}]]),
+  [['낚싯대를 받는다',()=>{S.rod=1;jr('부두 끝에서 늙은 낚시꾼 노엘을 만났다. 낡은 낚싯대를 받았다. 잡은 물고기는 이야기 탭 물고기 도감에 오른다.');save();ev('낚시꾼 노엘','<p>노엘 — “처음 한 번은 내가 같이 잡아 줄게. 「낚시한다」에서 직접 낚는다를 골라.”</p><p>노엘 — “좋아. 미끼는 아무거나 달아도 되지만 놈들도 입맛이 있어. 빵 냄새 좋아하는 놈, 고기 좋아하는 놈.”</p><p>노엘 — “자리가 좋으면 드리워 두고 딴생각을 해도 돼. 그럼 흔한 놈들만 걸리지. 귀한 놈은 손으로 낚아야 해.”</p>',[['고맙다고 한다',null]],1)}]]),
  noel:()=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp==='docks'&&!(S.fd||{})[k]),H={carp:'닻 문장 잉어는 빵 냄새를 좋아해. 오르빌네 막내가 맨날 빵을 던져 줬다더군.',ayu:'은어는 등불을 쫓아. 가스등 그림자가 물에 길게 누운 데서 놀지. 자주는 안 나와.',pike:'강꼬치는 그물을 찢어. 고기 조각을 달면 성질을 못 참지.',loach:'미꾸리는 이끼를 좋아해. 하칸골에서 흘러온 놈들이라 기름 맛이 나.',gbung:'잿빛 붕어? 그건 맨바늘에도 물어. 눈이 흐려서 뭐든 먹이로 보이거든.'};
   const best=Object.entries(S.fd||{}).filter(([k])=>FISH[k]).sort((a,b)=>b[1].mx-a[1].mx)[0];
   ev('낚시꾼 노엘',`<p class="m">노엘이 찌에서 눈을 떼지 않고 고개만 끄덕인다.</p><p>노엘 — “${best?`지금까지 네 기록 중엔 ${FISH[best[0]].n} ${best[1].mx}cm가 제일 크군. 적어 뒀어.`:'아직 아무것도 못 잡았나. 괜찮아. 첫 마리가 제일 어려워.'}”</p><p>노엘 — “${L.length?H[L[Math.random()*L.length|0][0]]:'이 부두 놈들은 다 잡았군. 더 큰 물로 가 봐. 물길 아래엔 기억을 삼킨 메기가 산대. 본 놈들은 다 뭘 잊어버렸다더군.'}”</p>`,[['자리를 뜬다',null]],1)}
 });
-Object.assign(CMD,{noel:()=>{if(S.act||!noelOK())return;S.rod?SCENE.noel():SCENE.noel0()},fishgo:()=>{if(!S.act&&fishHere())fishOpen()},
- fishauto:()=>{if(S.act||!fishHere())return;const bs=Object.entries(FBAIT).filter(([k,b])=>!b[1]||(S.inv[b[1]]||0)>0);
-  ev('낚싯대를 드리워 둔다',`<p>${FSPOT[S.loc].n}. 낚싯대를 말뚝에 묶어 두고 기다린다. ${fmt(900*SEC())} 동안 다른 일은 못 한다.</p><p class="m">흔한 물고기 몇 마리와 가끔 드문 것 하나. 미끼를 달면 조금 더 잘 문다.</p>`,bs.map(([k,b])=>[b[0]+(b[1]?` (${S.inv[b[1]]})`:''),()=>{if(b[1])add(b[1],-1);startAct({t:'q',at:S.loc,bait:k,l:'낚싯대를 드리워 두기',d:900})}]).concat([['그만둔다',null]]))}});
+Object.assign(CMD,{noel:()=>{if(S.act||!noelOK())return;S.rod?SCENE.noel():SCENE.noel0()},fishgo:()=>{if(!S.act&&fishHere())fishOpen()},fishauto:()=>{if(!S.act&&fishHere())fishOpen('auto')}});
 /* 이야기 탭 도감 */
 function fishDex(){if(!S.rod)return '';const sps=Object.keys(FSPOT),tot=Object.keys(FISH).length;
   return `<div class="card"><h2>물고기 도감 <span class="m">${fdN()}/30</span></h2>`+sps.map(sp=>{const L=Object.entries(FISH).filter(([k,f])=>f.sp===sp);
