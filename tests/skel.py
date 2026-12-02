@@ -122,11 +122,12 @@ with sync_playwright() as p:
     s=S(pg); print('level',s['lv'],'xp',s['xp'],'sp',s['sp'],'skp',s['skp'],'sk',s['sk']); assert s['lv']>=3 and s['sp']>=2 and s['skp']>=1 and s['sk']==['hamstring']
     pg.click('button[data-c=tab][data-a=char]'); assert '✦' in pg.inner_text('.top')
     st0=s['st'][1]; m0=s['mhp']; pg.click('button[data-c=statup][data-a="1"]'); pg.click('button[data-c=statup][data-a="0"]'); s=S(pg); assert s['st'][1]==st0+1 and s['mhp']==m0+4
-    assert pg.locator('button[data-c=learn][data-a=spirit]').count()==0; pg.evaluate("()=>{window.__k2.S.mg=1;window.__k2.render()}"); pg.click('button[data-c=learn][data-a=spirit]'); s=S(pg); assert 'spirit' in s['sk']; print('stats/skills ok',s['st'],s['sk'])
+    assert pg.locator('button[data-c=learn][data-a=spirit]').count()==0; pg.evaluate("()=>{window.__k2.S.mg=1;window.__k2.S.spp=1;window.__k2.render()}"); pg.click('button[data-c=splearn][data-a=spirit]'); s=S(pg); assert 'spirit' in s['spl'] and 'spirit' not in s['sk']; print('stats/skills ok',s['st'],s['sk'])
     # 기술을 실전에서: 혼불·발목 긋기
     pg.click('button[data-c=tab][data-a=place]'); pg.evaluate("clearInterval(window.__bot)"); pg.evaluate("window.__k2.startBattle('fight','dog')"); pg.click('#bov .btn.pri'); pg.wait_for_function("window.__k2.G.st==='player'")
-    pg.evaluate("window.__k2.G.fp=5"); pg.click('#bacts [data-ba=skill]'); assert pg.locator('#bacts [data-k=spirit]').count()==1
-    f0=pg.evaluate('window.__k2.G.fhp'); pg.click('#bacts [data-k=spirit]'); pg.wait_for_timeout(50); f1=pg.evaluate('window.__k2.G.fhp'); assert f0-f1==round(10+2.4*S(pg)['st'][1]) or f0-f1==int(10+2.4*S(pg)['st'][1]+.5), (f0,f1)
+    assert '마력' in pg.inner_text('#bt'); pg.click('#bacts [data-ba=spell]'); assert pg.locator('#bacts [data-k=spirit]').count()==1
+    f0=pg.evaluate('window.__k2.G.fhp'); mp0=pg.evaluate('window.__k2.G.mp'); pg.click('#bacts [data-k=spirit]'); assert pg.evaluate('window.__k2.G.mp')==mp0-2 and '「혼」' in pg.inner_text('#bacts')
+    pg.evaluate("()=>{const K=window.__k2;K.G.q.done=true;K.castStep(true)}"); pg.wait_for_timeout(350); assert '「불」' in pg.inner_text('#bacts'); pg.evaluate("()=>{const K=window.__k2;K.G.q.done=true;K.castStep(true)}"); pg.wait_for_timeout(400); f1=pg.evaluate('window.__k2.G.fhp'); x=(10+2.4*S(pg)['st'][1])*1.2; assert f0-f1 in (round(x),int(x+.5)), (f0,f1,x)
     pg.wait_for_function("window.__k2.G.st==='enemy'",timeout=5000); pg.evaluate(BOT); pg.wait_for_function('!window.__k2.G.on',timeout=120000); okpop(pg); pg.wait_for_selector('#ov.on .btns button',timeout=5000); pg.click('#ov.on .btns button >> nth=0'); okpop(pg); print('skill in battle ok')
     pg.click('button[data-c=tab][data-a=quest]'); q=pg.inner_text('.M'); assert '◇ 등불을 든 사람의 딸' in q
     pg.click('button[data-c=tab][data-a=char]'); c=pg.inner_text('.M'); assert '키리엔' in c and '오스윈' in c and '여' in c
@@ -138,7 +139,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('kalsel2'));s.hp=99999;delete s.vis;delete s.sex;delete s.aff;s.comps.push('임시 동료 1');localStorage.setItem('kalsel2',JSON.stringify(s))}"); pg.reload(); pg.wait_for_timeout(300)
     s=S(pg); assert s['hp']==s['mhp'] and s['vis'] and s['sex']=='x' and s['aff']=={} and s['comps']==['kirien','oswin','ibre','kasimir','eno','barg']
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('kalsel2'));s.v=1;delete s.base;delete s.pro;s.loc='inn';localStorage.setItem('kalsel2',JSON.stringify(s))}"); pg.reload(); pg.wait_for_timeout(300)
-    s=S(pg); assert s['v']==12 and s['base']==1 and s['pro']==99 and s['loc']=='base' and s['pit']==1 and not pg.is_visible('#pv .eo'); print('migrate ok')
+    s=S(pg); assert s['v']==13 and s['base']==1 and s['pro']==99 and s['loc']=='base' and s['pit']==1 and not pg.is_visible('#pv .eo'); print('migrate ok')
     # ---- 패배: 본거지 없으면 여관에서 ----
     pg.evaluate("()=>{const K=window.__k2;K.S=null}"); pg.evaluate("window.__k2.render()")
     pg.fill('#cname','카인'); pg.click('button[data-c=start]'); pg.wait_for_timeout(100); pg.click('#pv [data-pv=skip]'); pg.click('#pv .eo'); pg.click('#pv [data-pv=close]')

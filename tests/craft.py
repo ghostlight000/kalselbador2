@@ -14,7 +14,7 @@ with sync_playwright() as p:
     E(pg,"()=>{const K=window.__k2;K.grantBase()}");okpop(pg)
     E(pg,"()=>{const K=window.__k2;K.grantPit()}");okpop(pg)
     E(pg,"()=>{S.loc='base';S.coin=200;render()}")
-    assert E(pg,"S.v")==12 and E(pg,"S.kids.pit.ks.e")==3
+    assert E(pg,"S.v")==13 and E(pg,"S.kids.pit.ks.e")==3
     # 채집 장부
     pg.click('button[data-c=ledger]');t=pg.inner_text('#ov');assert '2시간치' in t and '손재주 1' in t and '부두 가장자리' in t
     choose(pg,'피트에게 채집을 맡긴다');choose(pg,'부두 가장자리');assert E(pg,"S.kids.pit.st")=='gath' and E(pg,"S.gl.pit.sp")=='dock'
@@ -85,6 +85,6 @@ with sync_playwright() as p:
     print('companion dispatch ok')
     # 저장 이전: v11 저장
     E(pg,"()=>{const o=JSON.parse(JSON.stringify(S));o.v=11;delete o.gl;delete o.gsh;delete o.rcpL;delete o.gear;Object.values(o.kids).forEach(k=>{delete k.ks;delete k.kx;k.st='ok'});localStorage.setItem(K,JSON.stringify(o));S=null;load()}")
-    assert E(pg,"S.v")==12 and E(pg,"typeof S.gl")=='object' and E(pg,"S.kids.pit.ks.d")==1
+    assert E(pg,"S.v")==13 and E(pg,"typeof S.gl")=='object' and E(pg,"S.kids.pit.ks.d")==1
     b.close()
 print('errors',errs);assert not errs;print('ALL OK')

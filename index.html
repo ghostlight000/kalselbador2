@@ -392,7 +392,7 @@ body:has(#bt.on) #devb{display:none}
   <section id="bme">
    <div class="row"><span>체력</span><b id="bhpn"></b></div>
    <div class="bbar me"><b id="bphpd"></b><i id="bphp"></i></div>
-   <div class="row" style="margin-top:6px"><span>기력</span><span class="pips" id="bfp"></span></div>
+   <div class="row" style="margin-top:6px"><span>기력</span><span class="pips" id="bfp"></span></div><div class="row" id="bmprow" style="display:none"><span>마력</span><span class="pips mp" id="bmp"></span></div>
    <div class="row" id="bcomp" hidden><span>함께 싸우는 이</span><b id="bcompn"></b></div>
   </section>
   <div id="bacts"></div>
@@ -413,7 +413,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v107';
+const K='kalsel2',VER='v108';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -485,15 +485,37 @@ const SNE=['칼을 휘두르는 팔과 쓰러지지 않는 몸','몸 안 어딘�
 const SKL={
  stance:{n:'받아치기 자세',c:1,st:0,d:'다음 적의 차례 동안 받아치기 판정이 1.5배, 되받아치는 피해가 2배가 된다.'},
  hamstring:{n:'발목 긋기',c:1,st:3,d:'손재주만큼 베고, 적의 다음 공격을 느리게 만든다.'},
- spirit:{n:'혼불',c:3,st:1,mg:1,d:'푸른 혼불을 던진다. 마력에 비례한 큰 피해. 맞추는 칸이 없다.'},
- shock:{n:'방전',c:2,st:1,mg:1,d:'몸에 남은 마력을 터뜨린다. 피해를 주고 다음 적의 차례 판정이 넓어진다.'},
  mend:{n:'숨 고르기',c:2,st:2,d:'정신을 가다듬어 체력을 되찾는다.'},
- ash:{n:'재 흩뿌리기',c:1,st:2,item:'ash',d:'푸른 재 한 줌을 뿌린다. 적이 다음 공격의 첫 박자를 잊는다.'},
- windward:{n:'바람막이',c:2,st:1,mg:1,gift:1,d:'브리타의 할머니가 바람 부는 밤에 촛불을 지키던 주문. 다음 적의 차례에 받는 피해가 절반이 되고 판정이 넓어진다.'},
- nightsong:{n:'밤새의 노래',c:2,st:1,mg:1,gift:1,d:'하그의 어머니가 아이를 재우던 주문. 마력만큼 체력을 되찾고 적이 다음 공격의 첫 박자를 잊는다.'}
+ ash:{n:'재 흩뿌리기',c:1,st:2,item:'ash',d:'푸른 재 한 줌을 뿌린다. 적이 다음 공격의 첫 박자를 잊는다.'}
 };
-// 깨어나기 전에는 주문을 배울 수 없다. 받은 주문(gift)은 장면에서만 얻는다
-const skPool=()=>Object.keys(SKL).filter(k=>!SKL[k].mg||(S.mg&&!SKL[k].gift));
+const skPool=()=>Object.keys(SKL);
+/* v108 주문을 기술에서 나눈다(사용자). 주문은 마력(싸움마다 가득 차고 완전한 받아침마다 하나 찬다)을 쓰고, 주문 이름의 음절을 박자에 맞춰 읊는다.
+   배우는 법: 깨어날 때 하나(S.mgw), 레벨 4·7·10에 주문 점수(S.spp)로 기본 주문(pt), 이야기 속에서 받는 주문(story). S.spl 가진 주문 */
+const SPL={
+ spirit:{n:'혼불',c:2,pt:1,sy:['혼','불'],con:'불',d:'푸른 혼불을 던진다. 마력에 비례한 큰 피해.'},
+ shock:{n:'방전',c:1,pt:1,sy:['터','져'],con:'흐름',d:'몸에 남은 마력을 터뜨린다. 피해를 주고 다음 적의 차례에 판정이 넓어진다.'},
+ crack:{n:'금 긋기',c:2,pt:1,sy:['갈','라','져'],con:'금',d:'적의 몸에 보이지 않는 금을 긋는다. 버티기를 둘 깎고 다음 공격 피해가 30% 는다.'},
+ flow:{n:'흐름 돌리기',c:2,pt:1,sy:['돌','아','와'],con:'흐름',d:'몸 안의 흐름을 돌린다. 기력이 둘 차오르고 체력을 조금 되찾는다.'},
+ name:{n:'이름 부르기',c:3,sy:['네','이','름','은'],con:'이름',story:s=>(s.e2||0)>=5,gh:'둘째 판을 찾으면 떠오른다.',gt:'둘째 판의 글자를 손가락으로 따라 읽는다. 「이름을 가르쳤다」. 혀끝에 네 음절이 남는다.',d:'적을 부른다. 불린 것은 잠깐 제 자리를 잊는다. 큰 피해를 주고 적이 다음 공격의 첫 박자를 잊고 느려진다.'},
+ void:{n:'비워 두기',c:3,sy:['비','어','라'],con:'빈자리',story:s=>(s.n7||0)>=7,gh:'일곱 의자의 이름을 다 모으면 떠오른다.',gt:'하그 앞에 놓인 판 여섯 사이 빈 자리가 미지근하다. 그 빈 곳을 오래 보고 있으니 세 음절이 떠오른다.',d:'내 앞에 빈자리를 둔다. 다음 적의 차례에 받는 피해가 절반이 되고 받아치기 판정이 1.5배가 된다.'},
+ fade:{n:'잦아들기',c:2,sy:['잦','아','들','어'],con:'사그라짐',story:s=>!!s.hc,gh:'불이 꺼진 방을 보고 나면 떠오른다.',gt:'화로가 꺼진 회랑에서 마지막 불씨가 잦아드는 소리를 들었다. 그 소리가 네 음절로 남는다.',d:'적의 불을 잦아들게 한다. 모으던 힘이 모두 흩어지고 적이 느려진다. 버티기를 하나 깎는다.'},
+ windward:{n:'바람막이',c:2,sy:['바','람','아'],con:'바람',scene:1,gh:'브리타의 할머니가 쓰던 주문.',d:'브리타의 할머니가 바람 부는 밤에 촛불을 지키던 주문. 다음 적의 차례에 받는 피해가 절반이 되고 판정이 넓어진다.'},
+ nightsong:{n:'밤새의 노래',c:2,sy:['자','장','자','장'],con:'노래',scene:1,gh:'하그의 어머니가 쓰던 주문.',d:'하그의 어머니가 아이를 재우던 주문. 마력만큼 체력을 되찾고 적이 다음 공격의 첫 박자를 잊는다.'}
+};
+const SPL_LV=[4,7,10];
+function spellCard(){if(!S.mg)return '';const L=S.spl||[],sy=k=>SPL[k].sy.join(' · ');
+  return `<div class="card"><h2>주문 ${spCan()?'<span class="hbn">새 주문을 배울 수 있다</span>':''}</h2><p class="m">마력을 쓴다. 싸움마다 마력 ${mpMax()}칸이 가득 차 있고 완전한 받아침마다 하나 찬다. 주문 이름의 음절을 박자에 맞춰 읊을수록 세진다.</p>`+
+   ((S.spNew||[]).length?(S.spNew.map(k=>`<div class="card"><p class="m">${SPL[k].gt}</p></div>`).join('')):'')+L.map(k=>`<div class="ms"><b>${SPL[k].n}</b>${(S.spNew||[]).includes(k)?' <span class="hbn">새로 떠올랐다</span>':''} <span class="m">마력 ${'✦'.repeat(spC(k))} · ${SPL[k].con} · 「${sy(k)}」</span><div class="m">${SPL[k].d}</div></div>`).join('')+
+   (spCan()?`<h3>배울 주문 고르기 <span class="m">주문 점수 ${S.spp}</span></h3><div class="acts">${spAvail().map(k=>B('splearn',SPL[k].n,{a:k,sub:`마력 ${spC(k)} · 「${sy(k)}」 — ${SPL[k].d}`})).join('')}</div>`:spAvail().length?`<p class="m">레벨 ${SPL_LV.join(' · ')}에 주문 점수를 하나씩 받는다. 배울 수 있는 주문: ${spAvail().map(k=>SPL[k].n).join(' · ')}.</p>`:'')+
+   (Object.keys(SPL).filter(k=>!SPL[k].pt&&!L.includes(k)).map(k=>`<div class="ms csk off"><b>？？？</b> <span class="m">이야기 속에서 얻는 주문 · ${SPL[k].gh}</span></div>`).join(''))+`</div>`}
+/* 이야기 속 주문: 조건이 맞으면 한가할 때 한 번 떠오른다 */
+function spGiftCheck(){if(!S||!S.mg)return;const k=Object.keys(SPL).find(k=>SPL[k].story&&!(S.spl||[]).includes(k)&&SPL[k].story(S));if(!k)return;
+  S.spl=S.spl||[];S.spl.push(k);S.spNew=S.spNew||[];S.spNew.push(k);jr(`주문 「${SPL[k].n}」이 떠올랐다. ${SPL[k].gt} 「${SPL[k].sy.join(' · ')}」.`);log('새 주문 — '+SPL[k].n);save();if(typeof render==='function')render()}
+const spLvN=lv=>SPL_LV.filter(l=>lv>=l).length;
+const spAvail=()=>S.mg?Object.keys(SPL).filter(k=>SPL[k].pt&&!(S.spl||[]).includes(k)):[];
+const spCan=()=>!!S&&S.mg&&(S.spp||0)>0&&spAvail().length>0;
+const spC=k=>Math.max(1,SPL[k].c-(lin('i',2)?1:0));
+const mpMax=()=>2+Math.ceil(sv(1)/2);
 const skAvail=()=>skPool().filter(k=>!S.sk.includes(k));
 const skCan=()=>S.skp>0&&skAvail().length>0;
 const OSK=['stance','hamstring','mend','stance','ash','mend','hamstring','ash']; // 출신마다 시작 기술(ORIGIN 순서)
@@ -954,7 +976,7 @@ let C={av:'i0',r:'p',t:0,o:0,sx:'x',n:'베렌',leg:null,legMsg:''}; // 만들기
 
 function newGame(){
   const st=baseStats(C.r,C.t,C.o),mhp=calcMhp(st,1);
-  S={v:12,v079:1,mgs:{},aev:{},mort:0,av:C.av||'i0',kids:{},asked:{},tnew:{},cl:{},chd:{},kq:0,lv:1,xp:0,sp:0,skp:0,sk:[OSK[C.o]],sex:C.sx,name:(C.n.trim()||'베렌').replace(/[<>&"'`\\]/g,'').slice(0,12),race:C.r,tr:C.t,og:C.o,st,hp:mhp,mhp,coin:5+(C.r==='p'&&C.t===1?30:0),tl:[],
+  S={v:13,spl:[],spp:0,v079:1,mgs:{},aev:{},mort:0,av:C.av||'i0',kids:{},asked:{},tnew:{},cl:{},chd:{},kq:0,lv:1,xp:0,sp:0,skp:0,sk:[OSK[C.o]],sex:C.sx,name:(C.n.trim()||'베렌').replace(/[<>&"'`\\]/g,'').slice(0,12),race:C.r,tr:C.t,og:C.o,st,hp:mhp,mhp,coin:5+(C.r==='p'&&C.t===1?30:0),tl:[],
      inv:{letter:1,band:2},loc:'inn',act:null,disp:[],comps:[],party:null,aff:{},cq:{},rom:null,talked:{},dec:{},fix:{},deco:{...DECO0},own:{},read:{},night:0,tutd:0,base:0,pit:0,pro:0,vis:{docks:1,inn:1},log:[],jr:[],legacy:C.leg,t0:Date.now()};
   log('오지 말라는 편지를 품고 오렌하르트에 닿았다. 운하 부두의 녹슨 닻 여관에 방을 얻었다.');
   save();V='place';try{window.scrollTo(0,0)}catch(e){}
@@ -1415,9 +1437,9 @@ const affName=id=>(S.rom||'')===id?'마음':AFT[affTier(id)-1][1];
 const romOK=id=>{const c=COMP[id];if(!c||!c.rom)return false;if(c.rom==='any')return true;return c.rom===S.sex}; // 지향이 맞는가
 const romReady=id=>romOK(id)&&!S.rom&&((S.aff||{})[id]||0)>=70&&(!COMP[id].demi||(S.cq||{})[id]==='done'); // 고르는 장면이 열릴 수 있는가
 function gainXp(n){if(S.lv>=LVMAX){S.xp=0;return []}const out=[`경험 +${n}`];S.xp+=n;
-  while(S.lv<LVMAX&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;S.sp++;if(SKILL_LV.includes(S.lv))S.skp++;if(S.lv>=LVMAX)S.xp=0;
+  while(S.lv<LVMAX&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;S.sp++;if(SKILL_LV.includes(S.lv))S.skp++;if(S.mg&&SPL_LV.includes(S.lv))S.spp=(S.spp||0)+1;if(S.lv>=LVMAX)S.xp=0;
     const m0=S.mhp;S.mhp=calcMhp(S.st,S.lv);S.hp=Math.min(S.mhp,S.hp+(S.mhp-m0));
-    out.push(`<b class="g">레벨 ${S.lv}</b> — 능력치 점수 +1${skCan()?' · 새 기술을 배울 수 있다':''}${TLV.includes(S.lv)?' · 새 재능을 고를 수 있다':''}. 캐릭터 탭에서 고른다.`);log('레벨 '+S.lv+'에 올랐다.')}
+    out.push(`<b class="g">레벨 ${S.lv}</b> — 능력치 점수 +1${skCan()?' · 새 기술을 배울 수 있다':''}${spCan()?' · 새 주문을 배울 수 있다':''}${TLV.includes(S.lv)?' · 새 재능을 고를 수 있다':''}. 캐릭터 탭에서 고른다.`);log('레벨 '+S.lv+'에 올랐다.')}
   return out}
 function aff(id,n){if(!id||!COMP[id])return;if((S.left||{})[id]||S.shLeft===id)return;if(n>1){const m=n*AFFK;n=Math.floor(m)+(Math.random()<m%1?1:0)}if(n>0){if(stal('seas'))n++;if(lin('i',1)&&Math.random()<.25)n++}S.aff=S.aff||{};const t0=affTier(id),b0=affBad(id);S.aff[id]=Math.max(-50,Math.min(100,(S.aff[id]||0)+n));const t1=affTier(id);if(t1>t0){S.tnew=S.tnew||{};S.tnew[id]=t1}
   if(n&&met(S,id))affToast(id,n);if(n<0&&met(S,id)){log(GES[id][Math.min(2,affBad(id))]);if(affBad(id)>=3&&b0<3&&!(S.left||{})[id]&&!S.pend)S.pend='leave:'+id}}
@@ -1718,16 +1740,16 @@ const SCENE={
    if(S.party)S.mgs[S.party]=1;
    ev('처음 듣는 말',lead+`<p>손바닥에 무언가 남아 있다. 가스등의 푸른빛과 다르다. 더 희고 더 깊다.</p><p class="m">입안에 낯선 말의 맛이 남았다. 어디서 배웠는지 모르는데 틀리지 않았다는 것만은 안다.</p>`+(P[S.party]||''),
    [['손을 쥔다',()=>SCENE.aw2(v,'spirit')],['손을 편다',()=>SCENE.aw2(v,'shock')]])},
- aw2:(v,k)=>{S.mg=1;S.mgw=k;if(!S.sk.includes(k))S.sk.push(k);(S.mgOld||[]).forEach(o=>{if(!S.sk.includes(o))S.sk.push(o)});S.mgOld=null;
+ aw2:(v,k)=>{S.mg=1;S.mgw=k;S.spl=S.spl||[];if(!S.spl.includes(k))S.spl.push(k);(S.mgOld||[]).forEach(o=>{if(SPL[o]&&!S.spl.includes(o))S.spl.push(o);else if(SKL[o]&&!S.sk.includes(o))S.sk.push(o)});S.mgOld=null;S.spp=(S.spp||0)+spLvN(S.lv);
    const hand=k==='spirit'?'<p>손을 쥐자 불이 손바닥 안에서 동그랗게 남는다. 뜨겁지 않고 심장 뛰는 박자로 일렁인다.</p>':'<p>손을 펴자 빛이 손끝을 타고 튄다. 먼지가 떠오르고 깨진 유리가 낮게 운다.</p>';
    if(v===2){S.mgh='hide';jr('깨진 돔의 강의실 분필 원 안에서 삼켰던 말을 뱉었다. 언덕길의 가스등이 하나씩 꺼지고 손바닥에 희고 깊은 불이 모였다. 이 도시에서 마법은 백 년 전에 끝났다고들 한다.');
-     ev('처음 듣는 말',hand+'<p class="m">본 사람은 없다. 언덕길 가스등이 하나씩 다시 켜지는데 처음보다 조금 흐리다.</p>'+pline({kirien:'…아무한테도 말 안 해. 그러니까 너도 나한테는 말해. 다음엔.',oswin:'장부에는 적지 않겠습니다. 이런 건 적는 순간 누군가 가져갑니다.',ibre:'본 건 저뿐입니다. 저는 말이 적습니다.',kasimir:'비밀이 하나 생겼군요. 무겁게 지니십시오.'})+`<p class="m">새 주문 — ${SKL[k].n}</p>`,[['손을 내린다',()=>{if(S.party&&mgtDue(S.party))mgtScene(S.party)}]],1);return}
+     ev('처음 듣는 말',hand+'<p class="m">본 사람은 없다. 언덕길 가스등이 하나씩 다시 켜지는데 처음보다 조금 흐리다.</p>'+pline({kirien:'…아무한테도 말 안 해. 그러니까 너도 나한테는 말해. 다음엔.',oswin:'장부에는 적지 않겠습니다. 이런 건 적는 순간 누군가 가져갑니다.',ibre:'본 건 저뿐입니다. 저는 말이 적습니다.',kasimir:'비밀이 하나 생겼군요. 무겁게 지니십시오.'})+`<p class="m">새 주문 — ${SPL[k].n}</p>`,[['손을 내린다',()=>{if(S.party&&mgtDue(S.party))mgtScene(S.party)}]],1);return}
    ev('처음 듣는 말',hand+`<p>아이가 바닥에 주저앉은 채 나를 올려다본다.</p><p>아이 — “방금… 주문이죠? 할머니가 그런 건 백 년 전에 다 없어졌다고 했는데.”</p><p>아이 — “저는 솔레예요. 손끝이 푸른 사람은 다 잡혀가요. 그런데 당신은….”</p>`,
    [['아무에게도 말하지 마라',()=>SCENE.aw3('hide')],['나도 모르겠다',()=>SCENE.aw3('open')],['그래. 주문이다',()=>SCENE.aw3('open',1)]])},
  aw3:(h,yes)=>{S.mgh=h;S.sole=1;const k=S.mgw;
    jr('깨진 돔의 강의실에서 심부름꾼 아이 솔레를 구했다. 목 안쪽에서 낯선 말이 차올랐고 그 말이 입 밖으로 나오자 언덕길의 가스등이 하나씩 꺼졌다. 이 도시에서 마법은 백 년 전에 끝났다고들 한다.'+(h==='hide'?' 솔레는 아무에게도 말하지 않겠다고 했다.':' 솔레는 본 것을 숨기지 않을 것이다.'));
    const say=h==='hide'?'<p>솔레가 입술을 꼭 다물고 고개를 끄덕인다.</p><p>솔레 — “안 해요. 아무한테도. …대신 다음에 또 보여 줘요.”</p>':yes?'<p>솔레의 눈이 커진다. 무서워하는 얼굴이 아니다.</p><p>솔레 — “진짜구나. 할머니한테 말해야지. 아니 다들한테!”</p><p class="m">솔레가 말릴 틈도 없이 언덕길을 뛰어 내려간다.</p>':'<p>솔레 — “모르는데 그걸 해요? …그게 더 무섭다.”</p><p class="m">솔레는 몇 번이나 뒤돌아보며 언덕길을 내려간다. 아이의 입은 무겁지 않을 것이다.</p>';
-   ev('처음 듣는 말',say+'<p class="m">언덕길 가스등이 처음보다 조금 흐리게 하나씩 다시 켜진다.</p>'+pline({kirien:h==='hide'?'잘했어. 이 도시에선 다른 건 몰라도 그건 숨겨.':'…소문 금방 돌 거야. 각오해.',oswin:h==='hide'?'아이 입을 믿으시는군요. 저보다 낙관적이십니다.':'내일 아침이면 교단이 알 겁니다. 아니, 오늘 밤일지도.',ibre:'아이는 무사합니다. 그거면 됐습니다.',kasimir:h==='hide'?'비밀은 지키는 사람보다 아는 사람 수가 중요하시죠. 지금은 셋입니다.':'아아. 이제 이 도시가 당신을 찾기 시작할 겁니다. 재미있어지겠군요.'})+`<p class="m">새 주문 — ${SKL[k].n}</p>`,[['언덕을 내려간다',()=>{if(S.party&&mgtDue(S.party))mgtScene(S.party)}]],1)},
+   ev('처음 듣는 말',say+'<p class="m">언덕길 가스등이 처음보다 조금 흐리게 하나씩 다시 켜진다.</p>'+pline({kirien:h==='hide'?'잘했어. 이 도시에선 다른 건 몰라도 그건 숨겨.':'…소문 금방 돌 거야. 각오해.',oswin:h==='hide'?'아이 입을 믿으시는군요. 저보다 낙관적이십니다.':'내일 아침이면 교단이 알 겁니다. 아니, 오늘 밤일지도.',ibre:'아이는 무사합니다. 그거면 됐습니다.',kasimir:h==='hide'?'비밀은 지키는 사람보다 아는 사람 수가 중요하시죠. 지금은 셋입니다.':'아아. 이제 이 도시가 당신을 찾기 시작할 겁니다. 재미있어지겠군요.'})+`<p class="m">새 주문 — ${SPL[k].n}</p>`,[['언덕을 내려간다',()=>{if(S.party&&mgtDue(S.party))mgtScene(S.party)}]],1)},
  aev:()=>{const k=S.aevK;S.aevK=null;if(!k)return;const [id,t]=k.split(':');const e=(AEV[id]||{})[t];if(!e)return;S.aev[id]=+t;S.aevT=Date.now();
    const T=cn(id),H1=`${T} — ${e.h}`,H2=`${T} — ${e.h2||e.h}`,opts2=(e.c2||[]).slice();
    const pick=(H,L,next)=>L.map(([l,g,r,coin,rom])=>[l,()=>{if(g)aff(id,g);if(coin)S.coin+=coin;if(rom){S.rom=id;jr(`${josa(T,'과','와')} 마음을 나누었다.`)}seq(id,H,r,h=>ev(H,h,next(rom)))}]);
@@ -1755,14 +1777,14 @@ const SCENE={
    ev('늙은 점등꾼 브리타',head+'<p>브리타 — “할머니 주문을 하나 들려줄까. 소리는 안 나와도 입 모양은 기억해. 바람 부는 밤에 촛불을 지키던 주문이야.”</p><p class="m">브리타의 입술이 소리 없이 움직이는 동안 내 혀끝에서 그 말이 소리를 얻으려 한다.</p>',
    [['소리 내어 따라 읊는다',()=>SCENE.britaM2(1)],['입을 다문다',()=>SCENE.britaM2(0)]])},
  britaM2:c=>{if(!c){S.bm=2;ev('늙은 점등꾼 브리타','<p>브리타가 웃는다.</p><p>브리타 — “그래. 그게 낫겠지. 말이 안 나오는 게 나은 날도 있어.”</p>',[['고개를 숙인다',null]],1);return}
-   S.bm=1;if(!S.sk.includes('windward'))S.sk.push('windward');if(S.party)S.mgs[S.party]=1;jr('브리타의 입 모양을 따라 그녀의 할머니가 외던 주문을 소리 내어 읊었다. 가스등 불꽃이 바람도 없는데 기울었다. 브리타는 할머니 목소리 같다고 했다.');
+   S.bm=1;S.spl=S.spl||[];if(!S.spl.includes('windward'))S.spl.push('windward');if(S.party)S.mgs[S.party]=1;jr('브리타의 입 모양을 따라 그녀의 할머니가 외던 주문을 소리 내어 읊었다. 가스등 불꽃이 바람도 없는데 기울었다. 브리타는 할머니 목소리 같다고 했다.');
    ev('늙은 점등꾼 브리타','<p>말이 입 밖으로 나오자 머리 위 가스등 불꽃이 바람도 없는데 한쪽으로 기울었다가 곧게 선다. 브리타의 장대가 돌바닥에 떨어진다.</p><p>브리타 — “…할머니 목소리야.”</p><p class="m">한참 뒤.</p><p>브리타 — “아니. 네 목소리지. 그런데 할머니가 외던 박자 그대로야. 나는 끝까지 소리를 못 냈는데 너는 어떻게.”</p><p>브리타가 떨리는 손으로 내 손을 잡는다.</p><p>브리타 — “아무 데서나 하지 마. 이 도시 가스등은 그 소리를 알아들어. 방금 봤지.”</p>'+
    pline({kirien:'할머니 목소리래. 너 지금 누구 목소리로 말한 거야.',oswin:'남이 기억하는 주문을 당신이 소리 내는군요. 그럼 주문은 어디에 있는 겁니까.',ibre:'불이 절을 했습니다.',kasimir:'노부인이 우는군요. 오래 참아 온 울음입니다.'})+'<p class="m">새 주문 — 바람막이</p>',[['손을 놓는다',null]],1)},
  hagM:()=>{const re=S.hm===2;
    ev('잉그라드 하그',(re?'<p>하그가 한쪽 눈만 뜬다.</p><p>하그 — “또 왔군. 오늘은 뭐가 보이나?”</p>':S.mgh==='open'?'<p>하그가 깃털을 부풀린 채 나를 노려본다.</p><p>하그 — “언덕 이야기 들었어. 넝마 시장 꼬마들 입이 빨라. 이리 와 봐.”</p>':'<p>하그가 천막 앞에서 하얀 책을 무릎에 펴 두고 졸다가 발소리에 눈을 뜬다.</p><p>하그 — “마침 잘 왔어. 젊은 눈엔 뭐가 보이나 싶어서.”</p>')+'<p>하그 — “이 쪽을 읽어 봐. 하얀 데를.”</p><p class="m">하얀 종이에 손이 닿자 종이가 미지근하다.</p>',
    [['하얀 쪽을 소리 내어 읽는다',()=>SCENE.hagM2(1)],['아무것도 안 보인다고 한다',()=>SCENE.hagM2(0)]])},
  hagM2:c=>{if(!c){S.hm=2;ev('잉그라드 하그','<p>하그 — “그래? 내 눈엔 뭔가 보일 것 같았는데. 늙은이 헛것이지.”</p>',[['천막을 나선다',null]],1);return}
-   S.hm=1;if(!S.sk.includes('nightsong'))S.sk.push('nightsong');if(S.party)S.mgs[S.party]=1;jr('하그의 하얀 주문책을 소리 내어 읽었다. 숨 한 번 쉴 동안 하얀 종이에 잉크가 떠올랐다가 사라졌다. 하그는 종이가 나를 기억하는 것처럼 군다고 했다.');
+   S.hm=1;S.spl=S.spl||[];if(!S.spl.includes('nightsong'))S.spl.push('nightsong');if(S.party)S.mgs[S.party]=1;jr('하그의 하얀 주문책을 소리 내어 읽었다. 숨 한 번 쉴 동안 하얀 종이에 잉크가 떠올랐다가 사라졌다. 하그는 종이가 나를 기억하는 것처럼 군다고 했다.');
    ev('잉그라드 하그','<p>입을 여는 순간 하얀 종이 위로 잉크가 한 줄 떠오른다. 숨 한 번 쉴 동안. 그리고 다시 하얘진다.</p><p class="m">하그의 깃털이 한꺼번에 선다.</p><p>하그 — “…누구냐 너.”</p><p>하그 — “겨울 시대 사람들도 그렇게는 못 읽었어. 종이가 너를 기억하는 것처럼 굴잖아.”</p><p>하그 — “방금 그건 밤새의 노래야. 우리 엄마가 나를 재우던. 가져가. 나는 이제 불러 줄 아이도 없어.”</p>'+
    pline({kirien:'종이가 너를 기억한대. …농담이지?',oswin:'종이가 기억한다. 하그 씨는 은유를 쓰신 거겠지요. 그래야 합니다.',ibre:'잉크가 돌아왔다가 갔습니다. 손님처럼.',kasimir:'책이 반가워하는 얼굴이었습니다. 오래된 친구를 본 것처럼요.'})+'<p class="m">새 주문 — 밤새의 노래</p>',[['책을 돌려준다',null]],1)},
  pitM:()=>ev('벽난로 앞의 피트','<p>피트가 벽난로 앞에 쪼그려 앉아 부싯돌을 몇 번이나 긋는데 젖은 장작이 연기만 낸다.</p><p>피트 — “이거 왜 안 돼. 어제 비 맞은 거 주워 와서 그래.”</p>',
@@ -2137,14 +2159,16 @@ function migrate(){if(S&&S.romO&&!S.romX&&S.v075!==1){S.romX={};Object.keys(S.ro
   S.comps=S.comps||[];if(S.party===undefined)S.party=null;S.aff=S.aff||{};S.cq=S.cq||{};S.talked=S.talked||{};S.dec=S.dec||{};if(S.rom===undefined||S.rom==='eno')S.rom=null;
   if(!S.sex)S.sex='x';S.comps=S.comps.filter(c=>COMP[c]);if(S.party&&!COMP[S.party])S.party=S.comps[0]||null;
   if(!ORIGIN[S.og])S.og=0;if(!S.letter0){S.letter0=1;if(!S.inv.letter)S.inv.letter=1}if(!PL[S.loc]||(PL[S.loc].hide&&PL[S.loc].hide(S)))S.loc='docks';
-  S.lv=S.lv||1;S.xp=S.xp||0;S.sp=S.sp||0;S.skp=S.skp||0;S.sk=(S.sk||[]).filter(k=>SKL[k]);if(!S.sk.length)S.sk=[OSK[S.og]||'stance'];if(S.v<5)S.v=5;
+  S.lv=S.lv||1;S.xp=S.xp||0;S.sp=S.sp||0;S.skp=S.skp||0;S.spl=S.spl||[];S.spp=S.spp||0;
+  if((S.v||0)<13){const old=(S.sk||[]).filter(k=>SPL[k]);if(old.length){S.sk=S.sk.filter(k=>!SPL[k]);if(!S.mg&&(S.v||0)<10){if(old.includes(OSK0[S.og])){S.mgOld=[OSK0[S.og]];if(!S.sk.includes(OSK[S.og]))S.sk.push(OSK[S.og])}S.skp+=old.filter(k=>k!==OSK0[S.og]).length;S.v=10}else{old.forEach(k=>{if(!S.spl.includes(k))S.spl.push(k)});S.skp+=old.filter(k=>k!==S.mgw&&SPL[k].pt).length}}if(S.mg)S.spp=Math.max(0,spLvN(S.lv||1)-S.spl.filter(k=>SPL[k].pt&&k!==S.mgw).length)}
+  S.sk=(S.sk||[]).filter(k=>SKL[k]);if(!S.sk.length)S.sk=[OSK[S.og]||'stance'];if(S.v<5)S.v=5;
   S.fix=S.fix||{};S.deco=Object.assign({},DECO0,S.deco||{});Object.keys(DECO).forEach(sl=>{if(decoO(sl,S.deco[sl])[0]!==S.deco[sl])S.deco[sl]=DECO0[sl]});S.own=S.own||{};S.read=S.read||{};if(S.v<6)S.v=6;
   S.chd=S.chd||{};S.sx=S.sx||{};S.kq=S.kq||0;if(S.v<7)S.v=7;
   S.asked=S.asked||{};S.tnew=S.tnew||{};S.cl=S.cl||{};S.comps.forEach(cst);if(S.v<8)S.v=8;
   if(!S.av)S.av='i0';if(S.mort==null)S.mort=S.night>=3?3:1;if(S.kqe&&S.kq===4)S.kq=6;if((S.kq||0)>=3)S.outs=1;if(S.manor&&!S.mr)S.mr=3;S.kids=S.kids||{};if(S.pit&&!S.kids.pit)S.kids.pit={st:S.disp.length?'out':'ok'};S.disp.forEach(d=>{if(!d.kid&&!d.comp)d.kid='pit'});if(S.v<9)S.v=9;
   S.mgs=S.mgs||{};S.aev=S.aev||{};if(S.v<10){if(!S.mg){const old=S.sk.filter(k=>SKL[k].mg);if(old.length){S.sk=S.sk.filter(k=>!SKL[k].mg);if(old.includes(OSK0[S.og])){S.mgOld=[OSK0[S.og]];if(!S.sk.includes(OSK[S.og]))S.sk.push(OSK[S.og])}S.skp+=old.filter(k=>k!==OSK0[S.og]).length;if(!S.sk.length)S.sk=[OSK[S.og]]}}S.v=10} // v10: 주인공은 처음에 주문을 쓰지 못한다 // v9: 아이들·먼 파견·간호 // v8: 호감 10단계, 질문 대화, 동료 전투 // v7: 동료 자기 이야기, 키리엔 퀘스트 // v6: 저택 손보기·꾸미기
   S.tl=(S.tl||[]).filter(k=>TAL[k]);if(S.rev&&!S.a2)S.a2=6;if(S.v<11){if(S.race==='p'&&S.tr===1)S.coin+=30;if(S.race==='b'&&S.tr===4)S.st[1]++;if(S.tutd)S.tutF=1;S.v=11} // v11: 종족 능력·재능
-  S.gl=S.gl||{};S.gsh=S.gsh||{};S.rcpL=S.rcpL||{};S.gear=S.gear||{};S.dish=S.dish||{};S.crN=S.crN||0;Object.keys(S.kids).forEach(k=>{kinit(k);if(S.kids[k].st==='gath'&&!S.gl[k])S.kids[k].st='ok'});Object.keys(S.gl).forEach(k=>{if(!kid(k))delete S.gl[k]});if(S.v<12)S.v=12; // v12: 채집·제작·요리
+  S.gl=S.gl||{};S.gsh=S.gsh||{};S.rcpL=S.rcpL||{};S.gear=S.gear||{};S.dish=S.dish||{};S.crN=S.crN||0;Object.keys(S.kids).forEach(k=>{kinit(k);if(S.kids[k].st==='gath'&&!S.gl[k])S.kids[k].st='ok'});Object.keys(S.gl).forEach(k=>{if(!kid(k))delete S.gl[k]});if(S.v<12)S.v=12;if(S.v<13)S.v=13; // v12: 채집·제작·요리
   if(S.hdq===undefined){const hj=(S.jr||[]).filter(j=>/불의 목자와 차를 마셨다|등을 돌린 벗을 아직 기다린다|병에 담아 두었다고 했다/.test(j.x||'')).length;const hag=(S.jr||[]).some(j=>/하그/.test(j.x||''))||S.hm!==undefined;
     S.hdq=hj>=3?5:hj;if(!hj&&!hag&&S.hald!==undefined&&(S.hq||0)>0){S.hdq=S.hq>=3?5:S.hq;S.hq=0}if(!S.hdq&&(S.rqW==='hald'))S.hdq=5;} // v089 할데온 만남 단계 분리
   if(!S.br&&brOld(S))S.br=5;if(!S.e2&&((S.c3||0)>=1||S.route))S.e2=5;if(!S.hc&&S.route)S.hc=1;if(!S.idM&&(S.h2||0)>=4)S.idM=1; // v088 다리·구호소의 노래
@@ -2298,7 +2322,7 @@ const stal=k=>{if(!S)return false;const e=STAL.find(x=>x[0]===k);return !!(e&&e[
 const mhpB=()=>!S?0:(tal('hide')?12:0)+(lin('i',0)?8:0)+eqHp()+(typeof fTitle==='function'&&fTitle('outskirts')?5:0);
 const priceK=()=>(tal('count')?.9:1)*(lin('i',3)?.9:1);
 const px=n=>Math.max(1,Math.round(n*priceK()));
-const skC=k=>{const K=SKL[k];return K.mg&&lin('i',2)?Math.max(1,K.c-1):K.c};
+const skC=k=>SKL[k].c;
 const bar=(v,m,cls)=>`<div class="bar ${cls||''}"><i style="width:${Math.max(0,Math.min(100,v/m*100))}%"></i></div>`;
 
 function render(){
@@ -2343,7 +2367,7 @@ function create(){
 }
 /* --- 게임 --- */
 function game(){
-  const tabs=[['place','장소'],['char','캐릭터'+(S.sp||skCan()||tlCan()?' <i class="hbn">✦</i>':'')],['quest','임무'],['story','이야기']];
+  const tabs=[['place','장소'],['char','캐릭터'+(S.sp||skCan()||spCan()||(S.spNew||[]).length||tlCan()?' <i class="hbn">✦</i>':'')],['quest','임무'],['story','이야기']];
   return `<div class="top"><div class="brand">칼셀바도르 <b>푸른 재</b></div><nav class="tabs">${tabs.map(([k,n])=>`<button class="tab${V===k?' on':''}" data-c="tab" data-a="${k}">${n}</button>`).join('')}</nav><span class="tbtn">${DEV?B('devp','개발',{cls:'sm'}):''}${B('settings','설정',{cls:'sm'})}</span></div>
   <div class="grid"><aside class="L">${statusCard()}</aside><section class="M">${V==='place'?placeView():V==='char'?charView():V==='quest'?questView():storyView()}</section><aside class="Rr">${sideCards()}</aside></div>`;
 }
@@ -2533,9 +2557,9 @@ function charView(){
   <h3>능력치${S.sp?` <span class="hbn">올릴 수 있는 점수 ${S.sp}</span>`:''}</h3><div class="stats st4">${SN.map((n,i)=>`<span>${n}</span>${bar(S.st[i],14)}<span>${S.st[i]}${S.sp?' '+B('statup','＋',{a:i,cls:'sm'}):''}</span><span class="m sne">${i===1&&S.mg?'목소리에 실려 나오는 불':SNE[i]}</span>`).join('')}</div>
   <p class="m">체력 ${S.mhp} · 공격 ${dAtk(S.st)} · 강타 ${dHeavy(S.st,0)}~${dHeavy(S.st,1)} · 되받아치기 ${dCounter(S.st,0)}</p></div>
   ${eqCard()}
-  <div class="card"><h2>기술 ${skCan()?'<span class="hbn">새 기술을 배울 수 있다</span>':''}</h2>${S.sk.map(k=>`<div class="ms"><b>${SKL[k].n}</b>${SKL[k].mg?' <span class="m">주문</span>':''} <span class="m">기력 ${'◆'.repeat(SKL[k].c)}${SKL[k].item?' · '+IT[SKL[k].item][0]+' 1':''} · ${SN[SKL[k].st]}</span><div class="m">${SKL[k].d}</div></div>`).join('')}
+  <div class="card"><h2>기술 ${skCan()?'<span class="hbn">새 기술을 배울 수 있다</span>':''}</h2>${S.sk.map(k=>`<div class="ms"><b>${SKL[k].n}</b> <span class="m">기력 ${'◆'.repeat(SKL[k].c)}${SKL[k].item?' · '+IT[SKL[k].item][0]+' 1':''} · ${SN[SKL[k].st]}</span><div class="m">${SKL[k].d}</div></div>`).join('')}
   ${!skCan()&&skAvail().length?`<p class="m">레벨 2부터 6까지 오를 때마다 하나씩 배운다.</p>${skAvail().map(k=>`<div class="ms csk off"><b>${SKL[k].n}</b> <span class="m">기력 ${'◆'.repeat(SKL[k].c)} · ${SN[SKL[k].st]}</span><div class="m">${SKL[k].d}</div></div>`).join('')}`:''}
-  ${skCan()?`<h3>배울 기술 고르기</h3><div class="acts">${skAvail().map(k=>B('learn',SKL[k].n,{a:k,sub:`기력 ${SKL[k].c} · ${SN[SKL[k].st]} — ${SKL[k].d}`})).join('')}</div>`:''}</div>`+talentCard();
+  ${skCan()?`<h3>배울 기술 고르기</h3><div class="acts">${skAvail().map(k=>B('learn',SKL[k].n,{a:k,sub:`기력 ${SKL[k].c} · ${SN[SKL[k].st]} — ${SKL[k].d}`})).join('')}</div>`:''}</div>`+spellCard()+talentCard();
   if(S.comps.length){const sel=S.comps.includes(CSEL)?CSEL:S.comps.includes(S.party)?S.party:S.comps[0],K=CSK[sel],C=K&&cst(sel);
     const cards=S.comps.map(id=>{const k=CSK[id],c=k&&cst(id);return `<button class="ccard${id===sel?' sel':''}" data-c="csel" data-a="${id}"><b>${cn(id)}${c&&c.cp?' <span class="hbn">✦</span>':''}</b><span class="m">${COMP[id].k}</span><span class="m">${c?'레벨 '+c.lv:''}${S.party===id?' · 함께 걷는 중':''}</span></button>`}).join('');
     const det=K?`<div class="cdet"><p><b>${cn(sel)}</b> <span class="m">레벨 ${C.lv}</span></p><div class="m">경험 ${C.xp} / ${xpNeed(C.lv)}${C.cp?` · <span class="hbn">기술 점수 ${C.cp}</span>`:''}</div>`+Object.keys(K).map(k=>{const r=C.r[k]||0;return `<div class="csk${r?'':' off'}"><b>${K[k].n}</b> ${'◆'.repeat(r)}${'◇'.repeat(3-r)} ${C.cp&&r<3?B('cskup','＋',{a:sel+':'+k,cls:'sm'}):''}<div class="m">${K[k].d(r||0)}</div></div>`}).join('')+'</div>':'';
@@ -2783,7 +2807,7 @@ function resolveDisp(){
     log(`공방에서 ${R0.n}을(를) 만들었다.`);pop(R0.n+'을(를) 만들었다',{i:I,n})}
   if(changed)save();return changed;
 }
-function tick(){
+function tick(){if(typeof spGiftCheck==='function')spGiftCheck();
   if(CL.dirty&&CL.st=='on')cflush();
   titleTick();
   if(!S)return;
@@ -2802,10 +2826,11 @@ function tick(){
 
 /* ===================== 명령 ===================== */
 const CMD={
-  tab:a=>{V=a;render()},
+  tab:a=>{if(V==='char'&&a!=='char'&&S&&S.spNew&&S.spNew.length){S.spNew=[];save()}V=a;render()},
   statup:a=>{if(!S.sp)return;const i=+a;S.st[i]++;S.sp--;const m0=S.mhp;S.mhp=calcMhp(S.st,S.lv);S.hp+=S.mhp-m0;log(SN[i]+'이(가) 올랐다.');save();render()},
   cskup:a=>{const [id,k]=(a||'').split(':');const K=CSK[id];if(!K||!K[k]||!S.comps.includes(id))return;const C=cst(id);if(!C.cp||(C.r[k]||0)>=3)return;C.r[k]=(C.r[k]||0)+1;C.cp--;log(`${cn(id)} — ${K[k].n} ${C.r[k]}단계`);save();render()},
   tpick:a=>{if(!tlCan()||!tlAvail().includes(a))return;S.tl=S.tl||[];S.tl.push(a);const m0=S.mhp;S.mhp=calcMhp(S.st,S.lv);S.hp+=S.mhp-m0;log('새 재능 — '+TAL[a][0]);save();render()},
+  splearn:a=>{if(!spCan()||!spAvail().includes(a))return;S.spl=S.spl||[];S.spl.push(a);S.spp--;log('새 주문 — '+SPL[a].n);jr(`주문 「${SPL[a].n}」을 익혔다.`);save();render()},
   learn:a=>{if(!S.skp||!skAvail().includes(a))return;S.sk.push(a);S.skp--;log('새 기술 — '+SKL[a].n);save();render()},
   cav:a=>{if(/^i\d+$/.test(a)){C.av=a;render()}},sav:a=>{if(S&&/^i\d+$/.test(a)){S.av=a;save();render()}},
   race:a=>{C.r=a;C.t=0;render()},sex:a=>{C.sx=a;render()},trait:a=>{C.t=+a;render()},origin:a=>{C.o=+a;render()},
@@ -3520,6 +3545,7 @@ function bbars(){
   $('#bfhp').style.width=fr+'%';$('#bfhpd').style.width=fr+'%';$('#bphp').style.width=pr+'%';$('#bphpd').style.width=pr+'%';
   $('#bhpn').textContent=bsafe()?(G.kind==='tut'?'가르침':'연습')+' — 피해 없음':Math.max(0,G.hp)+' / '+G.mhp;
   let s='';for(let i=0;i<5;i++)s+=i<G.fp?'◆':'<s>◇</s>';$('#bfp').innerHTML=s;
+  {const r=$("#bmprow"),on=G.mpx>0&&(S.spl||[]).length>0&&G.kind!=="tut";r.style.display=on?"":"none";if(on){let m='';for(let i=0;i<G.mpx;i++)m+=i<G.mp?'✦':'<s>✧</s>';$('#bmp').innerHTML=m}}
   const bpk=$('#bpack');if(bpk){const h=pkChips();if(bpk._h!==h){bpk._h=h;bpk.innerHTML=h}bpk.hidden=!h}
   const bsh=$('#bsh');if(bsh)bsh.innerHTML=G.shmax?`<span class="m">실드</span> ${G.sh?Array.from({length:G.shmax},(x,i)=>i<G.sh?'<i class="on"></i>':'<i></i>').join(''):'<b>무너짐 · 피해 150%</b>'}`:'';
   $('#bfph').textContent=G.ph===2?'격노'+(FSIG[G.foe]&&bfoe().boss&&G.kind==='fight'?' · 힘 '+'◆'.repeat(G.chg||0)+'◇'.repeat(3-(G.chg||0)):''):'';
@@ -3542,22 +3568,26 @@ function bacts(){
     el.innerHTML=S.sk.map(k=>{const K=SKL[k],noItem=K.item&&(bsafe()||!(S.inv[K.item]>0)),ok=G.fp>=skCost(k)&&!noItem&&G.kind!=='tut';
       return `<button class="btn" data-ba="sk" data-k="${k}" ${ok?'':'disabled'}>${K.n} ${'◆'.repeat(skCost(k))}<small>${noItem?IT[K.item][0]+'이(가) 없다':K.d}</small></button>`}).join('')+
       `<button class="btn" data-ba="back">돌아가기<small>다른 행동을 고른다</small></button>`;
+  }else if(G.st==='player'&&G.menu==='spell'){
+    el.innerHTML=S.spl.map(k=>{const K=SPL[k],ok=G.mp>=spC(k);return `<button class="btn" data-ba="sp" data-k="${k}" ${ok?'':'disabled'}>${K.n} ${'✦'.repeat(spC(k))}<small>「${K.sy.join(' · ')}」 — ${K.d}</small></button>`}).join('')+`<button class="btn" data-ba="back">돌아가기<small>다른 행동을 고른다</small></button>`;
   }else if(G.st==='player'&&G.menu==='bag'){
     const L=['salve',...Object.keys(DISH)].filter(k=>S.inv[k]>0);
     el.innerHTML=L.map(k=>`<button class="btn" data-ba="bi" data-k="${k}">${itName(k)} ${S.inv[k]}<small>${k==='salve'?'체력 60':DISH[k].e}</small></button>`).join('')+`<button class="btn" data-ba="back">돌아가기<small>다른 행동을 고른다</small></button>`;
   }else if(G.st==='player'){
-    const tut=G.kind==='tut',can2=tut||G.fp>=2,st=SV();
+    const tut=G.kind==='tut',can2=tut||G.fp>=2,st=SV(),hasSp=!tut&&G.mpx>0&&(S.spl||[]).length>0;
     el.innerHTML=`<button class="btn" data-ba="atk" ${tut?'disabled':''}>공격<small>바로 벤다 · 피해 ${dAtk(st)}</small></button>`+
       `<button class="btn${tut?' hint':''}" data-ba="heavy" ${can2?'':'disabled'}>강타 ${tut?'':'◆◆'}<small>${tut?'여기를 누른다':'금빛에 맞추면 '+dHeavy(st,1)}</small></button>`+
       `<button class="btn" data-ba="skill" ${tut?'disabled':''}>기술<small>${S.sk.map(k=>SKL[k].n).join(' · ')}</small></button>`+
+      (hasSp?`<button class="btn" data-ba="spell">주문 ${'✦'.repeat(G.mp)}<small>${S.spl.map(k=>SPL[k].n).join(' · ')}</small></button>`:'')+
       `<button class="btn" data-ba="guard" ${tut?'disabled':''}>자세 잡기<small>판정 넓게 · 기력 +1</small></button>`+
       (G.awk&&!G.awu?`<button class="btn wide" data-ba="aw">떠오르는 말<small>혀끝까지 차오른 낯선 말</small></button>`:'')+
-      `<button class="btn${G.kind==='fight'&&bagN()?'':' wide'}" data-ba="band" ${G.band>0&&!bsafe()&&!(bfoe().boss&&G.bandU>=BANDCAP)?'':'disabled'}>붕대 ${G.band}<small>${bfoe().boss&&G.bandU>=BANDCAP?'감을 틈이 없다':bfoe().boss&&!bsafe()?`체력 ${bandH()} 회복 · ${BANDCAP-G.bandU}번 더`:`체력 ${bandH()} 회복`}</small></button>`+
-      (G.kind==='fight'&&bagN()?`<button class="btn" data-ba="bag" ${(G.bagU||0)<2?'':'disabled'}>가방<small>고약·음식 · ${(G.bagU||0)<2?`이번 싸움에 ${2-(G.bagU||0)}번 더`:'이번 싸움에는 더 꺼낼 수 없다'}</small></button>`:'');
+      `<button class="btn${hasSp||G.kind==='fight'&&bagN()?'':' wide'}" data-ba="band" ${G.band>0&&!bsafe()&&!(bfoe().boss&&G.bandU>=BANDCAP)?'':'disabled'}>붕대 ${G.band}<small>${bfoe().boss&&G.bandU>=BANDCAP?'감을 틈이 없다':bfoe().boss&&!bsafe()?`체력 ${bandH()} 회복 · ${BANDCAP-G.bandU}번 더`:`체력 ${bandH()} 회복`}</small></button>`+
+      (G.kind==='fight'&&bagN()?`<button class="btn${hasSp?' wide':''}" data-ba="bag" ${(G.bagU||0)<2?'':'disabled'}>가방<small>고약·음식 · ${(G.bagU||0)<2?`이번 싸움에 ${2-(G.bagU||0)}번 더`:'이번 싸움에는 더 꺼낼 수 없다'}</small></button>`:'');
   }else if(G.st==='enemy'){
     el.className='def';
     const tg=G.kind==='tut'&&TS[G.tut]?TS[G.tut].goal:null;el.innerHTML=CFG.auto?`<button class="btn wide" disabled>자동 회피 중</button>`:tg?`<button class="btn${tg==='dodge'?' hint':''}" data-p="dodge" ${tg==='parry'?'disabled':''}>회피<small>고리가 원에 닿을 때</small></button><button class="btn${tg==='parry'?' hint':''}" data-p="parry" ${tg==='dodge'?'disabled':''}>받아치기<small>딱 닿는 순간</small></button>`:`<button class="btn" data-p="dodge">회피<small><kbd>F</kbd> / <kbd>Space</kbd></small></button><button class="btn" data-p="parry">받아치기<small><kbd>J</kbd></small></button>`;
-  }else if(G.st==='qte'){el.className='def';el.innerHTML=`<button class="btn wide${G.kind==='tut'?' hint':''}" data-p="qte">지금!<small>${G.kind==='tut'?'표식이 금빛에 닿을 때':'<kbd>Space</kbd>'}</small></button>`}
+  }else if(G.st==='qte'&&G.cast){el.className='def';const C=G.cast,K=SPL[C.k];el.innerHTML=`<button class="btn wide" data-p="qte">「${K.sy[C.i]}」<small>${K.n} · ${C.i+1}/${K.sy.length} · 금빛에 닿을 때 읊는다 · <kbd>Space</kbd></small></button>`}
+  else if(G.st==='qte'){el.className='def';el.innerHTML=`<button class="btn wide${G.kind==='tut'?' hint':''}" data-p="qte">지금!<small>${G.kind==='tut'?'표식이 금빛에 닿을 때':'<kbd>Space</kbd>'}</small></button>`}
   else el.innerHTML='';
 }
 function brender(){bbars();btele();bacts();$('#bqte').hidden=G.st!=='qte'}
@@ -3568,7 +3598,7 @@ const bbtns=list=>'<div class="btns'+(list.length===2?' two':'')+'">'+list.map((
 /* 흐름 */
 function startBattle(kind,foe,extra){
   ac();EV0=null;POP=null;render();
-  G={on:true,kind,foe:foe||(kind==='practice'?'drill':null),st:'wait',hp:kind==='fight'?S.hp:100,mhp:kind==='fight'?S.mhp:100,fp:2+(kind==='fight'?eqSum('fp'):0),band:kind==='fight'?(S.inv.band||0):0,
+  G={on:true,kind,foe:foe||(kind==='practice'?'drill':null),st:'wait',hp:kind==='fight'?S.hp:100,mhp:kind==='fight'?S.mhp:100,fp:2+(kind==='fight'?eqSum('fp'):0),mp:S.mg?mpMax():0,mpx:S.mg?mpMax():0,band:kind==='fight'?(S.inv.band||0):0,
      fhp:0,ph:1,guard:false,open:false,next:null,cur:null,beats:[],fx:[],lock:0,turn:0,tg:0,tut:kind==='tut'?0:null,last:null,q:null,
      S:{dodge:0,parry:0,hit:0,graze:0,whiff:0,full:0,ofs:[],perf:0,qte:0}};
   G.fmax=Math.round(bfoe().hp*(kind==='fight'?foeHpM():1));G.pay=kind==='fight'&&typeof payFinal==='function'&&payFinal(G.foe)?payLines():[];if(G.pay.length)G.fmax=Math.round(G.fmax*(1-.05*G.pay.length));G.fhp=G.fmax;G.bandU=0;G.shmax=kind==='fight'&&bfoe()&&(bfoe().boss||bfoe().tier>=3)?(bfoe().boss?(G.foe==='lamp'?4:6):4):0;G.sh=G.shmax;G.brk=0;G.pack=null;G.atkQ=null;if(kind==='fight')pkInit(extra);if(kind==='fight'&&lin('p',0))G.slow=1;
@@ -3592,6 +3622,8 @@ function bact(a,k){
   if(a==='skill'){G.menu='skill';brender();return}
   if(a==='back'){G.menu=null;brender();return}
   if(a==='sk'){useSkill(k);return}
+  if(a==='spell'){if(!(G.mpx>0))return;G.menu='spell';brender();return}
+  if(a==='sp'){castStart(k);return}
   if(a==='aw'){if(!G.awk||G.awu)return;G.awu=1;G.spell=1;S.awu=1;const d=Math.round(70+4*sv(1));G.fx.push({k:'parry',t:now(),r:Math.random()});SND.perfect();dmgFoe(d,3);bjudge('처음 듣는 말','parry');blog('입이 먼저 움직인다. 강의실의 가스등이 한꺼번에 꺼지고 희고 깊은 불이 수거인을 감싼다. '+d+' 피해.');afterAct();return}
   if(a==='atk'){let d=dAtk(SV());if(G.open){d=Math.round(d*1.5);G.open=false}if(G.mark){d=Math.round(d*(1+.15*G.mark));G.mark=0}G.fx.push({k:'slash',t:now()});SND.slash();bjudge('일격','dodge');dmgFoe(d);blog('공격. '+d+' 피해.');afterAct();return}
   if(a==='heavy'){if(G.kind!=='tut'){if(G.fp<2)return;G.fp-=2}G.menu=null;startQte('heavy');return}
@@ -3611,18 +3643,30 @@ function useBag(k){if(bsafe()||(G.bagU||0)>=2||!(S.inv[k]>0)||(k!=='salve'&&!DIS
 function useSkill(k){
   const K=SKL[k];if(!K||!S.sk.includes(k)||G.kind==='tut'||G.fp<skCost(k))return;
   if(K.item){if(bsafe()||!(S.inv[K.item]>0))return;if(!(k==='ash'&&tal('ashh')&&Math.random()<.5))add(K.item,-1);else blog('재를 아껴 뿌렸다. 주머니의 재가 줄지 않았다.')}
-  const lampNow=skCost(k)<skC(k);G.fp-=skCost(k);if(lampNow){G.lampU=1;blog('허리의 등잔이 한 번 밝아진다. 숨이 덜 찬다.')}G.spell=K.mg?1:0;const st=SV();
+  const lampNow=skCost(k)<skC(k);G.fp-=skCost(k);if(lampNow){G.lampU=1;blog('허리의 등잔이 한 번 밝아진다. 숨이 덜 찬다.')}G.spell=0;const st=SV();
   if(k==='stance'){G.stance=1;bjudge('받아치기 자세','parry');blog('칼끝을 낮춘다. 다음 공격을 받아칠 준비를 한다.')}
   if(k==='hamstring'){const d=4+st[3];G.slow=1;G.fx.push({k:'slash',t:now()});SND.slash();dmgFoe(d);bjudge('발목 긋기','dodge');blog('발목을 그었다. '+d+' 피해. 적이 느려진다.')}
-  if(k==='spirit'){const d=Math.round(10+2.4*st[1]);G.fx.push({k:'parry',t:now(),r:Math.random()});SND.parry();dmgFoe(d,2);bjudge('혼불','parry');blog('푸른 혼불이 적을 감싼다. '+d+' 피해.')}
-  if(k==='shock'){const d=Math.round(6+1.5*st[1]);G.wide=1;G.fx.push({k:'parry',t:now(),r:Math.random()});SND.perfect();dmgFoe(d,2);bjudge('방전','parry');blog('마력이 터진다. '+d+' 피해. 적의 움직임이 또렷이 보인다.')}
   if(k==='mend'){const h=Math.min(8+3*st[2],G.mhp-G.hp);G.hp+=h;bfloat('#bphp','+'+h,'heal');bjudge('숨 고르기','dodge');blog('숨을 고른다. 체력 '+h+' 회복.')}
   if(k==='ash'){G.forget=1;bjudge('재 흩뿌리기','miss');blog('푸른 재를 뿌렸다. 적의 눈빛이 잠깐 흐려진다.')}
-  if(k==='windward'){G.guard=true;G.wide=1;bjudge('바람막이','dodge');blog('낮게 주문을 읊는다. 바람이 멎은 것처럼 주위가 고요해진다.')}
-  if(k==='nightsong'){const h=Math.min(Math.round(6+2*st[1]),G.mhp-G.hp);G.hp+=h;G.forget=1;bfloat('#bphp','+'+h,'heal');bjudge('밤새의 노래','dodge');blog('자장가 같은 주문이 흐른다. 체력 '+h+' 회복. 적의 눈꺼풀이 잠깐 무거워진다.')}
-  if(K.mg)mgSee();
   bbars();afterAct();
 }
+function castStart(k){const K=SPL[k];if(!K||!(S.spl||[]).includes(k)||G.st!=='player'||G.mp<spC(k))return;G.mp-=spC(k);G.menu=null;G.cast={k,i:0,ok:0};blog(`${K.n} — 「${K.sy.join(' · ')}」. 음절마다 금빛에 맞춰 읊는다.`);bbars();startQte('cast')}
+function castStep(p){const C=G.cast,K=SPL[C.k];if(p)C.ok++;bjudge('「'+K.sy[C.i]+'」',p?'parry':'miss');p?SND.parry():SND.warn();C.i++;G.st='wait';brender();
+  if(C.i<K.sy.length){setTimeout(()=>{if(G.on&&G.cast===C)startQte('cast')},260);return}
+  const q=C.ok/K.sy.length;G.cast=null;
+  setTimeout(()=>{if(!G.on)return;if(!C.ok){bjudge('말이 엉켰다','miss');blog(K.n+' — 음절이 하나도 맞지 않았다. 말이 엉켜 흩어진다.');afterAct();return}castFire(C.k,.6+.6*q,q)},300)}
+function castFire(k,m,q){const st=SV(),K=SPL[k],tag=q>=1?' — 모든 음절이 맞았다':q<.5?' — 음절이 흔들렸다':'';G.spell=1;
+  const D=x=>Math.max(1,Math.round(x*m)),heal=x=>{const h=Math.min(D(x),G.mhp-G.hp);G.hp+=h;if(h)bfloat('#bphp','+'+h,'heal');return h};
+  if(k==='spirit'){const d=D(10+2.4*st[1]);G.fx.push({k:'parry',t:now(),r:Math.random()});SND.parry();dmgFoe(d,2);bjudge('혼불','parry');blog('푸른 혼불이 적을 감싼다. '+d+' 피해.'+tag)}
+  if(k==='shock'){const d=D(6+1.5*st[1]);G.wide=1;G.fx.push({k:'parry',t:now(),r:Math.random()});SND.perfect();dmgFoe(d,2);bjudge('방전','parry');blog('마력이 터진다. '+d+' 피해. 적의 움직임이 또렷이 보인다.'+tag)}
+  if(k==='crack'){const d=D(4+st[1]);G.mark=(G.mark||0)+2;G.fx.push({k:'slash',t:now()});SND.slash();dmgFoe(d,2);bjudge('금 긋기','parry');blog('보이지 않는 금이 적의 몸을 가로지른다. '+d+' 피해. 다음 공격이 더 깊이 들어간다.'+tag)}
+  if(k==='flow'){G.fp=Math.min(5,G.fp+2);const h=heal(4+st[1]);bjudge('흐름 돌리기','dodge');blog('몸 안의 흐름이 한 바퀴 돈다. 기력 +2, 체력 '+h+' 회복.'+tag)}
+  if(k==='name'){const d=D(14+2*st[1]);G.forget=1;G.slow=1;G.fx.push({k:'parry',t:now(),r:Math.random()});SND.perfect();dmgFoe(d,2);bjudge('이름 부르기','parry');blog('네 음절이 적을 부른다. 적이 제 자리를 잊고 휘청인다. '+d+' 피해.'+tag)}
+  if(k==='void'){G.guard=true;G.stance=1;bjudge('비워 두기','dodge');blog('내 앞에 빈자리가 생긴다. 다음 공격은 그 빈 곳으로 떨어질 것이다.'+tag)}
+  if(k==='fade'){const had=G.chg||0;G.chg=0;G.slow=1;dmgFoe(D(3),1);bjudge('잦아들기','dodge');blog('적의 불이 잦아든다.'+(had?' 모으던 힘이 흩어진다.':'')+' 적이 느려진다.'+tag)}
+  if(k==='windward'){G.guard=true;G.wide=1;bjudge('바람막이','dodge');blog('낮게 주문을 읊는다. 바람이 멎은 것처럼 주위가 고요해진다.'+tag)}
+  if(k==='nightsong'){const h=heal(6+2*st[1]);G.forget=1;bjudge('밤새의 노래','dodge');blog('자장가 같은 주문이 흐른다. 체력 '+h+' 회복. 적의 눈꺼풀이 잠깐 무거워진다.'+tag)}
+  mgSee();bbars();afterAct()}
 function startQte(kind){
   G.st='qte';const tut=G.kind==='tut',c=.80,h=(.07+sv(3)*.004)*(tut?1.3:1)*(G.kind==='fight'?(tal('gold')?1.2:1)*(lin('i',4)?1.2:1):1);
   G.q={kind,t0:now()+300,dur:700*(tut?1.2:1),z:[c-h,Math.min(.97,c+h)],done:false};
@@ -3630,7 +3674,7 @@ function startQte(kind){
 }
 function qteHit(ts){const q=G.q;if(!q||q.done)return;const p=(ts+CFG.lat-q.t0)/q.dur;if(p<0)return;resolveQte(p>=q.z[0]&&p<=q.z[1])}
 function resolveQte(perfect){
-  const q=G.q;q.done=true;const hv=true;
+  const q=G.q;q.done=true;const hv=true;if(q.kind==='cast'){castStep(perfect);return}
   let d=dHeavy(SV(),perfect);if(G.open){d=Math.round(d*1.5);G.open=false}if(G.mark){d=Math.round(d*(1+.15*G.mark));G.mark=0}
   G.S.qte++;if(perfect)G.S.perf++;
   G.fx.push({k:'slash',t:now(),gold:perfect});perfect?SND.perfect():SND.slash();
@@ -4034,7 +4078,7 @@ function finishEnemy(){
     if(TS[G.tut].goal==='clean'){if(!r.hit&&!r.graze)G.tg++;else blog('모르텐 — “다시. 진한 고리만.”')}
     brender();if(!tutCheck()){G.next=bpick();brender();setTimeout(()=>{if(G.on&&G.st==='wait')enemyTurn()},900)}return;
   }
-  if(full){G.S.full++;G.open=true;dmgFoe(14,2);bjudge('완전한 받아침','parry',null);SND.parry();blog(m.n+' — 모두 받아쳤다. 상대가 휘청인다. (다음 공격 ×1.5)');if(G.chg>0){G.chg--;blog('모으던 힘이 하나 흩어진다.')}}
+  if(full){G.S.full++;G.open=true;if(G.mpx>0&&G.mp<G.mpx){G.mp++;blog('받아친 박자가 몸 안에 남는다. 마력 +1.')}dmgFoe(14,2);bjudge('완전한 받아침','parry',null);SND.parry();blog(m.n+' — 모두 받아쳤다. 상대가 휘청인다. (다음 공격 ×1.5)');if(G.chg>0){G.chg--;blog('모으던 힘이 하나 흩어진다.')}}
   else blog(m.n+' — 회피 '+r.dodge+' · 받아침 '+r.parry+(r.graze?' · 스침 '+r.graze:'')+' · 맞음 '+r.hit+(r.brk?' · 무너져 멎음 '+r.brk:''));
   G.next=bpick();brender();
   if(G.kind==='practice'){setTimeout(()=>{if(G.on&&G.st==='wait')enemyTurn()},1100);return}
@@ -4067,7 +4111,7 @@ function bloop(){
   draw();requestAnimationFrame(bloop);
 }
 /* 설정 창이 열리면 멈춘다 */
-function bpause(){G.paused=null;if(G.st==='enemy'||G.st==='qte'){G.paused=G.st;G.beats=[];if(G.st==='qte'){G.q.done=true;if(G.q.kind==='heavy')G.fp+=2}G.st='wait';brender();blog('잠시 멈춤. 닫으면 이번 동작을 다시 시작한다.')}}
+function bpause(){G.paused=null;if(G.st==='enemy'||G.st==='qte'){G.paused=G.st;G.beats=[];if(G.st==='qte'){G.q.done=true;if(G.q.kind==='heavy')G.fp+=2;if(G.q.kind==='cast'&&G.cast){G.mp+=spC(G.cast.k);G.cast=null}}G.st='wait';brender();blog('잠시 멈춤. 닫으면 이번 동작을 다시 시작한다.')}}
 function bresume(){const f=G.paused;G.paused=null;if(f==='enemy'){G.next=G.cur;setTimeout(enemyTurn,400)}else if(f==='qte'){G.st='player';brender()}}
 /* 가르침 */
 const TUTFIG=g=>{const T='style="fill:var(--t);font-size:12px" text-anchor="middle"',btn=(x,l,w=92)=>`<rect x="${x}" y="98" width="${w}" height="34" rx="4" style="fill:none;stroke:var(--kw);stroke-width:2"/><text x="${x+w/2}" y="120" ${T}>${l}</text>`;
@@ -4167,7 +4211,7 @@ const DV={
   leg:()=>{const order=['k','r','w',''];const cur=S.legacy?S.legacy.end:'';const nx=order[(order.indexOf(cur)+1)%order.length];
     S.legacy=nx?{name:'시험용 여행자',race:'p',og:'칼라쉬',tr:'남색 서리비늘',end:nx,pa:'fox'}:null;if(S.legacy&&S.base)S.inv.relic=1;save()},
   state:()=>{const t=$('#dvs');t.style.display='';t.value=S.comps.map(id=>`${cn(id)} 호감 ${S.aff[id]||0} · ${affTier(id)}단계 ${affName(id)}`).join('\n')+'\n\n'+JSON.stringify(S,null,1);return 1},
-  mg:()=>{if(S.mg){S.mg=0;S.sk=S.sk.filter(k=>!SKL[k].mg)}else{S.mg=1;S.mgw='spirit';S.mgh=S.mgh||'hide';if(!S.sk.includes('spirit'))S.sk.push('spirit')}log('[개발] 주문 '+(S.mg?'깨어남':'잠듦'));save()},
+  mg:()=>{if(S.mg){S.mg=0;S.spl=[];S.spp=0}else{S.mg=1;S.mgw='spirit';S.mgh=S.mgh||'hide';S.spl=S.spl||[];if(!S.spl.includes('spirit'))S.spl.push('spirit');S.spp=spLvN(S.lv)}log('[개발] 주문 '+(S.mg?'깨어남':'잠듦'));save()},
   aev:()=>{const id=S.party;if(!id||!AEV[id])return;const T=AEVT.find(t=>(S.aev[id]||0)<t);if(!T)return;S.aff[id]=Math.max(S.aff[id]||0,(T-1)*10);if(T>=8&&actN()<2){S.eda=1;S.acad=1}S.aevT=0;const e=AEV[id][T];S.aevK=id+':'+T;devClose();SCENE.aev();return 1},
   close:()=>{devClose();return 1}
 };
@@ -6049,7 +6093,7 @@ function fishDex(){if(!S.rod)return '';const op=FP(),tot=Object.keys(FISH).lengt
     return o?`<details class="ms"><summary><b>${f.n}</b> <span class="m">${FRAR[f.r]} · 최대 ${o.mx}cm · ${o.n}마리</span></summary><div class="m">${f.d}</div>${f.mem&&(S.fm||{})[k]?`<div class="m">${preH(memOf(f))}</div>`:f.mem?'<div class="m">기억 조각은 직접 낚을 때 나온다.</div>':''}</details>`
      :`<div class="ms"><b>？？？</b> <span class="m">${FRAR[f.r]} · ${f.hint}</span></div>`}).join('')}).join('')+`<p class="m">${fAll()?'칭호 「물길을 아는 자」 — 낚시 판정 10% 넓어짐.':'서른을 다 만나면 「물길을 아는 자」.'} 도구: ${FROD[fg().rod].n} · ${FLINE[fg().line].n}</p></div>`}
 
-window.__k2={get FG(){return FG},packFor,cultSwap,FISH,fishPress,fishCast,fishAutoEnd,get EV0(){return EV0},lnDue:()=>lnDue(),romxDue:id=>romxDue(id),QTALK,BQU:()=>BQU,BQC:()=>BQC,dlg:()=>({TALK,QA,QAT,QATX,QA6,MOOD,MOODT,TALKT,DEFL,ORX,RCX,CH,CHX,CMT,CMTN,MGT,RVT,GREETS,TIERL,JEAL,JEALR,QEND}),dbgR:()=>({ROMI,ROMD,ROMQ,ROMKEEP,ROMA,ROMEND,ROMBACK,ROMBK,romAcc}),MS,R4X,payDue,payLines,moodT,talkT,KNOW,PL,isAmn,easyB,MV,CFG,shNext:()=>shNext(),shStep:()=>{const x=shStepAct(false);return x?String(x).slice(0,80):null},bpick,FSIG,setAffk:k=>{AFFK=k},sxEnd,ev,aff,CH,travelSec,sayFmt,CMD,hurt,BW,tln,isB,TAL,STAL,RAB,RX,tal,stal,tlCan,tlAvail,px,skC,mhpB,LVMAX,SX,sxQ,sxStart,sxExplore,XEV,AEV,aevNext,aevFor,actN,met,KIDS,DSP,QA,CSK,cst,affName,TALK,CH,chNext,KQ,FIX,DECO,BOOK,comfort,comfortT,travelSec,roadFoe,get ENC_ON(){return ENC_ON},set ENC_ON(v){ENC_ON=v},SKL,OSK,gainXp,useSkill,get MW(){return MW},COMP,affTier,romOK,romReady,SCENE,EXP,joinComp,grantBase,grantPit,get DEV(){return DEV},get S(){return S},get PV(){return PV},ORIGIN,set S(v){S=v},get G(){return G},get C(){return C},CFG,FOES,TS,MV,press,bact,startBattle,endBattle,render,save,load,tick,scode,sdecode,legacyDecode,BW,TEST};
+window.__k2={get FG(){return FG},SPL,castStart,castStep,castFire,spellCard,spGiftCheck,mpMax,spCan,packFor,cultSwap,FISH,fishPress,fishCast,fishAutoEnd,get EV0(){return EV0},lnDue:()=>lnDue(),romxDue:id=>romxDue(id),QTALK,BQU:()=>BQU,BQC:()=>BQC,dlg:()=>({TALK,QA,QAT,QATX,QA6,MOOD,MOODT,TALKT,DEFL,ORX,RCX,CH,CHX,CMT,CMTN,MGT,RVT,GREETS,TIERL,JEAL,JEALR,QEND}),dbgR:()=>({ROMI,ROMD,ROMQ,ROMKEEP,ROMA,ROMEND,ROMBACK,ROMBK,romAcc}),MS,R4X,payDue,payLines,moodT,talkT,KNOW,PL,isAmn,easyB,MV,CFG,shNext:()=>shNext(),shStep:()=>{const x=shStepAct(false);return x?String(x).slice(0,80):null},bpick,FSIG,setAffk:k=>{AFFK=k},sxEnd,ev,aff,CH,travelSec,sayFmt,CMD,hurt,BW,tln,isB,TAL,STAL,RAB,RX,tal,stal,tlCan,tlAvail,px,skC,mhpB,LVMAX,SX,sxQ,sxStart,sxExplore,XEV,AEV,aevNext,aevFor,actN,met,KIDS,DSP,QA,CSK,cst,affName,TALK,CH,chNext,KQ,FIX,DECO,BOOK,comfort,comfortT,travelSec,roadFoe,get ENC_ON(){return ENC_ON},set ENC_ON(v){ENC_ON=v},SKL,OSK,gainXp,useSkill,get MW(){return MW},COMP,affTier,romOK,romReady,SCENE,EXP,joinComp,grantBase,grantPit,get DEV(){return DEV},get S(){return S},get PV(){return PV},ORIGIN,set S(v){S=v},get G(){return G},get C(){return C},CFG,FOES,TS,MV,press,bact,startBattle,endBattle,render,save,load,tick,scode,sdecode,legacyDecode,BW,TEST};
 applyTheme();load();if(DEV)devInit();render();if(S&&S.pro!==99)prologue();setInterval(tick,500);caps();
 </script>
 </body>
