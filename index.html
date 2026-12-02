@@ -413,7 +413,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v110';
+const K='kalsel2',VER='v111';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -500,6 +500,8 @@ const SPL={
  void:{n:'비워 두기',c:3,sy:['비','어','라'],con:'빈자리',story:s=>(s.n7||0)>=7,gh:'일곱 의자의 이름을 다 모으면 떠오른다.',gt:'하그 앞에 놓인 판 여섯 사이 빈 자리가 미지근하다. 그 빈 곳을 오래 보고 있으니 세 음절이 떠오른다.',d:'내 앞에 빈자리를 둔다. 다음 적의 차례에 받는 피해가 절반이 되고 받아치기 판정이 1.5배가 된다.'},
  fade:{n:'잦아들기',c:2,sy:['잦','아','들','어'],con:'사그라짐',story:s=>!!s.hc,gh:'불이 꺼진 방을 보고 나면 떠오른다.',gt:'화로가 꺼진 회랑에서 마지막 불씨가 잦아드는 소리를 들었다. 그 소리가 네 음절로 남는다.',d:'적의 불을 잦아들게 한다. 모으던 힘이 모두 흩어지고 적이 느려진다. 버티기를 하나 깎는다.'},
  windward:{n:'바람막이',c:2,sy:['바','람','아'],con:'바람',scene:1,gh:'브리타의 할머니가 쓰던 주문.',d:'브리타의 할머니가 바람 부는 밤에 촛불을 지키던 주문. 다음 적의 차례에 받는 피해가 절반이 되고 판정이 넓어진다.'},
+ tide:{n:'물길 열기',c:3,sy:['넘','쳐','흘','러'],con:'흐름',scene:1,aoe:1,gh:'물길 아래 어딘가에 새겨져 있다. 옛 불을 본 뒤에 읽힌다.',d:'모든 적에게 물이 닿는다. 적마다 피해를 주고 버티기를 하나씩 깎는다. 다음 적의 차례에 판정이 넓어진다.'},
+ chorus:{n:'모두의 이름',c:4,sy:['모','두','여','기','에'],con:'노래',scene:1,aoe:1,gh:'노래하는 바람 부족이 축일에 다 같이 부르던 소절. 옛 불을 본 뒤에 배울 수 있다.',d:'모든 적을 한꺼번에 부른다. 적마다 큰 피해를 주고 버티기를 둘씩 깎는다. 모으던 힘이 모두 흩어진다.'},
  nightsong:{n:'밤새의 노래',c:2,sy:['자','장','자','장'],con:'노래',scene:1,gh:'하그의 어머니가 쓰던 주문.',d:'하그의 어머니가 아이를 재우던 주문. 마력만큼 체력을 되찾고 적이 다음 공격의 첫 박자를 잊는다.'}
 };
 const SPL_LV=[4,7,10];
@@ -2505,6 +2507,8 @@ function placeView(){
   if(S.loc==='pawn'&&S.kq>=3&&S.kq<6&&!S.inv.mem)acts.push(B('kqbuy','기억 전당포',{sub:'남의 아버지의 기억 한 병 · 동전 20',dis:busy}));
   if(S.loc==='dome'&&S.eda&&!S.mg)acts.push(B('aw1',S.awl?'깨진 돔의 강의실 — 분필 원':'깨진 돔의 강의실',{sub:S.awl?'아무도 없다. 목 안쪽이 뜨겁다':'돔 지붕이 깨진 옛 강의동',dis:busy}));
   if(S.loc==='street'&&S.mg&&(S.mr||0)>=2&&S.bm!==1)acts.push(B('britaM','늙은 점등꾼 브리타',{sub:S.mgh==='open'&&!S.bm?'나를 찾고 있었다고 한다':'초소 맞은편 가스등 아래',dis:busy}));
+  if(S.loc==='under'&&spTideDue())acts.push(B('spTide','넷째 감실의 물소리 ✦',{sub:'물이 거꾸로 흐르는 소리가 난다',dis:busy}));
+  if(S.loc==='outskirts'&&spChorDue())acts.push(B('spChor','투리의 모닥불 ✦',{sub:'이름 노래가 한 소절에서 멈춘다',dis:busy}));
   if(S.loc==='outskirts'&&S.mg&&S.hq===3&&S.hm!==1)acts.push(B('hagM','잉그라드 하그',{sub:'하얀 주문책을 무릎에 펴 두었다',dis:busy}));
   if(S.loc==='base'&&S.mg&&S.pit&&S.pm!==1&&S.kids&&S.kids.pit&&['ok','hurt','care'].includes(S.kids.pit.st))acts.push(B('pitM','벽난로 앞의 피트',{sub:'젖은 장작과 씨름하고 있다',dis:busy}));
   const osw=S.party==='oswin'||!!(S.left&&S.left.oswin);
@@ -3707,7 +3711,12 @@ function castFire(k,m,q){const st=SV(),K=SPL[k],tag=q>=1?' — 모든 음절이 
   if(k==='fade'){const had=G.chg||0;G.chg=0;G.slow=1;dmgFoe(D(3),1);bjudge('잦아들기','dodge');blog('적의 불이 잦아든다.'+(had?' 모으던 힘이 흩어진다.':'')+' 적이 느려진다.'+tag)}
   if(k==='windward'){G.guard=true;G.wide=1;bjudge('바람막이','dodge');blog('낮게 주문을 읊는다. 바람이 멎은 것처럼 주위가 고요해진다.'+tag)}
   if(k==='nightsong'){const h=heal(6+2*st[1]);G.forget=1;bjudge('밤새의 노래','dodge');blog('자장가 같은 주문이 흐른다. 체력 '+h+' 회복. 적의 눈꺼풀이 잠깐 무거워진다.'+tag)}
+  if(k==='tide'){const d=D(6+1.4*st[1]);G.wide=1;G.fx.push({k:'parry',t:now(),r:Math.random()});SND.parry();const r=spAoe(d,1);bjudge('물길 열기','parry');blog('네 음절에 물이 일어선다. '+(r.n>1?'적 '+r.n+'에게 한꺼번에 닿는다. 적마다 '+d+' 피해.':d+' 피해.')+(r.f?' '+r.f+'이(가) 물에 쓸려 쓰러진다.':'')+' 적의 움직임이 또렷이 보인다.'+tag)}
+  if(k==='chorus'){const d=D(9+1.8*st[1]);G.fx.push({k:'parry',t:now(),r:Math.random()});SND.perfect();const r=spAoe(d,2,()=>{G.chg=0});bjudge('모두의 이름','parry');blog('다섯 음절이 모두를 부른다. '+(r.n>1?'적 '+r.n+'이 한꺼번에 제 자리를 잊는다. 적마다 '+d+' 피해.':d+' 피해.')+(r.f?' '+r.f+'이(가) 쓰러진다.':'')+' 모으던 힘이 흩어진다.'+tag)}
   mgSee();bbars();afterAct()}
+/* 모든 적에게(v111): 무리 싸움이면 살아 있는 적마다 맥락을 바꿔 가며 피해를 주고 노리던 적으로 돌아온다. 쓰러진 적은 pkFell·checkEnd가 정리한다 */
+function spAoe(d,sh,f){if(!pkOn()){dmgFoe(d,sh);if(f)f();return {n:1,f:0}}
+  const o=G.pi,al=pkAlive();al.forEach(i=>{pkLoad(i);dmgFoe(d,sh);if(f)f()});pkSave();const fell=al.filter(i=>i!==o&&G.pack[i].fhp<=0).length;pkLoad(o);bbars();return {n:al.length,f:fell}}
 function startQte(kind){
   G.st='qte';const tut=G.kind==='tut',c=kind==='cast'?castZ():.80,h=(.07+sv(3)*.004)*(tut?1.3:1)*(G.kind==='fight'?(tal('gold')?1.2:1)*(lin('i',4)?1.2:1):1);
   G.q={kind,t0:now()+300,dur:700*(tut?1.2:1),z:[c-h,Math.min(.97,c+h)],done:false};
@@ -5421,6 +5430,20 @@ Object.assign(SCENE,{
  rx_s2:()=>{const ok=(S.rtU||0)>=1||S.rtSong==='spare';ev('울릭의 선택','<p>천막촌 끝. 울릭이 맹세 끈을 손에 쥐고 있다.</p>'+(ok?'<p>울릭 — “불 속 목소리가 목자와 손을 잡았다. 우리에게는 목자를 이단이라 했으면서.”</p><p>울릭 — “이번엔 내 눈으로 고르겠다. 그대 쪽이다.”</p><p class="m">울릭이 회색이 된 끈을 대검에 다시 묶는다. 반듯하게.</p>':'<p>울릭 — “나는 불을 따른다. 그대가 불과 싸우겠다면 나는 맨발들을 데리고 물러나겠다. 막지는 않는다. 돕지도 않는다.”</p>'),[['고개를 끄덕인다',rtPick('울릭의 선택',ok?'<p class="m">울릭이 대검을 등에 멘다. 계단 아래까지 함께 가겠다고 한다.</p>':'<p class="m">울릭이 천막 안으로 들어간다. 천막 앞의 가스등 수를 세는 소리가 멈추지 않는다.</p>',()=>{S.rtS2=1;S.rtUj=ok?1:0;jr(ok?'울릭이 내 쪽에 서기로 했다.':'울릭은 불을 따르겠다고 했다. 막지도 돕지도 않겠다고.')})]])}
 });
 Object.assign(CMD,{rtx:()=>{if(!S.act)SCENE.rtx()}});
+/* 모든 적을 치는 주문 둘(v111): 3막 옛 불 뒤. 물길 열기는 물길 아래 넷째 감실 벽에서 발견하고 모두의 이름은 투리에게 배운다 */
+const spTideDue=()=>!!(S.mg&&(S.c3||0)>=3&&(S.n7p||{}).under&&!(S.spl||[]).includes('tide'));
+const spChorDue=()=>!!(S.mg&&(S.c3||0)>=3&&(S.n7||0)>=7&&!(S.spl||[]).includes('chorus'));
+Object.assign(SCENE,{
+ spTide:()=>{const eno=S.party==='eno';ev('넷째 감실','<p>물길 아래 깊은 곳. 테살의 판을 꺼낸 넷째 감실 앞에서 물이 거꾸로 흐른다. 판이 있던 자리 안쪽 벽에 글자 한 줄이 드러나 있다.</p><p class="m">겨울 시대 글자다. 하그에게 배운 대로 더듬어 읽으니 네 음절이 된다. 「넘쳐 흘러」. 그 아래 작은 글씨가 이어진다.</p><p class="m">「물은 하나를 고르지 않는다. 낮은 곳이면 모두 찾아간다.」</p>'+(eno?'<p>에노 — “이거 테살 냄새예요. 물길을 판 사람이요. 읽으면 물이 알아들을 거예요.”</p>':''),
+   [['소리 내어 읽는다',()=>SCENE.spTide2()],['읽지 않고 돌아선다',null]])},
+ spTide2:()=>{const eno=S.party==='eno';S.spl=S.spl||[];if(!S.spl.includes('tide'))S.spl.push('tide');if(eno)aff('eno',2);jr('물길 아래 넷째 감실 벽에서 테살이 남긴 주문을 읽었다. 「넘쳐 흘러」. 물이 수로 양쪽으로 갈라져 모든 아치에 한꺼번에 닿았다.');save();
+   ev('넷째 감실','<p class="m">네 음절이 입 밖으로 나오자 감실 앞 물이 한 번 크게 일어선다. 물은 수로 양쪽으로 갈라져 흐르고 벽돌 아치마다 동시에 닿는 소리가 난다.</p>'+(eno?'<p>에노 — “봐요. 물은 줄을 안 세워요.”</p>':'')+'<p class="m">「물길 열기」를 배웠다. 싸움에서 모든 적에게 물이 닿는다. 마력 '+spC('tide')+'.</p>',[['감실을 떠난다',null]],1)},
+ spChor:()=>ev('천막촌 끝 모닥불','<p>투리가 이름 노래를 부르다가 한 소절에서 멈춘다. 둘러앉은 부족 사람들이 다 같이 입을 모은다. 소리는 나지 않는다.</p><p>투리 — “이 소절은 혼자 못 불러. 축일에 다 같이 부르던 데야. 백이십 년 전엔 광장에 선 사람들이 한꺼번에 서로의 이름을 불렀지.”</p><p>투리 — “세레인이 가르친 거래. 한 이름씩 부르면 불이 다른 이름을 먹는 동안 기다려야 하잖아. 그래서 모두를 한 번에 불렀대.”</p><p class="m">투리가 모닥불 너머로 나를 본다.</p><p>투리 — “네 목소리는 소리를 얻는다며. 이 소절을 소리 내어 불러 줄래? 우리한텐 입 모양밖에 안 남았어.”</p>',
+   [['함께 부른다',()=>SCENE.spChor2()],['오늘은 듣기만 한다',null]]),
+ spChor2:()=>{S.spl=S.spl||[];if(!S.spl.includes('chorus'))S.spl.push('chorus');if(S.party)aff(S.party,1);jr('천막촌 끝 모닥불에서 투리의 부족과 축일 소절을 함께 불렀다. 「모두 여기에」. 입 모양만 남았던 노래가 처음으로 소리를 얻었다.');save();
+   ev('천막촌 끝 모닥불','<p class="m">다섯 음절. 「모두 여기에」. 내 목소리가 나오자 둘러앉은 입 모양들이 처음으로 소리를 얻는다. 모닥불이 한쪽으로 눕지 않고 둥글게 퍼진다.</p><p>투리 — “…이게 원래 소리구나.”</p><p class="m">「모두의 이름」을 배웠다. 싸움에서 모든 적을 한꺼번에 부른다. 마력 '+spC('chorus')+'.</p>',[['모닥불 곁을 떠난다',null]],1)}
+});
+Object.assign(CMD,{spTide:()=>{if(!S.act&&spTideDue())SCENE.spTide()},spChor:()=>{if(!S.act&&spChorDue())SCENE.spChor()}});
 Object.assign(CMD,{kqFork:()=>{if(!S.act&&S.kq===3&&!S.kqB)SCENE.kqFork()},kqA:()=>{if(!S.act&&S.kqB==='deal'&&!S.kqBd&&S.party==='kirien')SCENE.kqA()},kqR:()=>{if(!S.act&&S.kqB==='raid'&&!S.kqBd&&S.party==='kirien')SCENE.kqR()},
  oqF:()=>{if(!S.act&&S.oqB==='free'&&!S.oqBd&&S.party==='oswin')SCENE.oqF()},oqR:()=>{if(!S.act&&S.oqB==='stay'&&!S.oqBd&&S.party==='oswin')SCENE.oqR()},
  zqH:()=>{if(!S.act&&S.zqB==='hill'&&!S.zqBd&&S.party==='kasimir')SCENE.zqH()},zqC:()=>{if(!S.act&&S.zqB==='run'&&!S.zqBd&&S.party==='kasimir')SCENE.zqC()}});

@@ -26,7 +26,7 @@ with sync_playwright() as p:
     E(pg,"()=>{const K=window.__k2;K.S.vis.silver=1;K.render()}")
     go(pg,'silver','ibre');assert pg.locator('button[data-c=zq1][disabled]').count()==1
     go(pg,'silver','kasimir');pg.click('button[data-c=zq1]');assert '3번 노 출고' in pg.inner_text('#ov');choose(pg,'맞선다');win(pg)
-    pg.wait_for_selector('#ov.on h2:has-text("붉은 물 장부")',timeout=5000);t=pg.inner_text('#ov');assert '이름의 쓸모가 다했다' in t and '제 줄이 먼저' in t;choose(pg,'언덕 사람들을 떠본다');okpop(pg);assert pg.locator('button[data-c=zqH]').count()==1;pg.click('button[data-c=zqH]');choose(pg,'맞선다');win(pg);pg.wait_for_timeout(300);listen(pg);assert '확약서' in pg.inner_text('#ov');choose(pg,'살롱을 나선다');assert E(pg,'window.__k2.S.zqBd')==1
+    pg.wait_for_selector('#ov.on h2:has-text("붉은 물 장부")',timeout=5000);t=pg.inner_text('#ov');assert '이름의 쓸모가 다했다' in t and '제 줄이 먼저' in t;choose(pg,'언덕 사람들을 떠본다');okpop(pg);pg.wait_for_selector('button[data-c=zqH]',timeout=5000);pg.click('button[data-c=zqH]');choose(pg,'맞선다');win(pg);pg.wait_for_timeout(300);listen(pg);assert '확약서' in pg.inner_text('#ov');choose(pg,'살롱을 나선다');assert E(pg,'window.__k2.S.zqBd')==1
     pg.click('button[data-c=tab][data-a=quest]');t=pg.inner_text('.M');assert '카시미르 — 마지막 상속자' in t and '하인 묘역' in t;pg.click('button[data-c=tab][data-a=place]')
     go(pg,'grave','kasimir');pg.click('button[data-c=zq2]');choose(pg,'맞선다');win(pg)
     pg.wait_for_timeout(300);listen(pg);t=pg.inner_text('#ov');assert '「안셀」' in t,t;choose(pg,'고개를 끄덕인다')
