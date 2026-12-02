@@ -348,6 +348,7 @@ body.memb #ov .pcard{filter:grayscale(.55) brightness(.95) contrast(1.05)}
 .shake{animation:sk .32s}
 @keyframes sk{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
 #bqte{text-align:center}
+#bmash{text-align:center}#bmash .mh{font-size:14px;color:var(--t);letter-spacing:.04em}#bmf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--kw);opacity:.8}#bmt{position:absolute;right:0;top:-4px;height:3px;background:var(--bad);width:100%}#bmash.ok #bmf{background:var(--t)}
 .track{position:relative;height:14px;background:var(--gauge);border:1px solid var(--b);margin:4px 8px}
 #bqz{position:absolute;top:-1px;bottom:-1px;background:var(--al);border-left:1px solid var(--kw);border-right:1px solid var(--kw)}
 #bqm{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:var(--t)}
@@ -388,6 +389,7 @@ body:has(#bt.on) #devb{display:none}
   <section><div class="bpack" id="bpack" hidden></div><div class="fn"><span id="bfn"></span><span class="fph" id="bfph"></span></div><div class="bbar" id="bfbar"><b id="bfhpd"></b><i id="bfhp"></i></div><div class="bsh" id="bsh"></div></section>
   <div id="btele"></div>
   <div id="barena"><canvas id="bcv"></canvas><div id="bjudge"></div></div>
+  <div id="bmash" hidden><div class="mh" id="bmashn"></div><div class="track"><div id="bmf"></div><div id="bmt"></div></div><div class="qh">붙잡혔다 — 게이지가 찰 때까지 연타 · <kbd>Space</kbd> <kbd>J</kbd> 또는 화면 탭</div></div>
   <div id="bqte" hidden><div class="track"><div id="bqz"></div><div id="bqm"></div></div><div class="qh">표식이 금빛 구간에 닿을 때 — <kbd>Space</kbd> 또는 화면 탭</div></div>
   <section id="bme">
    <div class="row"><span>체력</span><b id="bhpn"></b></div>
@@ -413,7 +415,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v113';
+const K='kalsel2',VER='v114';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -3363,7 +3365,7 @@ const EQI={
 };
 const EQDROP={lamp:'hook',singer:'page',collector:'valve',ashman:'mask',purL:'chain',keeper:'apron',ulrik:'greats',squad:'grey'};
 const EQCRAFT={coat:'tcoat',blade:'ablade',lamp:'flamp'};
-const ACTM=()=>{const a=actN();return a>=2.5?[1.3,1.4]:a>=2?[1.15,1.2]:[1,1]};
+const ACTM=()=>{const a=actN();return S.route?[1.6,1.6]:a>=3?[1.45,1.5]:a>=2.5?[1.3,1.4]:a>=2?[1.15,1.2]:[1,1]}; // v114: 3막 ×1.45·1.5, 4막(갈래를 고른 뒤) ×1.6·1.6 (점검: 3·4막 우두머리가 2막 후반과 같았다)
 const eqOwn=id=>!!((S&&S.geq)||{})[id];
 const eqOn=()=>(S&&S.eq)||{};
 const eqIt=sl=>EQI[eqOn()[sl]];
@@ -3598,6 +3600,7 @@ function bbars(){
 function btele(){
   const el=$('#btele');let tut='';
   if(G.kind==='tut'&&TS[G.tut]){const s=TS[G.tut];tut='<div class="coach">'+s.key+' <b>'+Math.min(G.tg,s.need)+' / '+s.need+'</b></div>'}
+  if(G.st==='mash'&&G.mash){el.innerHTML=`<div class="m">지금 —</div><b>${G.mash.nm}</b>`;return}
   if(!G.next||G.st==='end'){el.innerHTML=tut;return}
   const m=MV[G.next],B=easyB(G.nb&&G.nbk===G.next?G.nb:m.b),dm=B.map(b=>b.f?'◇':'◆').join('');
   el.innerHTML=tut+(G.st==='enemy'||tut?'':'<div class="m">'+(m.sig?'힘을 모두 모았다 —':'다음 —')+'</div>')+'<span class="mv'+(m.sig?' sig':'')+'">'+(G.nbk===G.next&&G.nbn||m.n)+'</span> <span class="dm">'+dm+'</span><div>'+m.tl+'</div>';
@@ -3631,10 +3634,11 @@ function bacts(){
     el.className='def';
     const tg=G.kind==='tut'&&TS[G.tut]?TS[G.tut].goal:null;el.innerHTML=CFG.auto?`<button class="btn wide" disabled>자동 회피 중</button>`:tg?`<button class="btn${tg==='dodge'?' hint':''}" data-p="dodge" ${tg==='parry'?'disabled':''}>회피<small>고리가 원에 닿을 때</small></button><button class="btn${tg==='parry'?' hint':''}" data-p="parry" ${tg==='dodge'?'disabled':''}>받아치기<small>딱 닿는 순간</small></button>`:`<button class="btn" data-p="dodge">회피<small><kbd>F</kbd> / <kbd>Space</kbd></small></button><button class="btn" data-p="parry">받아치기<small><kbd>J</kbd></small></button>`;
   }else if(G.st==='qte'&&G.cast){el.className='def';const C=G.cast,K=SPL[C.k];el.innerHTML=`<button class="btn wide" data-p="qte">「${K.sy[C.i]}」<small>${K.n} · ${C.i+1}/${K.sy.length} · 금빛에 닿을 때 읊는다 · <kbd>Space</kbd></small></button>`}
+  else if(G.st==='mash'){el.className='def';el.innerHTML=`<button class="btn wide" data-p="mash">뿌리친다!<small>연타 · <kbd>Space</kbd> <kbd>J</kbd></small></button>`}
   else if(G.st==='qte'){el.className='def';el.innerHTML=`<button class="btn wide${G.kind==='tut'?' hint':''}" data-p="qte">지금!<small>${G.kind==='tut'?'표식이 금빛에 닿을 때':'<kbd>Space</kbd>'}</small></button>`}
   else el.innerHTML='';
 }
-function brender(){bbars();btele();bacts();$('#bqte').hidden=G.st!=='qte'}
+function brender(){bbars();btele();bacts();$('#bqte').hidden=G.st!=='qte';$('#bmash').hidden=G.st!=='mash'}
 function bov(html){const o=$('#bov');o.innerHTML='<div class="pcard">'+html+'</div>';o.classList.add('on')}
 function bovClose(){$('#bov').classList.remove('on');$('#bov').innerHTML=''}
 const bbtns=list=>'<div class="btns'+(list.length===2?' two':'')+'">'+list.map(([o,l,pri])=>`<button class="btn${pri?' pri':''}" data-bo="${o}">${l}</button>`).join('')+'</div>';
@@ -4099,10 +4103,30 @@ function enemyTurn(){
   if(G.forget){G.forget=0;
     if(bs.length>1){bs.shift();const t0=bs[0].t;bs.forEach(b=>b.t-=t0);blog(m.n+' — 첫 박자를 잊었다.')}
     else{G.st='wait';G.beats=[];blog(m.n+' — 휘두르려다 멈춘다. 무엇을 하려던 건지 잊었다.');G.next=bpick();brender();setTimeout(()=>{if(G.on)pkNext(playerTurn)},900);return}}
+  if(mashTry(m))return;
   const base=now()+650+Math.max(...bs.map(b=>b.a-b.t));
   G.beats=bs.map(b=>({T:base+b.t,a:b.a,f:b.f,res:null,warned:false}));
   G.res={dodge:0,parry:0,hit:0,graze:0};G.lock=0;brender();
 }
+/* 붙잡기(v114, 사용자: 게이지를 채울 때까지 연타하는 패턴): 몇몇 적이 박자 대신 붙잡는다. 시간 안에 게이지를 채우면 뿌리치고(기력 +1 · 조금 받아침) 못 채우면 크게 맞는다.
+   누르지 않으면 게이지가 조금씩 빠진다. 키를 누른 채 두면(자동 반복) 세지 않는다 */
+const FGRAB={rats:['달라붙기','쥐 떼가 다리를 타고 오른다'],eel:['휘감기','장어가 몸을 감는다'],drown:['끌어당기기','물에 고인 것이 발목을 잡아끈다'],halfw:['붙잡기','뜨거운 손이 팔을 움켜쥔다'],bottler:['멱살잡기','병지기가 멱살을 움켜쥔다'],lump:['삼키기','덩어리가 발목을 삼킨다'],collector:['갈고리','갈고리가 옷깃에 걸린다'],keeper:['집게','쇠 집게가 몸통을 죄어 온다'],ulrik:['맞잡기','울릭이 맨손으로 맞잡아 온다'],bargF:['밀어붙이기','바르그가 어깨로 밀어붙여 붙든다']};
+const MASHD=[{n:7,d:3000},{n:11,d:2500},{n:13,d:2300}];
+function mashTry(m){const F=bfoe();if(G.kind!=='fight'||!FGRAB[G.foe]||m.sig||G.turn<1||G.mashCd>0){if(G.mashCd>0)G.mashCd--;return false}
+  if(Math.random()>(F.boss?(G.ph===2?.3:.2):.24))return false;
+  const D=MASHD[CFG.diff]||MASHD[1],g=FGRAB[G.foe];G.mashCd=2;G.st='mash';G.beats=[];
+  G.mash={t0:now()+450,dur:D.d,n:D.n,v:0,last:now(),m:G.cur,nm:g[0]};
+  $('#bmashn').textContent=g[0]+' — '+g[1];$('#bmash').classList.remove('ok');SND.warn();bjudge(g[0],'hit');blog(bfoe().n+' — '+g[1]+'.');brender();return true}
+function mashHit(){const M=G.mash;if(!M||M.done)return;const t=now();if(t<M.t0-200)return;M.v=Math.min(1,M.v+1/M.n);if(M.v<1)SND.dodge();if(M.v>=1)mashEnd(true)}
+function mashTick(t){const M=G.mash;if(!M||M.done)return;const dt=t-M.last;M.last=t;if(t>M.t0)M.v=Math.max(0,M.v-dt/1000*.22);
+  $('#bmf').style.width=(M.v*100)+'%';$('#bmt').style.width=Math.max(0,1-Math.max(0,t-M.t0)/M.dur)*100+'%';
+  if(CFG.auto&&t>M.t0+300)return mashEnd(true);
+  if(t>M.t0+M.dur)mashEnd(false)}
+function mashEnd(ok){const M=G.mash;if(!M||M.done)return;M.done=1;const m=MV[M.m],dm=DF().dm*(G.guard?.5:1)*foeDmM();
+  if(ok){$('#bmash').classList.add('ok');G.S.parry++;G.fp=Math.min(5,G.fp+1);G.fx.push({k:'parry',t:now(),r:Math.random()});SND.parry();bjudge('뿌리쳤다','parry');dmgFoe(Math.round(dCounter(SV(),0)*.6));blog(M.nm+' — 뿌리쳤다. 기력 +1.')}
+  else{G.S.hit++;G.fx.push({k:'hit',t:now()});SND.hit();bshake();const d=Math.round(m.dmg*dm*2.2);bjudge('조여 온다','hit');hurt(d);blog(M.nm+' — 뿌리치지 못했다. '+d+' 피해.')}
+  bbars();G.stance=0;G.wide=0;const g=G;
+  setTimeout(()=>{if(G!==g||!G.on)return;G.mash=null;G.st='wait';G.next=bpick();brender();if(!checkEnd())maybePhase(()=>pkNext(playerTurn))},650)}
 function hurt(d){if(bsafe())return;if(G.wall){G.wall=0;blog('이브레가 대신 맞는다. 꿈쩍도 하지 않는다.');return}if(G.ward){G.ward=0;d=Math.max(1,Math.round(d/2));blog((G.wardT||'정전기 막이')+' 충격을 반으로 줄였다.');G.wardT=null}
   if(S.race==='p'&&!G.scale){G.scale=1;d=Math.max(1,Math.round(d/2));blog('비늘이 첫 공격을 받아 냈다. 피해가 절반으로 줄었다.')}
   if(S.party==='barg'&&stal('oath'))d=Math.max(1,Math.round(d*.9));
@@ -4145,6 +4169,7 @@ function checkEnd(){
 function press(kind,ts){
   ac();
   if(G.st==='qte'){qteHit(ts);return}
+  if(G.st==='mash'){mashHit();return}
   if(G.st!=='enemy'||CFG.auto||kind==='qte')return;
   if(ts<G.lock)return;
   const t=ts+CFG.lat,w0=BW();let best=null,bo=1e9;
@@ -4158,11 +4183,12 @@ function bloop(){
   if(!G.on)return;
   const t=now();
   if(G.st==='enemy'){const w=BW();for(const b of G.beats){if(b.res)continue;if(!b.warned&&t>=b.T-b.a){b.warned=true;SND.warn()}if(CFG.auto&&t>=b.T)resolveBeat(b,'dodge',null);else if(t+CFG.lat>b.T+w.d*fkW(b))resolveBeat(b,'hit',null,'맞음')}}
+  if(G.st==='mash'&&G.mash)mashTick(t);
   if(G.st==='qte'&&G.q&&!G.q.done){const p=(t-G.q.t0)/G.q.dur;$('#bqm').style.left=Math.max(0,Math.min(1,p))*100+'%';if(p>1.08)resolveQte(false)}
   draw();requestAnimationFrame(bloop);
 }
 /* 설정 창이 열리면 멈춘다 */
-function bpause(){G.paused=null;if(G.st==='enemy'||G.st==='qte'){G.paused=G.st;G.beats=[];if(G.st==='qte'){G.q.done=true;if(G.q.kind==='heavy')G.fp+=2;if(G.q.kind==='cast'&&G.cast){G.mp+=spC(G.cast.k);G.cast=null}}G.st='wait';brender();blog('잠시 멈춤. 닫으면 이번 동작을 다시 시작한다.')}}
+function bpause(){G.paused=null;if(G.st==='mash'){G.mash=null;G.st='enemy'}if(G.st==='enemy'||G.st==='qte'){G.paused=G.st;G.beats=[];if(G.st==='qte'){G.q.done=true;if(G.q.kind==='heavy')G.fp+=2;if(G.q.kind==='cast'&&G.cast){G.mp+=spC(G.cast.k);G.cast=null}}G.st='wait';brender();blog('잠시 멈춤. 닫으면 이번 동작을 다시 시작한다.')}}
 function bresume(){const f=G.paused;G.paused=null;if(f==='enemy'){G.next=G.cur;setTimeout(enemyTurn,400)}else if(f==='qte'){G.st='player';brender()}}
 /* 가르침 */
 const TUTFIG=g=>{const T='style="fill:var(--t);font-size:12px" text-anchor="middle"',btn=(x,l,w=92)=>`<rect x="${x}" y="98" width="${w}" height="34" rx="4" style="fill:none;stroke:var(--kw);stroke-width:2"/><text x="${x+w/2}" y="120" ${T}>${l}</text>`;
@@ -4209,12 +4235,14 @@ document.addEventListener('pointerdown',e=>{
   const b=e.target.closest('[data-p]');
   if(b){e.preventDefault();press(b.dataset.p,e.timeStamp||now());return}
   if(G.st==='qte'&&e.target.closest('#barena,#bqte')){e.preventDefault();press('qte',e.timeStamp||now())}
+  if(G.st==='mash'&&e.target.closest('#barena,#bmash')){e.preventDefault();mashHit()}
 },{passive:false});
 document.addEventListener('keydown',e=>{if(EV0&&EV0.ta&&/^[1-9]$/.test(e.key)){const b=document.querySelector(`#ov.ta .taq button[data-n="${e.key}"]`);if(b){b.click();e.preventDefault();return}}
   if(!G.on||$('#sov').classList.contains('on')||$('#bov').classList.contains('on'))return;
   const k=e.key.toLowerCase(),ts=e.timeStamp||now();
-  if(e.repeat){if(G.st==='enemy'||G.st==='qte')e.preventDefault();return}
+  if(e.repeat){if(G.st==='enemy'||G.st==='qte'||G.st==='mash')e.preventDefault();return}
   if(G.st==='qte'&&(k===' '||k==='f'||k==='j'||k==='enter')){e.preventDefault();press('qte',ts);return}
+  if(G.st==='mash'&&(k===' '||k==='f'||k==='j'||k==='enter')){e.preventDefault();mashHit();return}
   if(G.st==='enemy'){if(k===' '||k==='f'){e.preventDefault();press('dodge',ts)}else if(k==='j'){e.preventDefault();press('parry',ts)}}
   if(G.st==='player'){const m={'1':'atk','2':'heavy','3':'skill','4':'guard','5':'band'}[k];if(m){const btn=document.querySelector(`[data-ba="${m}"]`);if(btn&&!btn.disabled)bact(m)}}
 });
