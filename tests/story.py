@@ -3,6 +3,9 @@ import pathlib
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent;url=(ROOT/'index.html').as_uri()+'?test'
 errs=[]
+def assert_in(x,pg):
+    assert x in pg.inner_text('#ov'),x
+    return True
 def choose(pg,t,_to=10000):
     sel=f'#ov.on button:has-text("{t}")'
     if pg.locator(sel).count()==0 and pg.locator('#ov.on button:has-text("물어보고 싶은 게 있어")').count()>0 and t not in ('물어보고 싶은 게 있어',):
@@ -56,7 +59,11 @@ with sync_playwright() as p:
             choose(pg,'사지 않는다');okpop(pg)
         assert S(pg)['kq']==3
         if end!='pour':assert pg.locator('button[data-c=kqbuy]').count()==1
-        assert S(pg)['outs']==1;go(pg,'mtent');pg.click('button[data-c=kqM]');assert '엄마를 잃어버렸구나' in pg.inner_text('#ov');choose(pg,'나도 손을');t=pg.inner_text('#ov');assert '네 게 아니구나' in t;okpop(pg);assert S(pg)['kq']==4
+        br='raid' if end=='new' else 'deal'
+        choose(pg,'오델과 거래한다' if br=='deal' else '밤에 창고를 턴다');okpop(pg);assert pg.locator('button[data-c=kqM]').count()==0
+        if br=='deal':pg.click('button[data-c=kqA]');choose(pg,'병을 들고 나선다');okpop(pg);assert '부르던 목소리' in pg.inner_text('#ov');okpop(pg)
+        else:pg.click('button[data-c=kqR]');choose(pg,'맞선다');win(pg);assert '첫 울음' in pg.inner_text('#ov');okpop(pg)
+        assert S(pg)['outs']==1;go(pg,'mtent');pg.click('button[data-c=kqM]');assert '엄마를 잃어버렸구나' in pg.inner_text('#ov');(br=='raid' and choose(pg,'병을 미라에게 건넨다'));(br=='deal' and assert_in('예쁜 이름',pg));choose(pg,'나도 손을');t=pg.inner_text('#ov');assert '네 게 아니구나' in t;okpop(pg);assert S(pg)['kq']==4
         go(pg,'eda');assert pg.locator('button[data-c=kqD][disabled]').count()==1
         pg.click('button[data-c=tab][data-a=quest]');assert '이야기가 더 흘러야' in pg.inner_text('.M');pg.click('button[data-c=tab][data-a=place]')
         pg.evaluate("()=>{const K=window.__k2;K.S.rev=1;K.render()}");pg.click('button[data-c=kqD]');assert '선생님. 늦으셨습니다' in pg.inner_text('#ov');okpop(pg);assert S(pg)['kq']==5
@@ -71,7 +78,7 @@ with sync_playwright() as p:
             # 저택 동료의 방: 누구와도 이야기, 오스윈의 자기 이야기, 표시에 관계 수치 없음
             pg.evaluate("()=>{const K=window.__k2;K.S.aff.oswin=45;K.S.loc='base';K.render()}")
             assert '할 이야기가' in pg.get_attribute('button[data-c=rooms]','title')
-            pg.evaluate("()=>{const K=window.__k2;const all={kirien:1,oswin:1,ibre:1,barg:1,eno:1,kasimir:1};K.S.mgt=Object.assign({},all);K.S.rvt=Object.assign({},all);K.S.oq0=1}");pg.click('button[data-c=rooms]');assert '레벨' in pg.inner_text('#ov') and '촛불' not in pg.inner_text('#ov');pg.click('#ov.on button[data-c=talk][data-a=oswin]');choose(pg,'너에 대해');choose(pg,'지난 이야기를 들려줘');assert '칼라쉬의 후예' in pg.inner_text('#ov');choose(pg,'책을 좋아하는구나');choose(pg,'다른 이야기를 한다')
+            pg.evaluate("()=>{const K=window.__k2;const all={kirien:1,oswin:1,ibre:1,barg:1,eno:1,kasimir:1};K.S.mgt=Object.assign({},all);K.S.rvt=Object.assign({},all);K.S.oq0=1}");pg.click('button[data-c=rooms]');assert '레벨' in pg.inner_text('#ov') and '호감' in pg.inner_text('#ov');pg.click('#ov.on button[data-c=talk][data-a=oswin]');choose(pg,'너에 대해');choose(pg,'지난 이야기를 들려줘');assert '칼라쉬의 후예' in pg.inner_text('#ov');choose(pg,'책을 좋아하는구나');choose(pg,'다른 이야기를 한다')
             choose(pg,'너에 대해');choose(pg,'지난 이야기를 들려줘');assert '지워진 아침' in pg.inner_text('#ov');choose(pg,'그래도 넌 여기 있어');choose(pg,'다른 이야기를 한다')
             s=S(pg);assert s['chd']['oswin']==2 and s['aff']['oswin']==52,s['aff']
             choose(pg,'너에 대해');choose(pg,'지난 이야기를 들려줘');assert '각주가 너무 많습니다' in pg.inner_text('#ov');choose(pg,'다른 이야기를 한다')

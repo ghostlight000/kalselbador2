@@ -37,8 +37,8 @@ with sync_playwright() as p:
     print('ibre ok')
     # 에노
     go(pg,'base','eno');E(pg,"window.__k2.CMD.talk('eno')");pg.wait_for_timeout(100);assert '막힌 물길' in pg.inner_text('#ov');listen(pg);choose(pg,'같이 내려가자');choose(pg,'이야기를 마친다')
-    E(pg,"()=>{const K=window.__k2;K.S.inv.scrap=2;K.render()}");assert pg.locator('button[data-c=nq1][disabled]').count()==1
-    E(pg,"()=>{const K=window.__k2;K.S.inv.scrap=6;K.render()}");pg.click('button[data-c=nq1]');choose(pg,'맞선다');win(pg)
+    E(pg,"()=>{const K=window.__k2;K.S.inv.scrap=2;K.render()}");pg.click('button[data-c=nq1]');assert pg.locator('#ov.on button:has-text("고철로")[disabled]').count()==1;choose(pg,'나중에 온다')
+    E(pg,"()=>{const K=window.__k2;K.S.inv.scrap=6;K.render()}");pg.click('button[data-c=nq1]');choose(pg,'고철로 쐐기를');choose(pg,'맞선다');win(pg)
     pg.wait_for_selector('#ov.on h2:has-text("저택 지하")',timeout=5000);choose(pg,'살문을 닫는다');assert E(pg,"window.__k2.S.inv.scrap")==1 and E(pg,"window.__k2.S.nq")==2
     go(pg,'under','eno');pg.click('button[data-c=nq2]');choose(pg,'맞선다');win(pg)
     pg.wait_for_timeout(300);listen(pg);t=pg.inner_text('#ov');assert '너도 나처럼 여럿이구나' in t,t[:300];choose(pg,'이 조각을 어떻게');choose(pg,'나에게 돌려보낸다');choose(pg,'이렇게 하기로 한다');listen(pg)

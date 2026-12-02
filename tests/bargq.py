@@ -30,7 +30,7 @@ with sync_playwright() as p:
     assert E(pg,"window.__k2.S.bq")==2
     # 2 천막촌 끝: 형제단의 밤 전에는 막힘
     E(pg,"()=>{const K=window.__k2;K.S.loc='outskirts';K.render()}");assert pg.locator('button[data-c=bq2][disabled]').count()==1
-    E(pg,"()=>{const K=window.__k2;K.S.h2=5;K.render()}");pg.click('button[data-c=bq2]');choose(pg,'맞선다');win(pg)
+    E(pg,"()=>{const K=window.__k2;K.S.h2=5;K.render()}");pg.click('button[data-c=bq2]');choose(pg,'칼로 묻는다');assert E(pg,"window.__k2.G.foe")=='ulrik';win(pg)
     pg.wait_for_selector('#ov.on h2:has-text("겨울 아침")',timeout=5000);t=pg.inner_text('#ov');assert '끝내 못 풀고 갔다' in t;choose(pg,'이마의 재를 닦아 준다');choose(pg,'원을 떠난다')
     # v082 울릭 이야기: 질문 넷
     listen(pg);pg.wait_for_selector('#ov.on:has-text("울릭 이야기")',timeout=5000)
