@@ -27,7 +27,8 @@ with sync_playwright() as p:
     pg.click('#bacts [data-ba=spell]');assert pg.locator('#bacts [data-ba=sp]').count()==3
     # 금 긋기: 세 음절 중 하나만 맞춤 → 약하게, 다음 공격 강화
     f0=E(pg,"window.__k2.G.fhp");pg.click('#bacts [data-k=crack]');assert '「갈」' in pg.inner_text('#bacts')
-    step(pg,True);step(pg,False);step(pg,False);pg.wait_for_timeout(200)
+    z=[E(pg,"window.__k2.G.q.z[0]")];step(pg,True);z.append(E(pg,"window.__k2.G.q.z[0]"));step(pg,False);z.append(E(pg,"window.__k2.G.q.z[0]"));step(pg,False);pg.wait_for_timeout(200)
+    assert abs(z[0]-z[1])>=.14 and abs(z[1]-z[2])>=.14,z
     d=f0-E(pg,"window.__k2.G.fhp");st=E(pg,"window.__k2.S.st[1]");assert d==round((4+st)*.8) or d==int((4+st)*.8+.5),(d,st)
     assert E(pg,"window.__k2.G.mark")==2
     E(pg,"()=>{const K=window.__k2;K.G.fhp=0;K.endBattle('win')}");pg.wait_for_timeout(300);pg.click('#ov.on .btn.pri')
