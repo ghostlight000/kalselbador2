@@ -64,7 +64,7 @@ with sync_playwright() as p:
     assert E(pg,"window.__k2.S.end")=='retS'
     print('ret stand ok')
     E(pg,base);E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{route:'ret',rt:3,bqe:'bound',loc:'stairs',rtM:1,rtT:1,rtL:1,rtR:1,rtS:1,rtC:1,rtB:1,rtMi:1,rtG1:0,rtG2:0,rtS1:0,rtS2:0,aff:Object.assign(K.S.aff,{kirien:10,ibre:10,barg:10,oswin:10})});K.render()}")
-    pg.click('button[data-c=rt3]');t=pg.inner_text('#ov');assert '남아 있지 않다' in t and pg.locator('#ov.on button:has-text("지금의 이름으로")').count()==0
+    pg.click('button[data-c=rt3]');t=pg.inner_text('#ov');assert '남아 있지 않다' in t and pg.locator('#ov.on button:has-text("지금의 이름으로")[disabled]').count()==1 and '촛불' in t
     choose(pg,'몸을 넘긴다');choose(pg,'이렇게 하기로 한다');choose(pg,'계단을 올라간다')
     go(pg,'chapel','kirien');pg.click('.M button[data-c=rtx]');choose(pg,'긋는다');choose(pg,'자리를 뜬다')
     go(pg,'church','kirien');pg.click('.M button[data-c=rtx]');assert '가지 마' in pg.inner_text('#ov');choose(pg,'고개를 돌린다');choose(pg,'자리를 뜬다')

@@ -413,7 +413,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v112';
+const K='kalsel2',VER='v113';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -2636,7 +2636,7 @@ const KQAT=[['sanat','kq1'],['sanat','kq2'],['pawn','kq3'],['mtent','kqM'],['eda
 const ROUTEN={shep:'목자의 길',ret:'돌아오는 이의 길',ext:'불을 끄는 길'};
 function rTrack(){if(!S||!S.route||S.end||typeof routeStep!=='function')return null;const t=routeStep(S)[0];if(S.rcur&&S.rcur!==t){S.rdone=S.rdone||[];if(!S.rdone.includes(S.rcur))S.rdone.push(S.rcur)}S.rcur=t;return t}
 function goalNow(){const i=MS.findIndex(m=>!m[2](S));if(i<0)return null;const m=MS[i],g=GOAL[m[0]];
-  if(m[0]==='고른 길'&&S.route&&g){rTrack();const r=routeStep(S),at=typeof g[0]==='function'?g[0](S):g[0];return{t:ROUTEN[S.route],d:r[1],src:r[0],at,k:g[1]}}
+  if(m[0]==='고른 길'&&S.route&&g){rTrack();const r=routeStep(S);let at=typeof g[0]==='function'?g[0](S):g[0];if(!at&&S.route==='shep'&&typeof shNext==='function'&&shNext(S)==='walk'&&typeof HWALK!=='undefined')at=Object.keys(HWALK).find(k=>!(S.shWkL||[]).includes(k))||null;return{t:ROUTEN[S.route],d:r[1],src:r[0],at,k:[...new Set([...g[1],...(r[3]||[]),'rtx','xtx','shbot'])]}} // v113: 4막 단계 단추(rtx·xtx·베렌의 병)도 할 일로 빛나게
   const need='';
   if(g){const at=typeof g[0]==='function'?g[0](S):g[0];return{t:m[0],d:msTxt(m),src:msSrc(m)+need,at,k:g[1]}}
   return{t:m[0],d:msTxt(m),src:msSrc(m),at:null,k:[]}} // 할 일 상자는 메인만(v043). 동료 퀘스트는 임무 탭
@@ -5059,7 +5059,7 @@ Object.assign(SCENE,{
   ev('천막촌',S.rtBarg?'<p>바르그가 무릎을 꿇는다. 대검이 모래에 박힌다.</p><p>바르그 — “…졌다. 그래도 계단 아래까지는 간다. 거기서 네가 누구인지 내 눈으로 본다.”</p>':'<p class="m">회색 옷들이 물러간다. 천막촌 아이들이 노래를 다시 시작한다.</p>',[['계단으로 간다',null]],1)},
  rt3:()=>{const C=rtCallers(),nm=C.map(c=>cn(c)).join('. ');
   ev('옛 불',`<p>계단 아래 문이 내 목소리에 열린다. 울릭과 맨발들이 문턱에서 무릎을 꿇는다.</p><p>불 속의 목소리 — “잘 왔다. 너는 이제 거의 우리다. 거의 나다.”</p><p>불 속의 목소리 — “조금 남았다. 첫째가 의자를 채울 마력은 우리가 푼다. 그것이 약속이다. 그 값으로 첫째는 네 몸을 우리에게 돌려준다.”</p><p class="m">문턱에서 울릭이 고개를 든다.</p><p>울릭 — “…목자와 손을? 그분은 목자를 이단이라 하셨다. 우리에게 그렇게 말씀하셨다.”</p><p>불 속의 목소리 — “울릭. 너도 성실한 불씨였다. 성실한 것은 잘 탄다.”</p><p class="m">불꽃이 웃음처럼 흔들린다. 그 흔들림을 어디서 봤는지 안다. 할데온의 웃음이다.</p>`+(C.length?`<p class="m">계단 위에서 누군가 내 이름을 부른다. ${nm}. 이마의 줄이 부를 때마다 조금씩 따끔하다.</p>`:'<p class="m">계단 위가 조용하다. 내 이름을 부를 사람이 남아 있지 않다.</p>')+((S.fmd||0)>=3?(fPull()>=3?'<p>불 속의 목소리 — “너는 이미 반쯤 돌아왔다. 기억을 볼 때마다 너는 우리 쪽으로 대답했다.”</p>':'<p>불 속의 목소리 — “기억을 다 보여 주었는데 너는 끝내 작은 쪽으로 대답하는구나.”</p>'):'')+(rburnN()?`<p class="m">이마의 줄이 ${rburnN()}개다.</p>`:''),
-   [['몸을 넘긴다',()=>SCENE.rt3C('give')]].concat(C.length?[['지금의 이름으로 선다',()=>SCENE.rt3C('stand')]]:[]))},
+   [['몸을 넘긴다',()=>SCENE.rt3C('give')]].concat(C.length?[['지금의 이름으로 선다',()=>SCENE.rt3C('stand')]]:[['지금의 이름으로 선다<small>계단 위에서 이름을 불러 줄 동료가 없다 · 그 동료와의 밤을 태우지 않았고 호감이 「촛불」 이상인 동료가 있어야 한다</small>',null,{dis:1}]]))}, // v113: 없으면 흐린 단추로 까닭을 보인다
  rt3C:k=>ev('두 번째 갈림',`<p class="m">${{give:'불 속의 베렌에게 몸을 넘긴다',stand:'동료들이 부른 지금의 이름으로 선다'}[k]}. 정한 뒤에는 되돌릴 수 없다.</p>`,[['이렇게 하기로 한다',()=>SCENE.rt3E(k)],['다시 생각한다',()=>SCENE.rt3()]]),
  rt3E:k=>{S.rtc=k;S.rt=4;jr(k==='give'?'불 속의 베렌에게 몸을 넘기기로 했다. 할데온과 불 속의 베렌은 처음부터 한편이었다.':'동료들이 부른 지금의 이름으로 서기로 했다. 할데온과 불 속의 베렌은 처음부터 한편이었다.');save();
   if(k==='give')return ev('옛 불','<p class="m">불 앞에 무릎을 꿇는다. 불꽃이 한꺼번에 일어서서 내 쪽으로 눕는다.</p><p>불 속의 목소리 — “마지막 줄을 그어라. 맨발들의 축일에. 그날 문이 열린다. 우리가 연다.”</p>',[['계단을 올라간다',null]],1);
