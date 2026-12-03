@@ -415,7 +415,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v114';
+const K='kalsel2',VER='v115';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -909,7 +909,9 @@ function bvary(k){const m=MV[k];G.nbk=k;G.nbn=null;
   if(st==='ragged'&&b.length>1){for(let i=1;i<b.length;i++)b[i].t=Math.max(b[i-1].t+200,b[i].t+R(-80,80))}
   if(st==='feint'&&Math.random()<.35){const c=b.filter((x,i)=>!x.f&&(i>0||b.length===1));if(c.length){const x=c[Math.random()*c.length|0],i=b.indexOf(x),h=380;x.f=[Math.round(x.a*.45),h];x.a=Math.max(x.a,x.f[0]+h+380);x.t+=h;for(let j=i+1;j<b.length;j++)b[j].t+=h}}
   if(st==='combo'&&Math.random()<.3){const F=bfoe(),pool=(G.ph===2&&F.pool2?F.pool2:F.pool).filter(q=>q!==k&&!MV[q].sig);if(pool.length){const k2=pool[Math.random()*pool.length|0],off=b[b.length-1].t+680;b=b.concat(MV[k2].b.map(x=>({t:off+x.t*tf,a:x.a,f:x.f&&x.f.slice()})));G.nbn=m.n+' → '+MV[k2].n}}
+  if(actN()>=3&&b.length){const F=bfoe(),pr=F.boss?(G.ph===2?.35:.25):.22;if(Math.random()<pr){const c=b.filter((x,i)=>!x.f&&(i>0||b.length===1));if(c.length){const x=c[Math.random()*c.length|0];x.z=easyOn()?.75:CFG.diff===2?.5:.58}}}
   G.nb=b}
+/* 꺼지는 고리(v115, 3막부터): 한 박의 고리가 다가오다 어둠 속으로 사라진다. 남은 거리는 앞 박자와 소리로 맞춘다. z = 사라지기 시작하는 지점(다가온 비율) */
 // 밤이 깊어질수록: w 판정 배수, sp 고리 시간 배수(작을수록 빠름)
 const TIER=[{w:1.5,sp:1.35},{w:1.3,sp:1.25},{w:1.12,sp:1.1},{w:1,sp:1},{w:.88,sp:.9},{w:.8,sp:.85}];
 /* 난이도 손질(v045, 사용자: 우두머리·엘리트가 너무 쉽다. 한 번도 죽지 않았다). 잡몹(1·2단계)은 그대로.
@@ -3564,7 +3566,7 @@ function draw(){
   const nx=G.beats.filter(b=>!b.res).sort((x,y)=>x.T-y.T)[0];
   for(const b of G.beats){
     if(b.res)continue;let k=radius(b,t);if(k===null)continue;if(t>b.T)k=Math.max(.55,1-(t-b.T)/400);
-    const first=b===nx;c.globalAlpha=Math.min(1,(t-(b.T-b.a))/160)*(first?1:.38);c.strokeStyle=COL['--t'];c.lineWidth=first?(b.f?3:2.6):1.2;
+    const first=b===nx;let fa=1;if(b.z){const pp=(t-(b.T-b.a))/b.a;if(pp>b.z)fa=Math.max(0,1-(pp-b.z)/.1);else if(pp>b.z-.12)fa=.55+.45*Math.abs(Math.sin(t/38))}c.globalAlpha=Math.min(1,(t-(b.T-b.a))/160)*(first?1:.38)*fa;c.strokeStyle=COL['--t'];c.lineWidth=first?(b.f?3:2.6):1.2;
     c.beginPath();c.arc(M,M,R*k,0,7);c.stroke();
     if(b.f){c.setLineDash([3,5]);c.lineWidth=1;c.beginPath();c.arc(M,M,R*k+5,0,7);c.stroke();c.setLineDash([])}
   }
@@ -3602,7 +3604,7 @@ function btele(){
   if(G.kind==='tut'&&TS[G.tut]){const s=TS[G.tut];tut='<div class="coach">'+s.key+' <b>'+Math.min(G.tg,s.need)+' / '+s.need+'</b></div>'}
   if(G.st==='mash'&&G.mash){el.innerHTML=`<div class="m">지금 —</div><b>${G.mash.nm}</b>`;return}
   if(!G.next||G.st==='end'){el.innerHTML=tut;return}
-  const m=MV[G.next],B=easyB(G.nb&&G.nbk===G.next?G.nb:m.b),dm=B.map(b=>b.f?'◇':'◆').join('');
+  const m=MV[G.next],B=easyB(G.nb&&G.nbk===G.next?G.nb:m.b),dm=B.map(b=>b.f?'◇':b.z?'◌':'◆').join('');
   el.innerHTML=tut+(G.st==='enemy'||tut?'':'<div class="m">'+(m.sig?'힘을 모두 모았다 —':'다음 —')+'</div>')+'<span class="mv'+(m.sig?' sig':'')+'">'+(G.nbk===G.next&&G.nbn||m.n)+'</span> <span class="dm">'+dm+'</span><div>'+m.tl+'</div>';
 }
 function blog(s){const l=$('#blog');const d=document.createElement('div');d.textContent=s;l.appendChild(d);while(l.children.length>4)l.firstChild.remove()}
@@ -4099,13 +4101,13 @@ function enemyTurn(){
   if(G.shmax&&G.sh===0){G.sh=G.shmax;blog(bfoe().n+'이(가) 다시 자세를 잡는다. 실드가 차올랐다.');bbars()}
   if(G.cut){G.cut=0;const m0=MV[G.next];G.st='wait';G.beats=[];bjudge('공격 끊기','parry');blog(`키리엔 — ${m0.n}을(를) 휘두르기 전에 끼어들어 끊었다.`);G.next=bpick();brender();setTimeout(()=>{if(G.on)pkNext(playerTurn)},900);return}
   const m=MV[G.next];G.cur=G.next;G.st='enemy';
-  const B0=easyB(G.nb&&G.nbk===G.next?G.nb:m.b),sp=(G.kind==='tut'?1:DF().sp)*btier().sp*(G.slow?1.3:1),bs=B0.map(b=>({t:b.t*sp,a:b.a*sp,f:b.f&&b.f.map(x=>x*sp)}));G.slow=0;
+  const B0=easyB(G.nb&&G.nbk===G.next?G.nb:m.b),sp=(G.kind==='tut'?1:DF().sp)*btier().sp*(G.slow?1.3:1),bs=B0.map(b=>({t:b.t*sp,a:b.a*sp,f:b.f&&b.f.map(x=>x*sp),z:b.z}));G.slow=0;
   if(G.forget){G.forget=0;
     if(bs.length>1){bs.shift();const t0=bs[0].t;bs.forEach(b=>b.t-=t0);blog(m.n+' — 첫 박자를 잊었다.')}
     else{G.st='wait';G.beats=[];blog(m.n+' — 휘두르려다 멈춘다. 무엇을 하려던 건지 잊었다.');G.next=bpick();brender();setTimeout(()=>{if(G.on)pkNext(playerTurn)},900);return}}
   if(mashTry(m))return;
   const base=now()+650+Math.max(...bs.map(b=>b.a-b.t));
-  G.beats=bs.map(b=>({T:base+b.t,a:b.a,f:b.f,res:null,warned:false}));
+  G.beats=bs.map(b=>({T:base+b.t,a:b.a,f:b.f,z:b.z,res:null,warned:false}));
   G.res={dodge:0,parry:0,hit:0,graze:0};G.lock=0;brender();
 }
 /* 붙잡기(v114, 사용자: 게이지를 채울 때까지 연타하는 패턴): 몇몇 적이 박자 대신 붙잡는다. 시간 안에 게이지를 채우면 뿌리치고(기력 +1 · 조금 받아침) 못 채우면 크게 맞는다.
