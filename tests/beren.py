@@ -27,7 +27,7 @@ with sync_playwright() as p:
     assert s['recon'].get('kirien') and s['party']=='barg' and s['beren']==1
     assert s['st']==[v+4 for v in st0] and s['spl']==s['nspl'] and s['own']==s['nt'] and s['mhp']==s['c']
     clear(pg);E(pg,"(()=>{S.loc='mtent';render()})()");assert pg.locator('button[data-c=recon]').count()==0
-    pg.click('button[data-c=tab][data-a=char]');assert pg.locator('.tkn.own').count()==20;print('stay ok')
+    pg.click('button[data-c=tab][data-a=char]');assert pg.locator('.ktrn.own').count()==20;print('stay ok')
     # 바르그를 북쪽으로 보낸 경우 · 연인 바르그 없음
     run(pg,'free','');t=pg.inner_text('#ov');assert '북쪽에서 소식이' in t and '여우 귀를 한 점등꾼' in t,t[:400]
     assert E(pg,"S.party")==None and E(pg,"S.left.barg")==1;print('north ok')

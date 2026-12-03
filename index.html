@@ -349,7 +349,7 @@ body.memb #ov .pcard{filter:grayscale(.55) brightness(.95) contrast(1.05)}
 @keyframes sk{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
 #bqte{text-align:center}
 #bmash{text-align:center}
-.tk{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:3px 6px;align-items:center;margin:8px 0}.tk .tkh{display:block;text-align:center;line-height:1.25;padding-bottom:4px;font-size:12px;min-width:0}.tk .tkh b{display:block;color:var(--t);font-size:12.5px;font-weight:700;word-break:keep-all}.tk .tkh span{display:block;color:var(--m);font-size:11px;word-break:keep-all}@media(max-width:600px){.tk .tkh span{display:none}.tk{grid-template-columns:28px repeat(5,minmax(0,1fr));gap:3px 4px}.tkn{font-size:11px;padding:5px 1px}}.tkr{font-size:11px;color:var(--m)}.tkl{height:10px;width:1.5px;margin:0 auto;background:var(--b)}.tkl.on{background:var(--t)}.tkn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:1px solid var(--b);background:transparent;color:var(--t);font:inherit;font-size:11.5px;line-height:1.25;cursor:pointer;border-radius:2px;min-height:52px;justify-content:center}.tkn i{font-style:normal;font-size:12px;color:var(--m)}.tkn.own{border-color:var(--t);background:color-mix(in srgb,var(--t) 12%,transparent)}.tkn.own i{color:var(--t)}.tkn.can{border-style:dashed;border-color:var(--t)}.tkn.lock{opacity:.45}.tkn.sel{outline:1.5px solid var(--t);outline-offset:1px}.tkd{border-top:1px solid var(--b);padding-top:8px;margin-top:4px}.tkd .acts{margin-top:6px}#bmash .mh{font-size:14px;color:var(--t);letter-spacing:.04em}#bmf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--kw);opacity:.8}#bmt{position:absolute;right:0;top:-4px;height:3px;background:var(--bad);width:100%}#bmash.ok #bmf{background:var(--t)}
+.ktr{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:3px 6px;align-items:center;margin:8px 0}.ktr .ktrh{display:block;text-align:center;line-height:1.25;padding-bottom:4px;font-size:12px;min-width:0}.ktr .ktrh b{display:block;color:var(--t);font-size:12.5px;font-weight:700;word-break:keep-all}.ktr .ktrh span{display:block;color:var(--m);font-size:11px;word-break:keep-all}@media(max-width:600px){.ktr .ktrh span{display:none}.ktr{grid-template-columns:28px repeat(5,minmax(0,1fr));gap:3px 4px}.ktrn{font-size:11px;padding:5px 1px}}.ktrr{font-size:11px;color:var(--m)}.ktrl{height:10px;width:1.5px;margin:0 auto;background:var(--b)}.ktrl.on{background:var(--t)}.ktrn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:1px solid var(--b);background:transparent;color:var(--t);font:inherit;font-size:11.5px;line-height:1.25;cursor:pointer;border-radius:2px;min-height:52px;justify-content:center}.ktrn i{font-style:normal;font-size:12px;color:var(--m)}.ktrn.own{border-color:var(--t);background:color-mix(in srgb,var(--t) 12%,transparent)}.ktrn.own i{color:var(--t)}.ktrn.can{border-style:dashed;border-color:var(--t)}.ktrn.lock{opacity:.45}.ktrn.sel{outline:1.5px solid var(--t);outline-offset:1px}.ktrd{border-top:1px solid var(--b);padding-top:8px;margin-top:4px}.ktrd .acts{margin-top:6px}#bmash .mh{font-size:14px;color:var(--t);letter-spacing:.04em}#bmf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--kw);opacity:.8}#bmt{position:absolute;right:0;top:-4px;height:3px;background:var(--bad);width:100%}#bmash.ok #bmf{background:var(--t)}
 .track{position:relative;height:14px;background:var(--gauge);border:1px solid var(--b);margin:4px 8px}
 #bqz{position:absolute;top:-1px;bottom:-1px;background:var(--al);border-left:1px solid var(--kw);border-right:1px solid var(--kw)}
 #bqm{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:var(--t)}
@@ -416,7 +416,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v120';
+const K='kalsel2',VER='v121';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -522,12 +522,12 @@ function tkLearn(id){if(!tkCan(id))return;if(SKL[id])S.sk.push(id);else{S.tk=S.t
 function tkMig(){if(S.tkv)return;S.tk=S.tk||{};S.tkF=S.tkF||{};
   (S.sk||[]).slice().forEach(k=>{const N=TKN[k];if(!N)return;for(let r=N.r-1;r>=0;r--){const pid=TREE2[N.b][2][r][0];if(tkOwn(pid))continue;S.tkF[pid]=1;if(SKL[pid])S.sk.push(pid);else S.tk[pid]=1}});
   S.skp=0;S.tkv=1}
-function tkCard(){const n=tkPts(),Bs=TREE2;let h=`<div class="tk"><span></span>${Bs.map(b=>`<div class="tkh"><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}`;
-  for(let r=0;r<4;r++){if(r)h+='<span></span>'+Bs.map(b=>`<div class="tkl${tkOwn(b[2][r-1][0])?' on':''}"></div>`).join('');
-    h+=`<span class="tkr">Lv.${TKR[r]}</span>`+Bs.map(b=>{const id=b[2][r][0],o=tkOwn(id),c=tkCan(id),T=!!SKL[id];return `<button class="tkn ${o?'own':c?'can':'lock'}${TKSEL===id?' sel':''}${T?' t':''}" data-c="tksel" data-a="${id}"><i>${T?'◆':'●'}</i><span>${tkNm(id)}</span></button>`}).join('')}
+function tkCard(){const n=tkPts(),Bs=TREE2;let h=`<div class="ktr"><span></span>${Bs.map(b=>`<div class="ktrh"><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}`;
+  for(let r=0;r<4;r++){if(r)h+='<span></span>'+Bs.map(b=>`<div class="ktrl${tkOwn(b[2][r-1][0])?' on':''}"></div>`).join('');
+    h+=`<span class="ktrr">Lv.${TKR[r]}</span>`+Bs.map(b=>{const id=b[2][r][0],o=tkOwn(id),c=tkCan(id),T=!!SKL[id];return `<button class="ktrn ${o?'own':c?'can':'lock'}${TKSEL===id?' sel':''}${T?' t':''}" data-c="tksel" data-a="${id}"><i>${T?'◆':'●'}</i><span>${tkNm(id)}</span></button>`}).join('')}
   h+='</div>';const id=TKSEL&&TKN[TKSEL]?TKSEL:null;let d='';
   if(id){const N=TKN[id],T=!!SKL[id],o=tkOwn(id),c=tkCan(id),why=o?(tkF(id)?'처음부터 몸에 익은 것':'익혔다'):(S.lv||1)<TKR[N.r]?'레벨 '+TKR[N.r]+' 필요':!tkPrev(id)?'위 단계를 먼저 익힌다':!n?'점수가 없다':'익힐 수 있다';
-    d=`<div class="tkd"><b>${tkNm(id)}</b> <span class="m">${T?'기술 · 기력 '+'◆'.repeat(SKL[id].c)+(SKL[id].item?' · '+IT[SKL[id].item][0]+' 1':'')+' · '+SN[SKL[id].st]:'지닌 재주'} · ${TREE2[N.b][0]} ${N.r+1}단계</span><div>${tkDs(id)}</div><div class="m">${why}</div>${c?'<div class="acts">'+B('tlearn','익힌다',{a:id})+'</div>':''}</div>`}
+    d=`<div class="ktrd"><b>${tkNm(id)}</b> <span class="m">${T?'기술 · 기력 '+'◆'.repeat(SKL[id].c)+(SKL[id].item?' · '+IT[SKL[id].item][0]+' 1':'')+' · '+SN[SKL[id].st]:'지닌 재주'} · ${TREE2[N.b][0]} ${N.r+1}단계</span><div>${tkDs(id)}</div><div class="m">${why}</div>${c?'<div class="acts">'+B('tlearn','익힌다',{a:id})+'</div>':''}</div>`}
   else d='<p class="m">칸을 누르면 무엇인지 보인다. 갈래마다 위에서부터 차례로 익히고, 점수는 여러 갈래에 나눠 쓸 수 있다.</p>';
   return `<div class="card"><h2>기술 나무 <span class="m">${Object.keys(TKN).filter(tkOwn).length}/${Object.keys(TKN).length}${n?' · <span class="hbn">점수 '+n+' ✦</span>':''}</span></h2><p class="m">레벨이 오를 때마다 점수가 하나 생긴다. ◆ 기술은 싸움에서 기력을 써서 쓰고, ● 지닌 재주는 늘 몸에 붙어 있다.</p>${h}${d}</div>`}
 /* v108 주문을 기술에서 나눈다(사용자). 주문은 마력(싸움마다 가득 차고 완전한 받아침마다 하나 찬다)을 쓰고, 주문 이름의 음절을 박자에 맞춰 읊는다.
@@ -612,7 +612,7 @@ const travelSec=(a,b)=>{const A=pk(a),B=pk(b);if(A===B)return Math.round(60*TRAV
 // 길 위의 마주침: 첫 번째 밤을 하나라도 넘긴 뒤, 가스등 거리나 교단 구역을 지나는 길에서. 테스트 모드에서는 꺼 둔다
 let ENC_ON=!TEST;
 /* 목자의 길을 따르는 동안(등을 돌리기 전)은 교단 쪽 적이 길에서 덤비지 않는다. 대신 형제단 순례자가 나온다(v096) */
-const shepAlly=()=>S.route==='shep'&&S.shc!=='turn'&&!S.end;
+const shepAlly=()=>S.route==='shep'&&S.shc!=='turn'&&(!S.end||S.end==='shepF');
 const CULTF=['warden','hunter','preacher','squad','purL'];
 const cultSwap=f=>shepAlly()&&CULTF.includes(f)?'pilgrim':f;
 const roadFoe=a0=>{const f=roadFoe0(a0);return f?cultSwap(f):f};
@@ -2523,7 +2523,7 @@ function placeView(){
     if(S.fix.kitchen)AG.rest.push(B('pot','부엌 솥',{sub:'재료로 요리를 한다'}));
     AG.house.push(B('shop','공방',{sub:S.craft?'만드는 중 — '+RCP[S.craft.id].n:smithIn()?(smChNext()?'✦ 오틸리에가 할 이야기가 있는 것 같다':'오틸리에에게 배우고 만든다'):S.smM?'공방을 고치면 오틸리에가 온다':'장인을 들여야 쓸 수 있다'}));
     const tw=roomL().filter(id=>S.taken!==id&&talkDue(id));
-    AG.comp.push(B('rooms','동료의 방',{sub:tw.length?`✦ ${tw.map(cn).join(' · ')} — 할 이야기가 있는 것 같다`:S.comps.length?`${S.comps.length}명 · 이야기하고 동행을 고른다`:'빈 방 네 칸'}));
+    if(!(S.beren&&!roomL().length))AG.comp.push(B('rooms','동료의 방',{sub:tw.length?`✦ ${tw.map(cn).join(' · ')} — 할 이야기가 있는 것 같다`:roomL().length?`${roomL().length}명 · 이야기하고 동행을 고른다`:'빈 방 네 칸'}));
   }
   if(S.loc==='inn'){
     if(!S.base)acts.push(B('rest',`${LODGE}에서 쉬기`,{sub:S.hp>=S.mhp?'체력이 가득하다':'2분 · 체력을 모두 되찾는다',dis:busy||S.hp>=S.mhp}));
@@ -2575,6 +2575,7 @@ function placeView(){
   if(typeof zqActs==='function')acts.push(...zqActs(busy));
   if(typeof qbActs==='function')acts.push(...qbActs(busy));
   if(typeof echoActs==='function')acts.push(...echoActs(busy));
+  if(typeof aeDue==='function'&&aeDue())acts.push(B('aesc',AESC[S.end].b[0],{sub:AESC[S.end].b[1],dis:busy}));
   if(typeof fishActs==='function')acts.push(...fishActs(busy));
   if(typeof rqeActs==='function')acts.push(...rqeActs(busy));
   if(typeof fmemActs==='function')acts.push(...fmemActs(busy));
@@ -2609,6 +2610,7 @@ function placeView(){
   else if(acts.length)h+=`<div class="acts">${acts.join('')}</div>`;
   const X=EXP[S.loc];
   if(X)h+=`<h3>탐사</h3><div class="acts">${X.map((x,i)=>B('explore',x.n,{a:i,sub:`${fmt(x.d*SEC())}${x.enc?' · 무언가와 마주칠 수 있다':''}`,dis:busy})).join('')}</div>`;
+  if(S.end&&typeof PLE!=='undefined'&&(PLE[S.end]||{})[S.loc])h+=`<p class="m">${PLE[S.end][S.loc]}</p>`;
   if(S.route&&!S.end&&typeof PLR!=='undefined'&&(PLR[S.route]||{})[S.loc]&&!(S.route==='ext'&&(S.xdk||[]).includes(pk(S.loc))))h+=`<p class="m">${PLR[S.route][S.loc]}</p>`;
   if((S.xdk||[]).includes(pk(S.loc)))h+=`<p class="m">가스등이 꺼졌다. 어둡고 춥다. 창마다 사람들이 제 손으로 켠 촛불이 호박색으로 흔들린다.</p>`;
   if(S.loc==='church')h+=`<p class="m">대성당 문 앞에 순례자들이 줄을 서 있고 안쪽 깊은 곳에서는 옛 불이 소리 없이 탄다.</p>`;
@@ -2996,7 +2998,7 @@ const CMD={
   manorIn:()=>{if(!S.act&&met(S,'kasimir'))SCENE.manorIn()},ibreM:()=>{if(!S.act&&S.night>=3&&!met(S,'ibre'))SCENE.ibreM()},ibreAgain:()=>{if(!S.act&&S.dec.ibre)SCENE.ibreAgain()},kasM:()=>{if(!S.act&&S.manor&&!met(S,'kasimir'))SCENE.kasM()},kasAgain:()=>{if(!S.act&&S.dec.kasimir)SCENE.kasAgain()},kqM:()=>{if(!S.act&&S.kq===3&&S.kqBd&&S.party==='kirien')SCENE.kqM()},kqD:()=>{if(!S.act&&S.kq===4&&S.party==='kirien'&&actN()>=2.5)SCENE.kqD()},kqC:()=>{if(!S.act&&S.kq===5&&S.party==='kirien')SCENE.kqC()},eda:()=>{if(!S.act&&S.pit&&!S.eda)SCENE.eda()},enoM:()=>{if(!S.act&&S.pit&&!met(S,'eno'))SCENE.enoM()},enoAgain:()=>{if(!S.act&&S.dec.eno)SCENE.enoAgain()},bargM:()=>{if(!S.act&&S.pit&&!met(S,'barg'))SCENE.bargM()},bargAgain:()=>{if(!S.act&&S.dec.barg)SCENE.bargAgain()},brita:()=>{if(!S.act&&S.mr===1)SCENE.brita()},tomb:()=>{if(!S.act&&S.mr===2&&!S.manor)SCENE.tomb()},pqask:()=>{if(!S.act&&S.pq===1)SCENE.pqask()},pqtent:()=>{if(!S.act&&S.pq===2)SCENE.pqtent()},hag:()=>{if(!S.act&&S.outs)SCENE.hag()},kq1:()=>{if(!S.act&&!S.kq&&S.party==='kirien')SCENE.kq1()},oq1:()=>{if(!S.act&&S.mg&&!S.oq&&S.party==='oswin')SCENE.oq1()},oq2:()=>{if(!S.act&&S.oq===2)SCENE.oq2()},oq3:()=>{if(!S.act&&S.oq===3&&S.party==='oswin')SCENE.oq3()},oq4:()=>{if(!S.act&&S.oq===4&&S.oqBd&&S.party==='oswin'&&!S.rev)SCENE.oq4()},vaultS:()=>{if(!S.act&&(S.a2||0)>=6&&!S.rev)SCENE.vaultS()},oq4s:()=>{if(!S.act&&S.oq===4&&S.oqBd&&S.rev&&S.vrev)SCENE.oq4s()},revOut:()=>{if(!S.act&&S.rev&&!S.revd)SCENE.revOut()},oq5:()=>{if(!S.act&&S.oq===5)SCENE.oq5()},hboard:()=>{if(!S.act)SCENE.board()},aw1:()=>{if(!S.act&&S.eda&&!S.mg)SCENE.aw1()},britaM:()=>{if(!S.act&&S.mg&&S.bm!==1)SCENE.britaM()},hagM:()=>{if(!S.act&&S.mg&&S.hq===3&&S.hm!==1)SCENE.hagM()},pitM:()=>{if(!S.act&&S.mg&&S.pit&&S.pm!==1)SCENE.pitM()},kq2:()=>{if(!S.act&&S.kq===1&&S.party==='kirien')SCENE.kq2()},kq3:()=>{if(!S.act&&S.kq===2&&S.party==='kirien')SCENE.kq3()},kqbuy:()=>{if(!S.act&&S.kq>=3&&S.kq<6&&!S.inv.mem)SCENE.kqBuy(1)},archive:()=>{if(!S.act)SCENE.archive()},kirAgain:()=>{if(!S.act)SCENE.kirAgain()},oswAgain:()=>{if(!S.act)SCENE.oswAgain()},
   rumor:()=>{const back=[['다른 걸 묻는다',()=>CMD.rumor()],['이야기를 그만둔다',null]],first=!S.magda;S.magda=1;
     const O=[[QD('개인적인 이야기',(S.magp||0)>=MAGP.length),()=>{const n=Math.min(MAGP.length-1,S.magp||0);S.magp=n+1;save();tev('magda','마그다',MAGP[n].map(x=>x[0]==='*'?`<p class="m">${x.slice(1)}</p>`:`<p>마그다 — “${x}”</p>`).join(''),back)}],
-      ['근처의 소문',()=>{const L=S.legacy;const pool=RU.concat(L&&L.end&&LEGRU[L.end]?[LEGRU[L.end]]:[]).concat(RU2.filter(r=>r[0](S)).map(r=>r[1])),p3=typeof RU3!=='undefined'?RU3.filter(r=>r[0](S)).map(r=>r[1]):[],P=p3.length&&Math.random()<.7?p3:pool;const r=P[Math.random()*P.length|0];tev('magda','마그다',`<p class="m">${(S.c3||0)>=2?(S.mgB==='h'?'마그다가 눈을 피한 채 잔을 닦는다. 그래도 소문은 들려준다.':'마그다가 잔만 닦는다. 한참 뒤에야 입을 연다.'):'마그다가 잔을 닦던 손을 멈추고 목소리를 낮춘다.'}</p><p>마그다 — “${r}”</p>`,back)}]];
+      ['근처의 소문',()=>{const L=S.legacy;const pool=RU.concat(L&&L.end&&LEGRU[L.end]?[LEGRU[L.end]]:[]).concat(RU2.filter(r=>r[0](S)).map(r=>r[1])),p3=typeof RU3!=='undefined'?RU3.filter(r=>r[0](S)).map(r=>r[1]):[],P=S.end&&typeof RUE!=='undefined'&&RUE[S.end]&&Math.random()<.8?RUE[S.end]:p3.length&&Math.random()<.7?p3:pool;const r=P[Math.random()*P.length|0];tev('magda','마그다',`<p class="m">${(S.c3||0)>=2?(S.mgB==='h'?'마그다가 눈을 피한 채 잔을 닦는다. 그래도 소문은 들려준다.':'마그다가 잔만 닦는다. 한참 뒤에야 입을 연다.'):'마그다가 잔을 닦던 손을 멈추고 목소리를 낮춘다.'}</p><p>마그다 — “${r}”</p>`,back)}]];
     const cs=COMPS_MET().filter(id=>MAGC[id]);if(cs.length)O.push(['동료들에 대해 묻는다',()=>tev('magda','마그다','<p class="m">마그다가 누구 이야기를 듣고 싶냐는 듯 턱을 괸다.</p>',cs.map(id=>[QD(cn(id),(S.mgc||{})[id]),()=>{(S.mgc=S.mgc||{})[id]=1;save();tev('magda','마그다',MAGC[id].map(x=>x[0]==='*'?`<p class="m">${x.slice(1)}</p>`:`<p>마그다 — “${x}”</p>`).join(''),back)}]).concat([['됐다',null]]))]);
     if(!S.base&&!S.mr&&!S.manor&&S.comps.length>=2)O.push(['쉴 곳을 묻는다',()=>met(S,'ibre')?SCENE.manorRumor():SCENE.innRing()]);
     O.push(['이야기를 그만둔다',null]);
@@ -5557,6 +5559,34 @@ Object.assign(SCENE,{
  rx_s2:()=>{const ok=(S.rtU||0)>=1||S.rtSong==='spare';ev('울릭의 선택','<p>천막촌 끝. 울릭이 맹세 끈을 손에 쥐고 있다.</p>'+(ok?'<p>울릭 — “불 속 목소리가 목자와 손을 잡았다. 우리에게는 목자를 이단이라 했으면서.”</p><p>울릭 — “이번엔 내 눈으로 고르겠다. 그대 쪽이다.”</p><p class="m">울릭이 회색이 된 끈을 대검에 다시 묶는다. 반듯하게.</p>':'<p>울릭 — “나는 불을 따른다. 그대가 불과 싸우겠다면 나는 맨발들을 데리고 물러나겠다. 막지는 않는다. 돕지도 않는다.”</p>'),[['고개를 끄덕인다',rtPick('울릭의 선택',ok?'<p class="m">울릭이 대검을 등에 멘다. 계단 아래까지 함께 가겠다고 한다.</p>':'<p class="m">울릭이 천막 안으로 들어간다. 천막 앞의 가스등 수를 세는 소리가 멈추지 않는다.</p>',()=>{S.rtS2=1;S.rtUj=ok?1:0;jr(ok?'울릭이 내 쪽에 서기로 했다.':'울릭은 불을 따르겠다고 했다. 막지도 돕지도 않겠다고.')})]])}
 });
 Object.assign(CMD,{rtx:()=>{if(!S.act)SCENE.rtx()}});
+/* 엔딩 뒤 세계(v121, 사용자): 엔딩을 본 뒤에도 돌아다닐 수 있다. 엔딩마다 구역 한 줄(PLE) · 마그다의 소문(RUE) · 엔딩 뒤 장면 하나(AESC) */
+const PLE={
+ extF:{street:'가스등 기둥마다 이름이 하나씩 묶여 있다. 밤이면 그 아래 촛불이 켜진다.',docks:'짐배들이 등잔을 걸고 들어온다. 운하 물빛이 호박색으로 흔들린다.',church:'대성당 장미창이 처음으로 어둡다. 사람들은 그 앞을 지나며 모자를 벗지 않는다.',outskirts:'천막촌 모닥불이 도시 안쪽까지 번졌다. 맨발들이 장작을 나눠 진다.',academy:'돔 강의실에 다시 분필 소리가 난다. 학생들이 서로의 이름을 출석부에 적는다.',base:'저택 거실 벽난로에 장작이 탄다. 가스관 꼭지는 누군가 헝겊으로 막아 두었다.'},
+ extK:{street:'가스등이 다시 켜졌다. 불빛이 사람 얼굴을 지나가도 아무것도 가져가지 않는다.',docks:'짐꾼들이 불빛 아래에서 서로 이름을 부르며 짐을 넘긴다. 예전엔 번호를 불렀다.',church:'대성당 문이 열려 있다. 옛 불 앞에 줄이 서고 사람들은 바칠 것 없이 이름만 말하고 간다.',outskirts:'천막촌 노래에 새 소절이 붙었다. 불지기의 이름을 부르는 대목이다.',academy:'표본실 유리관이 비었다. 그 자리에 이름표만 가지런히 꽂혀 있다.',base:'저택 등잔이 밤새 꺼지지 않는다. 동료들은 그 아래에서 아무렇지 않게 잠든다.'},
+ retG:{street:'가스등 불꽃이 내가 지나갈 때마다 고개를 숙인다. 사람들은 그걸 보고 길을 비킨다.',docks:'부두 수배서가 모두 떼어졌다. 떼어 낸 자리만 하얗게 남았다.',church:'흰 옷 사제들이 대성당 앞에서 나를 보면 무릎을 꿇는다. 나는 그들의 이름을 모른다.',outskirts:'맨발들이 더는 숫자를 외치지 않는다. 내 걸음을 세며 따라온다.',academy:'돔 강의실 석판에 누가 이름을 하나 적어 두었다. 내 글씨다. 언제 적었는지 모른다.',base:'저택이 넓다. 빈방 문들이 모두 닫혀 있다.'},
+ retS:{street:'가스등이 조금 흐려졌다. 대신 처마 밑마다 누군가 이름을 부르는 소리가 난다.',docks:'짐꾼들이 내 이름을 부르며 손을 흔든다. 지금의 이름이다.',church:'대성당은 그대로다. 옛 불은 아직 내 이름을 기다리지만 이제 대답할 필요가 없다.',outskirts:'맨발들이 이마의 재를 닦고 이름을 하나씩 새로 지었다. 투리가 그 이름들을 노래에 붙인다.',academy:'돔 강의실 맨 앞자리에 누가 내 이름을 새겨 두었다. 앉으면 따뜻하다.',base:'저택 거실이 시끄럽다. 누가 부르면 대답할 사람이 있다.'},
+ shepF:{street:'가스등이 전보다 밝다. 사람들은 그 아래에서 가끔 자기가 뭘 잊었는지 생각한다. 오래가지 않는다.',docks:'짐꾼들이 흰 옷인 나를 보면 모자를 벗는다. 아이들은 그 손을 흉내 낸다.',church:'일곱 의자가 다 찼다. 회랑의 촛불이 모두 나를 향해 눕는다.',outskirts:'천막촌이 비었다. 맨발들은 대성당 구호소 마당에서 잔다. 따뜻하다고 한다.',academy:'돔에 새 가스관이 들어왔다. 학생들은 강의가 끝나면 무엇을 배웠는지 잘 떠올리지 못한다.',base:'저택 현관에 흰 옷 한 벌이 걸려 있다. 동료들은 그 옷을 보지 않으려 한다.'},
+ shepT:{street:'가스등 아래 사람들이 서로의 이름을 큰 소리로 부른다. 축일이 끝났는데도 그렇다.',docks:'짐배 뱃머리마다 이름이 새로 칠해졌다. 배 이름이 아니라 탄 사람들 이름이다.',church:'대성당 첫째 의자가 비어 있다. 아무도 그 자리에 앉지 않는다.',outskirts:'천막촌 노래 끝에 할데온이라는 이름이 붙었다. 부르는 사람마다 목소리가 낮아진다.',academy:'학술원 명부에 빈칸이 줄었다. 이스벤의 판 앞에 꽃이 놓였다.',base:'저택 벽난로 위에 흰 천 한 장이 접혀 있다. 누구 것인지 다들 안다.'},
+ shepK:{street:'가스등이 조금씩 꺼진다. 대성당이 셈을 줄였다고 한다.',docks:'부두 끝 말뚝에 흰 옷 노인 하나가 낚싯대를 드리우고 있다. 노엘이 자리를 비켜 준다.',church:'회랑 위층 방 창문이 열려 있다. 찻잔 두 개가 창턱에 나란히 식어 간다.',outskirts:'맨발들이 이마의 재를 닦았다. 대성당이 더는 재를 받지 않는다.',academy:'돔 강의실에 둘째 자리가 비워져 있다. 학생들은 이유를 모르고 비켜 앉는다.',base:'저택 탁자에 할데온이 두고 간 찻잎 한 봉지가 있다. 겉에 「둘이 마실 만큼」이라고 적혀 있다.'}};
+const RUE={
+ extF:['꺼진 구역 사람들이 밤마다 서로 이름을 부르며 숫자를 센대. 아무도 안 없어졌는지.','대성당 흰 옷들이 장작을 패러 나왔다더라. 손이 서툴러서 다들 웃었대.','하칸골 노가 다 식었대. 일꾼들이 거기서 빵을 굽는다나 봐.','첫겨울은 추울 거래. 그래도 아무도 기억을 팔진 않겠다고 하더라.'],
+ extK:['옛 불 앞에 줄이 그렇게 길대. 바칠 것도 없이 이름만 말하고 온대.','가스등 아래에서 넋 놓는 사람이 없어졌대. 다들 할 말이 많아졌어.','회색 마차가 다 멈췄대. 마부들은 이제 짐수레를 끈다더라.','불지기라는 사람이 있대. 이름을 먹지 않는 불을 지킨다나.'],
+ retG:['저택에 사는 그 사람 말이야. 눈빛이 불 같대. 가스등이 그 사람 앞에서 고개를 숙인다더라.','바르그라는 늑대 기사가 그 사람 등 뒤를 한 발짝도 안 떠난대.','예전에 그 저택에 드나들던 사람들이 이제 안 온대. 여우 귀 아가씨도 학자 양반도.','맨발들이 그 사람을 베렌 님이라고 불러. 그 사람은 대답을 안 한대.'],
+ retS:['저택 사람이 계단 위에서 버텼대. 동료들이 이름을 불러서.','옛 불이 요즘 조용하대. 기다리는 게 지쳤나 봐.','맨발들이 이름을 새로 짓는대. 투리 할머니가 노래에 다 붙여 준다더라.','이름 부르는 소리가 저택 밖까지 들린대. 시끄럽다고 하면서 다들 웃어.'],
+ shepF:['하늘이 조금 밝아졌대. 겨울이 오기 전에 불이 더 커진다나.','흰 옷 새 목자가 오셨대. 일곱 번째 의자에 앉은 분이래.','기억을 바치면 따뜻한 데서 겨울을 난대. 줄이 길어.','형제단 순례자들이 이제 대성당 문지기를 선다더라.'],
+ shepT:['목자님이 쓰러지기 전에 이름을 하나 부르셨대. 누구 이름인지는 몰라.','축일에 이름을 바치는 대신 부르게 됐대. 원래 그런 날이었다나.','대성당 첫째 의자가 비었대. 아무도 앉지 않는대.','이데른 대장이 갑옷을 벗고 구호소에서 빵을 나눈다더라.'],
+ shepK:['목자님이 늙으셨대. 머리가 하얗게 셌는데 웃는 얼굴이래.','대성당이 가스를 덜 쓴대. 셈을 둘이 나눠서 한다나.','회랑 창턱에 찻잔이 두 개 놓여 있대. 하나는 이제 안 식는대.','불 속에서 들리던 목소리가 멎었대. 잠들었다고들 해.']};
+const AESC={
+ extF:{at:'street',b:['처마 밑의 촛불 ✦','꺼진 가스등 아래 사람들이 모여 있다'],h:'꺼진 거리',p:['*가스등 거리. 꺼진 기둥 아래 사람들이 촛불을 하나씩 들고 서 있다.','^브리타|등 마흔두 개를 내 손으로 껐어. 하나씩 끌 때마다 이름을 하나씩 불렀지.','^브리타|이제 내 일은 끄는 게 아니라 부르는 거야. 밤마다 마흔두 번.','*브리타가 맨 끝 기둥 아래 초에 불을 붙인다. 남편 이름을 부른다. 옆 사람이 자기 아이 이름을 잇는다.','*이름이 거리 끝까지 이어진다. 누군가 내 이름을 부른다. 지금의 이름이다.'],o:[['내 이름도 하나 보탠다','<p class="m">내가 부른 이름이 촛불 사이로 건너간다. 오늘 밤에는 아무도 잊히지 않는다.</p>'],['조용히 듣는다','<p class="m">이름들이 다 지나갈 때까지 듣는다. 마지막 촛불이 켜지자 거리가 처음으로 따뜻하다.</p>']]},
+ extK:{at:'church',b:['옛 불 앞의 줄 ✦','대성당 문 앞에 긴 줄이 서 있다'],h:'이름을 먹지 않는 불',p:['*대성당 문이 활짝 열려 있다. 옛 불 앞까지 사람들이 줄을 섰다. 손에 든 것이 아무것도 없다.','*한 사람씩 불 앞에 서서 제 이름을 말하고 간다. 불은 그 이름을 먹지 않는다. 대신 조금 밝아진다.','^늙은 짐꾼|예전엔 여기 서면 뭘 하나 놓고 가야 했지. 이젠 이름만 말하면 돼.','*줄 맨 끝에서 아이 하나가 나를 본다. 불지기님이라고 부른다.'],o:[['아이 이름을 물어본다','<p class="m">아이가 이름을 말한다. 나는 그 이름을 불 앞에서 한 번 더 부른다. 불이 아이 쪽으로 따뜻하게 기운다.</p>'],['줄 끝에 함께 선다','<p class="m">줄이 줄어드는 동안 사람들이 내 이름을 묻는다. 내 차례가 오자 나도 불 앞에서 내 이름을 말한다.</p>']]},
+ retG:{at:'base',b:['지붕 위의 밤 ✦','바르그가 지붕에 올라가 있다'],h:'지붕 위',need:()=>bergStay(),p:['*저택 지붕. 바르그가 대검을 무릎에 눕히고 앉아 있다. 손목의 끈이 바람에 흔들린다.','^바르그|…이십 년이다. 돌아오면 할 말이 많을 줄 알았다.','*바르그가 끈을 풀어 내민다. 매듭이 닳아 반들반들하다.','^바르그|다시 묶어 다오. 이번엔 네 손으로.'],o:[['끈을 다시 묶어 준다','<p class="m">매듭을 짓는다. 손이 먼저 기억한다. 바르그가 묶인 손목을 오래 내려다본다.</p><p>바르그 — “…됐다.”</p>'],['끈을 그의 손에 쥐여 준다','<p class="m">끈을 바르그 손바닥에 놓고 손가락을 접어 준다. 바르그가 끈을 쥔 채 웃는다. 이십 년 만이다.</p><p>바르그 — “맹세는 이제 내 것이군.”</p>']]},
+ retS:{at:'base',b:['거실의 저녁 ✦','거실이 시끄럽다'],h:'이름을 부르는 저녁',p:['*저택 거실. 동료들이 벽난로 앞에 둘러앉아 있다. 누가 먼저 할지 실랑이한다.','*결국 한 사람씩 돌아가며 내 이름을 부른다. 계단 위에서 들었던 목소리 그대로다.','*마지막 사람이 부르고 나자 모두 나를 본다. 대답을 기다린다.'],o:[['한 사람씩 이름을 불러 준다','<p class="m">한 사람씩 이름을 부른다. 부를 때마다 벽난로 불이 그 사람 쪽으로 조금씩 기운다. 밤이 길다.</p>'],['“여기 있어.”','<p class="m">짧게 대답한다. 누가 먼저 웃는다. 곧 다들 웃는다. 그걸로 충분하다.</p>']]},
+ shepF:{at:'church',b:['첫 축일 ✦','대성당 종이 일곱 번 울린다'],h:'흰 옷의 첫 축일',p:['*대성당 축일. 일곱 의자가 모두 찼다. 나는 일곱째 자리에 앉아 있다.','^할데온|셈이 맞습니다. 이번 겨울엔 아무도 얼어 죽지 않을 겁니다.','*줄 선 사람들이 하나씩 앞으로 나와 기억 한 줌을 놓고 간다. 아이 하나가 무엇을 바칠지 몰라 울먹인다.','^할데온|그대가 정하십시오. 이제 그대의 자리입니다.'],o:[['아이를 그냥 돌려보낸다','<p class="m">아이 손을 잡아 줄 밖으로 데려간다. 할데온의 촛불이 한 번 흔들린다. 그는 아무 말도 하지 않는다.</p>'],['받는다','<p class="m">아이가 놓고 간 기억이 손바닥에서 따뜻하다. 불이 조금 밝아진다. 셈이 맞는다.</p>']]},
+ shepT:{at:'square',b:['명부 앞의 축제 ✦','시계탑 광장에 사람이 가득하다'],h:'이름을 부르는 날',p:['*시계탑 광장. 사람들이 명부 앞에 모여 서로의 이름을 소리 내어 부른다. 원래 그런 날이었다.','^테오도르|명부에 빈칸이 이렇게 준 해는 처음입니다.','*광장 한가운데 비어 있는 자리가 있다. 사람들이 그 둘레를 비켜 선다. 흰 천 한 장이 놓여 있다.'],o:[['그의 이름을 부른다','<p class="m">「할데온.」 광장이 잠깐 조용해진다. 누군가 따라 부른다. 곧 여러 목소리가 그 이름을 잇는다.</p>'],['흰 천을 접어 품에 넣는다','<p class="m">천을 접는다. 아직 따뜻하다. 사람들 사이로 이름 부르는 소리가 다시 커진다.</p>']]},
+ shepK:{at:'church',b:['회랑 위층의 찻잔 ✦','창턱에 찻잔 두 개가 놓여 있다'],h:'둘째 의자',p:['*회랑 위층 방. 할데온이 창가에 앉아 차를 따른다. 머리가 희다. 손이 조금 떨린다.','^할데온|늙는 법을 배우는 중입니다. 생각보다 셈이 어렵군요.','*찻잔 둘이 김을 올린다. 하나는 내 앞에 놓인다.','^할데온|이번엔 식지 않게 마셔 주십시오.'],o:[['차를 마신다','<p class="m">차가 뜨겁다. 할데온이 웃는다. 얼굴의 주름이 촛불처럼 흔들린다.</p><p>할데온 — “셈이 맞습니다. 처음으로.”</p>'],['같이 창밖을 본다','<p class="m">가스등이 하나씩 꺼지는 도시를 본다. 할데온이 꺼진 등을 센다. 이번엔 숫자가 아니라 이름으로 센다.</p>']]}};
+const aeDue=()=>!!(S.end&&AESC[S.end]&&!(S.ae||{})[S.end]&&S.loc===AESC[S.end].at&&(!AESC[S.end].need||AESC[S.end].need()));
+CMD.aesc=()=>{if(S.act||!aeDue())return;const A=AESC[S.end],pn=S.pit?'피트':'넬';
+  ev(A.h,tln(null,A.p),A.o.map(([l,r])=>[l,()=>{S.ae=S.ae||{};S.ae[S.end]=1;if(S.party)aff(S.party,2);jr(`엔딩 뒤 — ${A.h}.`);save();ev(A.h,r,[['고개를 끄덕인다',null]],1)}]))};
 /* 갈래의 메아리(v112): 동료 퀘스트에서 고른 갈래가 3막부터 한 번씩 돌아온다. 그 동료가 함께 걸으면 한 줄과 호감이 더 붙는다 */
 const ECHB={kirien:'kqB',oswin:'oqB',barg:'bqB',ibre:'iqB',eno:'nqB',kasimir:'zqB'};
 const ECHO={
