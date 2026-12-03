@@ -51,7 +51,7 @@ with sync_playwright() as p:
     # v082 끈 질문이 결말에 따라 바뀐다 · 다시 벼린 대검
     lab=lambda i:E(pg,f"(()=>{{const q=window.__k2.dlg().QA.barg[{i}][0];return typeof q==='function'?q(window.__k2.S):q}})()")
     assert lab(1)=='내 손목에 감아 준 끈 말이야.' and lab(0)=='그 대검은 어쩌다 부러졌어?'
-    E(pg,"()=>{const K=window.__k2;K.S.loc='base';K.render()}");assert E(pg,"window.__k2.QTALK('barg').map(x=>x[1]).join()")=='bsw'
+    E(pg,"()=>{const K=window.__k2;K.S.loc='base';K.render()}");assert E(pg,"window.__k2.QTALK('barg').map(x=>x[1]).join()") in ('bsw','bsw,skt_barg')
     pg.evaluate("window.__k2.CMD.bsw()");listen(pg);choose(pg,'하칸골에 같이 가기로 한다');assert E(pg,"window.__k2.S.bsw")==1
     E(pg,"()=>{const K=window.__k2;K.S.loc='works';K.S.party='barg';K.render()}");pg.click('button[data-c=bswF]')
     pg.wait_for_selector('#ov.on:has-text("다시 벼리는 날")',timeout=5000);assert '늙은 대장장이' in pg.inner_text('#ov')

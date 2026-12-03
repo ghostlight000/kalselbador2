@@ -415,7 +415,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v117';
+const K='kalsel2',VER='v118';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -488,9 +488,16 @@ const SKL={
  stance:{n:'받아치기 자세',c:1,st:0,d:'다음 적의 차례 동안 받아치기 판정이 1.5배, 되받아치는 피해가 2배가 된다.'},
  hamstring:{n:'발목 긋기',c:1,st:3,d:'손재주만큼 베고, 적의 다음 공격을 느리게 만든다.'},
  mend:{n:'숨 고르기',c:2,st:2,d:'정신을 가다듬어 체력을 되찾는다.'},
- ash:{n:'재 흩뿌리기',c:1,st:2,item:'ash',d:'푸른 재 한 줌을 뿌린다. 적이 다음 공격의 첫 박자를 잊는다.'}
+ ash:{n:'재 흩뿌리기',c:1,st:2,item:'ash',d:'푸른 재 한 줌을 뿌린다. 적이 다음 공격의 첫 박자를 잊는다.'},
+ /* 동료에게 배우는 기술(v118): 그 동료의 퀘스트를 끝내면 저택에서 「가르쳐 줄 게 있다 ✦」. 기술 점수를 쓰지 않는다 */
+ shadow:{n:'그림자 밟기',c:1,st:3,co:'kirien',d:'다음 적의 차례 동안 회피 판정이 1.4배가 되고 회피할 때마다 손재주만큼 되벤다.'},
+ ledger:{n:'장부 읽기',c:1,st:2,co:'oswin',d:'적의 다음 동작을 읽어 낸다. 그 동작의 속임 · 꺼지는 박 · ▼ · ✕가 모두 보통 박이 된다.'},
+ deflect:{n:'흘려 내기',c:2,st:0,co:'barg',d:'다음 적의 차례 동안 ▼ 박도 받아칠 수 있고 되받아치는 피해가 1.5배가 된다.'},
+ hold:{n:'버티는 발',c:1,st:0,co:'ibre',d:'다음 적의 차례 동안 맞는 피해가 절반이 된다. 붙잡히면 게이지가 절반에서 시작한다.'},
+ flow:{n:'물길 걸음',c:2,st:2,co:'eno',d:'체력을 조금 되찾고 적의 다음 공격 첫 박을 물처럼 흘려보낸다(저절로 회피).'},
+ pierce:{n:'틈 찌르기',c:2,st:3,co:'kasimir',d:'칼끝으로 틈을 찾아 바로 찌른다. 공격의 1.4배 피해에 실드를 둘 깎는다.'}
 };
-const skPool=()=>Object.keys(SKL);
+const skPool=()=>Object.keys(SKL).filter(k=>!SKL[k].co);
 /* v108 주문을 기술에서 나눈다(사용자). 주문은 마력(싸움마다 가득 차고 완전한 받아침마다 하나 찬다)을 쓰고, 주문 이름의 음절을 박자에 맞춰 읊는다.
    배우는 법: 깨어날 때 하나(S.mgw), 레벨 4·7·10에 주문 점수(S.spp)로 기본 주문(pt), 이야기 속에서 받는 주문(story). S.spl 가진 주문 */
 const SPL={
@@ -1433,6 +1440,7 @@ const QTALK=id=>{if(!S||S.loc!=='base'||amnQ(id)||(S.left||{})[id])return [];con
  if(id==='eno'&&typeof bnDue==='function'&&bnDue())L.push(['물길의 목소리들','bn1']);
  if(typeof romP==='function'&&romP()===id&&typeof R3!=='undefined'&&R3[id]){const q=S.c3||0;if(typeof c3Due==='function'&&c3Due()&&q<=1&&!S.r3a)L.push(['둘만의 시간','r3a']);if(q>=4&&!S.route&&!S.r3b)L.push(['둘만의 시간','r3b'])}
  if(typeof romxDue==='function'){const k=romxDue(id);if(k)L.push([`연인의 시간 — ${ROMX[id][k-1].h}`,'romx'])}
+ if(typeof sktDue==='function'&&sktDue(id))L.push(['가르쳐 줄 게 있다','skt_'+id]);
  return L};
 const qtDue=id=>QTALK(id).length>0;
 const talkNew=id=>qtDue(id)||mgtDue(id)||(typeof rvtDue==='function'&&rvtDue(id))||(id==='oswin'&&S.mg&&!S.oq0&&S.comps.includes('oswin'))||(id==='barg'&&typeof bqDue==='function'&&bqDue())||(id==='barg'&&S.bq===4)||(id==='ibre'&&typeof iqDue==='function'&&iqDue())||(id==='eno'&&typeof nqDue==='function'&&nqDue())||(id==='kasimir'&&typeof zqDue==='function'&&zqDue())||(typeof romDue==='function'&&(romDue(id)||S.romAsk===id||S.romBk===id))||(typeof payDue==='function'&&payDue(id));
@@ -2597,7 +2605,7 @@ function charView(){
   ${eqCard()}
   <div class="card"><h2>기술 ${skCan()?'<span class="hbn">새 기술을 배울 수 있다</span>':''}</h2>${S.sk.map(k=>`<div class="ms"><b>${SKL[k].n}</b> <span class="m">기력 ${'◆'.repeat(SKL[k].c)}${SKL[k].item?' · '+IT[SKL[k].item][0]+' 1':''} · ${SN[SKL[k].st]}</span><div class="m">${SKL[k].d}</div></div>`).join('')}
   ${!skCan()&&skAvail().length?`<p class="m">레벨 2부터 6까지 오를 때마다 하나씩 배운다.</p>${skAvail().map(k=>`<div class="ms csk off"><b>${SKL[k].n}</b> <span class="m">기력 ${'◆'.repeat(SKL[k].c)} · ${SN[SKL[k].st]}</span><div class="m">${SKL[k].d}</div></div>`).join('')}`:''}
-  ${skCan()?`<h3>배울 기술 고르기</h3><div class="acts">${skAvail().map(k=>B('learn',SKL[k].n,{a:k,sub:`기력 ${SKL[k].c} · ${SN[SKL[k].st]} — ${SKL[k].d}`})).join('')}</div>`:''}</div>`+spellCard()+talentCard();
+  ${skCan()?`<h3>배울 기술 고르기</h3><div class="acts">${skAvail().map(k=>B('learn',SKL[k].n,{a:k,sub:`기력 ${SKL[k].c} · ${SN[SKL[k].st]} — ${SKL[k].d}`})).join('')}</div>`:''}${(()=>{const L=Object.keys(SKT).filter(id=>!(S.sk||[]).includes(SKT[id]));return L.length?`<p class="m">동료에게 배우는 기술 ${L.length}개가 남았다. 동료의 이야기를 끝까지 함께하면 저택에서 가르쳐 준다.</p>`:''})()}</div>`+spellCard()+talentCard();
   if(S.comps.length){const sel=S.comps.includes(CSEL)?CSEL:S.comps.includes(S.party)?S.party:S.comps[0],K=CSK[sel],C=K&&cst(sel);
     const cards=S.comps.map(id=>{const k=CSK[id],c=k&&cst(id);return `<button class="ccard${id===sel?' sel':''}" data-c="csel" data-a="${id}"><b>${cn(id)}${c&&c.cp?' <span class="hbn">✦</span>':''}</b><span class="m">${COMP[id].k}</span><span class="m">${c?'레벨 '+c.lv:''}${S.party===id?' · 함께 걷는 중':''}</span></button>`}).join('');
     const det=K?`<div class="cdet"><p><b>${cn(sel)}</b> <span class="m">레벨 ${C.lv}</span></p><div class="m">경험 ${C.xp} / ${xpNeed(C.lv)}${C.cp?` · <span class="hbn">기술 점수 ${C.cp}</span>`:''}</div>`+Object.keys(K).map(k=>{const r=C.r[k]||0;return `<div class="csk${r?'':' off'}"><b>${K[k].n}</b> ${'◆'.repeat(r)}${'◇'.repeat(3-r)} ${C.cp&&r<3?B('cskup','＋',{a:sel+':'+k,cls:'sm'}):''}<div class="m">${K[k].d(r||0)}</div></div>`}).join('')+'</div>':'';
@@ -3705,6 +3713,12 @@ function useSkill(k){
   if(k==='hamstring'){const d=4+st[3];G.slow=1;G.fx.push({k:'slash',t:now()});SND.slash();dmgFoe(d);bjudge('발목 긋기','dodge');blog('발목을 그었다. '+d+' 피해. 적이 느려진다.')}
   if(k==='mend'){const h=Math.min(8+3*st[2],G.mhp-G.hp);G.hp+=h;bfloat('#bphp','+'+h,'heal');bjudge('숨 고르기','dodge');blog('숨을 고른다. 체력 '+h+' 회복.')}
   if(k==='ash'){G.forget=1;bjudge('재 흩뿌리기','miss');blog('푸른 재를 뿌렸다. 적의 눈빛이 잠깐 흐려진다.')}
+  if(k==='shadow'){G.shadow=1;bjudge('그림자 밟기','dodge');blog('발소리를 지운다. 다음 공격은 그림자를 밟듯 비켜 간다.')}
+  if(k==='ledger'){if(G.next){if(!(G.nb&&G.nbk===G.next))bvary(G.next);G.nb=G.nb.map(b=>({t:b.t,a:b.a}));G.nbk=G.next}bjudge('장부 읽기','parry');blog('어깨와 발끝을 읽는다. '+(G.next?MV[G.next].n+' — 박자 '+G.nb.length+'. 숨긴 수가 없다.':'읽을 것이 없다.'))}
+  if(k==='deflect'){G.defl=1;bjudge('흘려 내기','parry');blog('칼을 비스듬히 세운다. 무거운 것도 흘려 낼 수 있다.')}
+  if(k==='hold'){G.hold=1;bjudge('버티는 발','dodge');blog('발을 넓게 벌리고 무게를 낮춘다. 맞아도 쓰러지지 않는다.')}
+  if(k==='flow'){const h=Math.min(5+2*st[2],G.mhp-G.hp);G.hp+=h;G.flow=1;bfloat('#bphp','+'+h,'heal');bjudge('물길 걸음','dodge');blog('물길처럼 몸을 흘린다. 체력 '+h+' 회복. 다음 첫 박은 흘려보낸다.')}
+  if(k==='pierce'){let d=Math.round(dAtk(st)*1.4);if(G.open){d=Math.round(d*1.5);G.open=false}G.fx.push({k:'slash',t:now()});SND.slash();dmgFoe(d,2);bjudge('틈 찌르기','parry');blog('칼끝이 틈을 찾았다. '+d+' 피해. 실드가 갈라진다.')}
   bbars();afterAct();
 }
 /* v109 (사용자): 주문 음절마다 금빛 구간 자리가 다르다. 0.35~0.85 사이에서 앞 음절과 0.15 넘게 떨어진 곳 */
@@ -4116,6 +4130,7 @@ function enemyTurn(){
   if(mashTry(m))return;
   const base=now()+650+Math.max(...bs.map(b=>b.a-b.t));
   G.beats=bs.map(b=>({T:base+b.t,a:b.a,f:b.f,z:b.z,o:b.o,res:null,warned:false}));
+  if(G.flow&&G.beats.length){G.flow=0;const fb=G.beats[0],g=G;setTimeout(()=>{if(G===g&&G.on&&G.st==='enemy'&&!fb.res){resolveBeat(fb,'dodge',0);blog('물길 걸음 — 첫 박을 흘려보냈다.')}},Math.max(0,fb.T-now()-CFG.lat))}
   G.res={dodge:0,parry:0,hit:0,graze:0};G.lock=0;brender();
 }
 /* 붙잡기(v114, 사용자: 게이지를 채울 때까지 연타하는 패턴): 몇몇 적이 박자 대신 붙잡는다. 시간 안에 게이지를 채우면 뿌리치고(기력 +1 · 조금 받아침) 못 채우면 크게 맞는다.
@@ -4126,7 +4141,7 @@ function mashTry(m){const F=bfoe();if(G.kind!=='fight'||!FGRAB[G.foe]||m.sig||G.
   if(Math.random()>(F.boss?(G.ph===2?.3:.2):.24))return false;
   G.mashCd=2;if(phSeen('grab')){mashStart();return true}phint('grab',mashStart);return true}
 function mashStart(){if(!G.on)return;const D=MASHD[CFG.diff]||MASHD[1],g=FGRAB[G.foe];G.st='mash';G.beats=[];
-  G.mash={t0:now()+450,dur:D.d,n:D.n,v:0,last:now(),m:G.cur,nm:g[0]};
+  G.mash={t0:now()+450,dur:D.d,n:D.n,v:G.hold?.5:0,last:now(),m:G.cur,nm:g[0]};
   $('#bmashn').textContent=g[0]+' — '+g[1];$('#bmash').classList.remove('ok');SND.warn();bjudge(g[0],'hit');blog(bfoe().n+' — '+g[1]+'.');brender()}
 /* 새 패턴 첫 만남 안내(v117): 처음 나올 때 한 번 싸움을 멈추고 모르텐의 말로 알려 준다(S.ph). 테스트 모드는 window.__phint가 있을 때만 */
 const PHINT={grab:['붙잡기','붙잡히면 박자는 없다. 있는 힘을 다해 뿌리쳐라. 손을 쉬면 다시 조여 온다.','게이지가 다 찰 때까지 <kbd>Space</kbd> · <kbd>J</kbd>를 연타하거나 화면을 두드린다. 시간 안에 채우면 뿌리치고 기력이 1 오른다. 누른 채로 두면 세지 않는다.'],
@@ -4146,7 +4161,7 @@ function mashTick(t){const M=G.mash;if(!M||M.done)return;const dt=t-M.last;M.las
 function mashEnd(ok){const M=G.mash;if(!M||M.done)return;M.done=1;const m=MV[M.m],dm=DF().dm*(G.guard?.5:1)*foeDmM();
   if(ok){$('#bmash').classList.add('ok');G.S.parry++;G.fp=Math.min(5,G.fp+1);G.fx.push({k:'parry',t:now(),r:Math.random()});SND.parry();bjudge('뿌리쳤다','parry');dmgFoe(Math.round(dCounter(SV(),0)*.6));blog(M.nm+' — 뿌리쳤다. 기력 +1.')}
   else{G.S.hit++;G.fx.push({k:'hit',t:now()});SND.hit();bshake();const d=Math.round(m.dmg*dm*2.2);bjudge('조여 온다','hit');hurt(d);blog(M.nm+' — 뿌리치지 못했다. '+d+' 피해.')}
-  bbars();G.stance=0;G.wide=0;const g=G;
+  bbars();G.stance=0;G.wide=0;G.shadow=0;G.defl=0;G.hold=0;const g=G;
   setTimeout(()=>{if(G!==g||!G.on)return;G.mash=null;G.st='wait';G.next=bpick();brender();if(!checkEnd())maybePhase(()=>pkNext(playerTurn))},650)}
 function hurt(d){if(bsafe())return;if(G.wall){G.wall=0;blog('이브레가 대신 맞는다. 꿈쩍도 하지 않는다.');return}if(G.ward){G.ward=0;d=Math.max(1,Math.round(d/2));blog((G.wardT||'정전기 막이')+' 충격을 반으로 줄였다.');G.wardT=null}
   if(S.race==='p'&&!G.scale){G.scale=1;d=Math.max(1,Math.round(d/2));blog('비늘이 첫 공격을 받아 냈다. 피해가 절반으로 줄었다.')}
@@ -4157,10 +4172,10 @@ function hurt(d){if(bsafe())return;if(G.wall){G.wall=0;blog('이브레가 대신
   const half=G.hp>G.mhp/2;G.hp-=d;bfloat('#bphp','-'+d,'hurt');
   if(S.race==='b'&&half&&G.hp>0&&G.hp<=G.mhp/2&&!G.oathB){G.oathB=1;G.fp=Math.min(5,G.fp+2);blog('씨족의 맹세가 떠오른다. 기력 +2.')}}
 function resolveBeat(b,kind,ofs,note){
-  b.res=kind;const m=MV[G.cur],t=now(),dm=DF().dm*(G.guard?.5:1)*(G.kind==='fight'?foeDmM():1);
+  b.res=kind;const m=MV[G.cur],t=now(),dm=DF().dm*(G.guard?.5:1)*(G.hold?.5:1)*(G.kind==='fight'?foeDmM():1);
   if(ofs!=null)G.S.ofs.push(ofs);
-  if(kind==='dodge'){G.S.dodge++;G.res.dodge++;G.fx.push({k:'dodge',t});SND.dodge();bjudge('회피','dodge',ofs)}
-  if(kind==='parry'){G.S.parry++;G.res.parry++;G.fx.push({k:'parry',t,r:Math.random()});SND.parry();bjudge('받아침','parry',ofs);G.fp=Math.min(5,G.fp+1);if(G.kind!=='tut')dmgFoe(dCounter(SV(),G.stance));bbars()}
+  if(kind==='dodge'){G.S.dodge++;G.res.dodge++;G.fx.push({k:'dodge',t});SND.dodge();bjudge('회피','dodge',ofs);if(G.shadow&&G.kind!=='tut'){const d=2+SV()[3];dmgFoe(d);blog('그림자 밟기 — 비켜 가며 '+d+' 되벤다.')}}
+  if(kind==='parry'){G.S.parry++;G.res.parry++;G.fx.push({k:'parry',t,r:Math.random()});SND.parry();bjudge('받아침','parry',ofs);G.fp=Math.min(5,G.fp+1);if(G.kind!=='tut')dmgFoe(Math.round(dCounter(SV(),G.stance)*(G.defl?1.5:1)));bbars()}
   if(kind==='graze'){G.S.graze++;G.res.graze++;G.fx.push({k:'dodge',t},{k:'hit',t});SND.dodge();bjudge('스침','miss',ofs);hurt(Math.max(1,Math.round(m.dmg*dm*.5)));bbars()}
   if(kind==='hit'){G.S.hit++;G.res.hit++;G.fx.push({k:'hit',t});SND.hit();bshake();bjudge(note||'맞음','hit',ofs);hurt(Math.round(m.dmg*dm));bbars()}
   if(G.kind==='tut'){const g=TS[G.tut].goal;if((g==='dodge'&&kind==='dodge')||(g==='parry'&&kind==='parry'))G.tg++;btele()}
@@ -4169,7 +4184,7 @@ function resolveBeat(b,kind,ofs,note){
 function finishEnemy(){
   if(!G.on||G.st!=='enemy')return;
   const n=G.beats.length,m=MV[G.cur],r=G.res,full=r.parry===n;
-  G.beats=[];G.st='wait';G.stance=0;G.wide=0;
+  G.beats=[];G.st='wait';G.stance=0;G.wide=0;G.shadow=0;G.defl=0;G.hold=0;
   if(G.kind==='tut'){
     if(TS[G.tut].goal==='clean'){if(!r.hit&&!r.graze)G.tg++;else blog('모르텐 — “다시. 진한 고리만.”')}
     brender();if(!tutCheck()){G.next=bpick();brender();setTimeout(()=>{if(G.on&&G.st==='wait')enemyTurn()},900)}return;
@@ -4195,9 +4210,9 @@ function press(kind,ts){
   if(ts<G.lock)return;
   const t=ts+CFG.lat,w0=BW();let best=null,bo=1e9;
   for(const b of G.beats)if(!b.res){const o=t-b.T;if(Math.abs(o)<Math.abs(bo)){bo=o;best=b}}
-  const ab=Math.abs(bo),fk=fkW(best),w={d:w0.d*fk,p:w0.p*fk*(best&&best.o==='t'?1.25:1),g:w0.g*fk};
+  const ab=Math.abs(bo),fk=fkW(best),w={d:w0.d*fk*(G.shadow?1.4:1),p:w0.p*fk*(best&&best.o==='t'?1.25:1),g:w0.g*fk*(G.shadow?1.4:1)};
   if(best&&best.o==='t'&&kind==='dodge'&&(ab<=w.d||(bo<0&&ab<=w.g)))return resolveBeat(best,'hit',bo,'피할 수 없다');
-  if(best&&best.o==='h'&&kind==='parry'&&ab<=w.d)return resolveBeat(best,'hit',bo,'받아칠 수 없다');
+  if(best&&best.o==='h'&&kind==='parry'&&ab<=w.d&&!G.defl)return resolveBeat(best,'hit',bo,'받아칠 수 없다');
   if(kind==='dodge'){if(best&&ab<=w.d)return resolveBeat(best,'dodge',bo);if(best&&bo<0&&ab<=w.g)return resolveBeat(best,'graze',bo)}
   else if(best&&ab<=w.d)return ab<=w.p?resolveBeat(best,'parry',bo):resolveBeat(best,'hit',bo,'빗나간 받아침');
   G.lock=ts+250;G.S.whiff++;SND.whiff();bjudge('헛손','miss',best?bo:null);
@@ -5491,6 +5506,18 @@ Object.assign(SCENE,{
  rx_s2:()=>{const ok=(S.rtU||0)>=1||S.rtSong==='spare';ev('울릭의 선택','<p>천막촌 끝. 울릭이 맹세 끈을 손에 쥐고 있다.</p>'+(ok?'<p>울릭 — “불 속 목소리가 목자와 손을 잡았다. 우리에게는 목자를 이단이라 했으면서.”</p><p>울릭 — “이번엔 내 눈으로 고르겠다. 그대 쪽이다.”</p><p class="m">울릭이 회색이 된 끈을 대검에 다시 묶는다. 반듯하게.</p>':'<p>울릭 — “나는 불을 따른다. 그대가 불과 싸우겠다면 나는 맨발들을 데리고 물러나겠다. 막지는 않는다. 돕지도 않는다.”</p>'),[['고개를 끄덕인다',rtPick('울릭의 선택',ok?'<p class="m">울릭이 대검을 등에 멘다. 계단 아래까지 함께 가겠다고 한다.</p>':'<p class="m">울릭이 천막 안으로 들어간다. 천막 앞의 가스등 수를 세는 소리가 멈추지 않는다.</p>',()=>{S.rtS2=1;S.rtUj=ok?1:0;jr(ok?'울릭이 내 쪽에 서기로 했다.':'울릭은 불을 따르겠다고 했다. 막지도 돕지도 않겠다고.')})]])}
 });
 Object.assign(CMD,{rtx:()=>{if(!S.act)SCENE.rtx()}});
+/* 동료에게 배우는 기술(v118): 동료 퀘스트를 끝낸 뒤 저택에서. 장면 하나, 호감 +2, 기술 점수는 쓰지 않는다 */
+const SKT={kirien:'shadow',oswin:'ledger',barg:'deflect',ibre:'hold',eno:'flow',kasimir:'pierce'};
+const sktDue=id=>!!(SKT[id]&&S[QEND[id]]&&!(S.sk||[]).includes(SKT[id])&&S.comps.includes(id));
+const SKTL={
+ kirien:['*키리엔이 마당 한가운데 서서 신발을 벗는다.','엄마한테 배운 거야. 등불 든 사람 뒤를 밟을 땐 그림자를 밟으래. 그림자는 소리를 안 내거든.','*키리엔이 내 그림자 위로 한 발 디딘다. 발소리가 나지 않는다.','칼이 오면 비켜. 비키면서 한 번 그어. 도망치는 게 아니라 지나가는 거야.','…이건 아무한테도 안 가르쳐 줬어. 너니까.'],
+ oswin:['*오스윈이 장부를 펼쳐 탁자에 놓는다. 숫자 대신 사람의 어깨와 발끝이 그려져 있다.','학술원에서 서른 해 동안 사람을 적었습니다. 사람은 칼을 들기 전에 어깨부터 말합니다.','*오스윈이 그림 하나를 손가락으로 짚는다. 무게가 앞발에 실린 자세다.','이 어깨는 속입니다. 이 발끝은 진짜고요. 읽어 내면 숨긴 박자가 없습니다.','장부는 불에 타도 읽는 법은 타지 않습니다. 가져가십시오.'],
+ barg:['*바르그가 다시 벼린 대검을 비스듬히 세운다.','무거운 건 받는 게 아니다. 흘리는 거다.','*바르그가 내 칼등에 제 칼을 얹고 천천히 미끄러뜨린다. 쇠가 쇠를 타고 비켜 간다.','칼날을 세우지 마라. 눕혀라. 상대 무게가 네 칼을 타고 땅으로 가게.','…그 사람도 이렇게 가르쳤다. 이번엔 내가 가르친다.'],
+ ibre:['*이브레가 마당 흙 위에 발을 넓게 벌리고 선다.','결투장에서는 쓰러지면 끝입니다. 맞는 건 괜찮습니다. 쓰러지지만 않으면 됩니다.','*이브레가 내 발목을 툭 차서 자세를 고쳐 준다. 비늘 낀 손이 내 무릎을 누른다.','무게를 낮추십시오. 잡히면 버티십시오. 버티는 동안 사람은 뭔가를 생각할 시간이 생깁니다.','동생에게 가르쳐 주고 싶었던 겁니다. 당신이 먼저 배우십시오.'],
+ eno:['*에노가 우물가에 물 한 바가지를 붓는다. 물이 돌 사이로 갈라져 흐른다.','물은 부딪히지 않아요. 갈라져서 지나가요.','*에노가 내 손을 잡아 물줄기 사이에 넣는다. 차가운 것이 손가락 사이로 비켜 간다.','몸도 그렇게 하면 돼요. 첫 번째 거는 흘려보내요. 그다음은 당신이 해요.','할머니가 그러는데 숨도 물처럼 쉬래요. 그럼 덜 아프대요.'],
+ kasimir:['*카시미르가 장갑을 벗고 가는 칼을 뽑는다.','검술 선생은 없었습니다. 도련님이 배우는 걸 문틈으로 훔쳐보았지요.','*카시미르가 칼끝으로 공중의 한 점을 짚는다. 흔들림이 없다.','갑옷에도 사람에게도 틈이 있습니다. 숨을 들이쉴 때 틈이 벌어집니다. 그때 찌르십시오.','안셀이 배운 유일한 것입니다. 그대에게 드리지요.']};
+Object.keys(SKT).forEach(id=>{CMD['skt_'+id]=()=>{if(!sktDue(id))return;const k=SKT[id];
+  ev(`${cn(id)} — ${SKL[k].n}`,tln(id,SKTL[id]),[['배운다',()=>{S.sk.push(k);aff(id,2);jr(`${cn(id)}에게 「${SKL[k].n}」을(를) 배웠다. ${SKL[k].d}`);save();render();ev(SKL[k].n,`<p class="m">「${SKL[k].n}」을(를) 배웠다. 기력 ${'◆'.repeat(SKL[k].c)}. ${SKL[k].d}</p>`,[['고개를 끄덕인다',null]],1)}]])}});
 /* 갈래의 메아리(v112): 동료 퀘스트에서 고른 갈래가 3막부터 한 번씩 돌아온다. 그 동료가 함께 걸으면 한 줄과 호감이 더 붙는다 */
 const ECHB={kirien:'kqB',oswin:'oqB',barg:'bqB',ibre:'iqB',eno:'nqB',kasimir:'zqB'};
 const ECHO={
