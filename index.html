@@ -416,7 +416,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v119';
+const K='kalsel2',VER='v120';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -4804,14 +4804,15 @@ const EPX=k=>{const L=[],r=S.route,mom=S.shMt==='give';let id;
   if(r==='ext'&&S.r4mp)L.push('투구를 벗었던 헌병은 통금 밤마다 촛불 켠 집 문을 두드린다. 연행하지 않고 장작을 놓고 간다.');
   return L};
 function endShow(k,lead){const E=ENDS[k],g=E.g?1:0;S.end=k;jr(`엔딩 「${E.n}」.`);log(`엔딩 「${E.n}」에 닿았다.`);save();
-  const cs=S.comps.filter(c=>!(S.left||{})[c]&&EPI[c]);
-  const rom=S.rom&&EPIR[S.rom]&&cs.includes(S.rom)?`<p>${EPIR[S.rom][g]}</p>`:'';
-  const pit=S.pit?`<p class="m">${g?'피트는 저택 부엌에 숟가락을 하나 더 놓는다. 아무도 쓰지 않는 숟가락이다. 치우라고 하면 운다.':'피트는 저택 부엌을 제 땅으로 삼았다. 아이들이 늘어날 때마다 숟가락을 하나씩 더 산다.'}</p>`:'';
-  const sum=()=>ev(`엔딩 — 「${E.n}」`,(lead||'')+rom+cs.filter(c=>c!==S.rom).map(c=>`<p class="m">${EPI[c][g]}</p>`).join('')+EPX(k).map(x=>`<p class="m">${x}</p>`).join('')+pit+`<p class="m">— 「${E.n}」 —</p>`,[['이야기를 덮는다',null]],1);
+  const cs=S.comps.filter(c=>!(S.left||{})[c]&&EPI[c]),BE=k==='retG',epi=c=>BE?berenEpi(c):EPI[c][g];
+  const rom=S.rom&&EPIR[S.rom]&&cs.includes(S.rom)&&!(BE&&S.rom==='barg')?`<p>${BE?BEREPR:EPIR[S.rom][g]}</p>`:'';
+  const pit=S.pit?`<p class="m">${BE?'피트는 저택 부엌에서 숟가락 하나를 치웠다. 그리고 다시 꺼내 놓았다. 베렌은 그 아이의 이름을 묻지 않았다.':g?'피트는 저택 부엌에 숟가락을 하나 더 놓는다. 아무도 쓰지 않는 숟가락이다. 치우라고 하면 운다.':'피트는 저택 부엌을 제 땅으로 삼았다. 아이들이 늘어날 때마다 숟가락을 하나씩 더 산다.'}</p>`:'';
+  const sum=()=>ev(`엔딩 — 「${E.n}」`,(lead||'')+rom+cs.filter(c=>c!==S.rom||(BE&&c==='barg')).map(c=>`<p class="m">${epi(c)}</p>`).join('')+(BE?`<p class="m">${BEREND}</p>`:'')+EPX(k).map(x=>`<p class="m">${x}</p>`).join('')+pit+`<p class="m">— 「${E.n}」 —</p>`,[['이야기를 덮는다',null]],1);
   /* 엔딩 연출(사용자: 1편처럼): 검은 화면에 장면 → 그 뒤 → 엔딩 이름. 다 보고 나면 기록용 요약 창 */
   const txt=h=>(h||'').match(/<p[^>]*>[\s\S]*?<\/p>/g)||[],strip=x=>x.replace(/<p[^>]*>|<\/p>/g,'').replace(/<span class="m">|<\/span>/g,'');
   const L=txt(lead).map(strip),sl=[];for(let i=0;i<L.length;i+=3)sl.push({h:i?'':E.n,L:L.slice(i,i+3)});
-  const ep=[rom,...cs.filter(c=>c!==S.rom).map(c=>`<p>${EPI[c][g]}</p>`),...EPX(k).map(x=>`<p>${x}</p>`),pit].map(x=>strip((txt(x)[0])||'')).filter(Boolean);
+  if(BE)berenApply();
+  const ep=[rom,...cs.filter(c=>c!==S.rom||(BE&&c==='barg')).map(c=>`<p>${epi(c)}</p>`),...(BE?[`<p>${BEREND}</p>`]:[]),...EPX(k).map(x=>`<p>${x}</p>`),pit].map(x=>strip((txt(x)[0])||'')).filter(Boolean);
   for(let i=0;i<ep.length;i+=3)sl.push({h:i?'':'그 뒤로',L:ep.slice(i,i+3)});
   sl.push({h:'',L:[E.n,'<span class="esub">엔딩</span>'],c:'fin'});
   cine(sl,sum,'이야기를 덮는다')}
@@ -5126,6 +5127,25 @@ Object.assign(CMD,{});
 /* ===== 돌아오는 이의 길 (v067) — S.rt 1 빈 이마(지하 예배실, 기억을 태운다 + 학술원 수거인) → 2 천막촌의 노래(막아서는 바르그 또는 정화자) → 3 불 앞의 거울(두 번째 갈림 S.rtc give/stand) → 엔딩 「베렌」/「지금의 이름」
    기억을 태울수록(S.rburn) 싸움에서 주는 피해가 10%씩 늘고 그 동료와 나눈 밤 하나가 하얗게 빈다(호감 −6). 오스윈과 바르그(맹세를 베렌에게 묶지 않았다면)는 호감 70 미만이면 함께 나서지 않는다 ===== */
 Object.assign(ENDS,{retG:{n:'베렌',g:1},retS:{n:'지금의 이름',g:0}});
+/* 엔딩 「베렌」 뒤(v120, 사용자): 몸을 넘긴 나는 옛 베렌이다. 지금의 생을 함께한 동료들은 알아보지 못하고 떠난다(바르그만 남는다 · 북쪽으로 보낸 바르그는 없다). 대신 능력치가 크게 오르고 모든 기술과 주문이 열린다. 후일담은 동료를 잊은 베렌 쪽에서 */
+const BEREPI={
+ kirien:'여우 귀를 한 점등꾼이 저택 대문 앞에 세 번 왔다. 베렌은 세 번 다 처음 보는 얼굴이라고 생각했다. 네 번째 밤에는 놋등 하나만 문고리에 걸려 있었다. 베렌은 그 등을 켜 두었다. 왜인지는 몰랐다.',
+ oswin:'장부를 든 학자가 책 한 권을 두고 갔다. 표지에 「공동 저자 — 베렌」이라고 적혀 있었다. 베렌은 끝까지 읽었고 아는 이름이 하나도 없었다. 마지막 장에는 빈칸이 하나 남아 있었다.',
+ ibre:'비늘에 색이 없는 파볼릭 하나가 찾아와 이름을 불렀다. 베렌이 대답하지 않자 그는 고개를 숙이고 돌아갔다. 그 뒤로 결투장 장부 맨 위 칸 하나가 늘 비어 있다.',
+ eno:'저택 지하 물길이 사흘 동안 거꾸로 흘렀다. 물속에서 여러 목소리가 같은 이름을 불렀다. 베렌은 그 이름에 대답하지 않았다. 나흘째 아침 물은 원래대로 흘렀다.',
+ kasimir:'늙지 않는 신사가 촛대를 들고 문 앞에 섰다. 베렌의 불 앞에서 촛불이 처음으로 반대쪽으로 기울었다. 신사는 「오랜만입니다」라고만 하고 모자를 고쳐 썼다. 베렌은 그 말이 누구에게 하는 말인지 몰랐다.',
+ barg:'바르그만 남았다. 베렌은 그 늑대 기사를 알아보았다. 이십 년 전 끈을 묶어 준 그 얼굴이다. 그 사이의 일은 하나도 몰랐다. 바르그는 묻지 않았다. 등 뒤에 서는 자리만 다시 지켰다.'};
+const BERNORTH='북쪽에서 소식이 하나 왔다. 잿빛 송곳니의 맹세기사가 끈 없이 겨울을 넘겼다고 한다. 베렌은 그 이름을 오래 들여다보았다.';
+const BEREPR='마음을 나눴던 사람이 마지막으로 찾아와 손을 잡았다. 베렌은 그 손이 따뜻하다는 것만 알았다. 그 사람은 울지 않았다. 대신 베렌이 모르는 이름을 한 번 불렀다. 지난 생의 이름이었다.';
+const BEREND='베렌은 마지막 생의 얼굴을 기억하지 못한다. 그 얼굴이 아끼던 사람들도. 불은 이제 그의 손끝에서 흔들리지 않는다.';
+const bergStay=()=>S.comps.includes('barg')&&!(S.left||{}).barg&&S.bqe!=='free';
+const berenEpi=c=>c==='barg'?(bergStay()?BEREPI.barg:BERNORTH):(BEREPI[c]||EPI[c][1]);
+function berenApply(){if(S.beren)return;S.beren=1;S.left=S.left||{};S.recon=S.recon||{};
+  S.comps.forEach(c=>{if(c==='barg'&&bergStay())return;S.left[c]=1;S.recon[c]=1});
+  S.party=bergStay()?'barg':null;
+  S.st=S.st.map(v=>v+4);S.tk=S.tk||{};S.tkF=S.tkF||{};Object.keys(TKN).forEach(id=>{if(tkOwn(id))return;S.tkF[id]=1;if(SKL[id])S.sk.push(id);else S.tk[id]=1});
+  S.mg=S.mg||1;S.spl=Object.keys(SPL);S.mhp=calcMhp(S.st,S.lv);S.hp=S.mhp;
+  jr('옛 베렌으로 깨어났다. 능력치가 모두 4씩 오르고 기술 나무와 주문이 모두 열렸다. 지금의 생을 함께한 동료들은 '+(bergStay()?'바르그만 남고 ':'')+'모두 떠났다.');save()}
 const retRef=id=>S.route==='ret'&&!S.end&&(id==='oswin'||(id==='barg'&&S.bqe!=='bound'))&&S.rom!==id&&((S.aff||{})[id]||0)<70;
 const RTREF={oswin:['기억을 덜어 내는 길에 기록하는 사람은 필요 없겠지요. 저는 서재에 있겠습니다. 당신이 무엇을 잊는지 적어 두려고요.'],barg:['…그 불이 베렌이라고 했다. 내가 따라가면 누구 곁에 서는 건지 모르겠다. 오늘은 혼자 가라.']};
 const rburnN=()=>(S.rburn||[]).length;
