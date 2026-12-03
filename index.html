@@ -348,7 +348,8 @@ body.memb #ov .pcard{filter:grayscale(.55) brightness(.95) contrast(1.05)}
 .shake{animation:sk .32s}
 @keyframes sk{0%,100%{transform:none}20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
 #bqte{text-align:center}
-#bmash{text-align:center}#bmash .mh{font-size:14px;color:var(--t);letter-spacing:.04em}#bmf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--kw);opacity:.8}#bmt{position:absolute;right:0;top:-4px;height:3px;background:var(--bad);width:100%}#bmash.ok #bmf{background:var(--t)}
+#bmash{text-align:center}
+.tk{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:3px 6px;align-items:center;margin:8px 0}.tk .tkh{display:block;text-align:center;line-height:1.25;padding-bottom:4px;font-size:12px;min-width:0}.tk .tkh b{display:block;color:var(--t);font-size:12.5px;font-weight:700;word-break:keep-all}.tk .tkh span{display:block;color:var(--m);font-size:11px;word-break:keep-all}@media(max-width:600px){.tk .tkh span{display:none}.tk{grid-template-columns:28px repeat(5,minmax(0,1fr));gap:3px 4px}.tkn{font-size:11px;padding:5px 1px}}.tkr{font-size:11px;color:var(--m)}.tkl{height:10px;width:1.5px;margin:0 auto;background:var(--b)}.tkl.on{background:var(--t)}.tkn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:1px solid var(--b);background:transparent;color:var(--t);font:inherit;font-size:11.5px;line-height:1.25;cursor:pointer;border-radius:2px;min-height:52px;justify-content:center}.tkn i{font-style:normal;font-size:12px;color:var(--m)}.tkn.own{border-color:var(--t);background:color-mix(in srgb,var(--t) 12%,transparent)}.tkn.own i{color:var(--t)}.tkn.can{border-style:dashed;border-color:var(--t)}.tkn.lock{opacity:.45}.tkn.sel{outline:1.5px solid var(--t);outline-offset:1px}.tkd{border-top:1px solid var(--b);padding-top:8px;margin-top:4px}.tkd .acts{margin-top:6px}#bmash .mh{font-size:14px;color:var(--t);letter-spacing:.04em}#bmf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--kw);opacity:.8}#bmt{position:absolute;right:0;top:-4px;height:3px;background:var(--bad);width:100%}#bmash.ok #bmf{background:var(--t)}
 .track{position:relative;height:14px;background:var(--gauge);border:1px solid var(--b);margin:4px 8px}
 #bqz{position:absolute;top:-1px;bottom:-1px;background:var(--al);border-left:1px solid var(--kw);border-right:1px solid var(--kw)}
 #bqm{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:var(--t)}
@@ -415,7 +416,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v118';
+const K='kalsel2',VER='v119';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -480,7 +481,7 @@ const baseStats=(r,t,o)=>RACE[r].s.map((v,i)=>v+RACE[r].t[t][2][i]+ORIGIN[o][2][
 // 받침에 따라 조사 고르기: @name:은/는@
 const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+(c>=44032&&c<=55203&&(c-44032)%28?a:b)};
 const tx=t=>t.replace(/@name:(.)\/(.)@/g,(m,a,b)=>josa(S.name,a,b)).replace(/@name@/g,S.name);
-const calcMhp=(st,lv)=>70+st[0]*4+st[2]*2+((lv||1)-1)*6+(typeof mhpB==='function'?mhpB():0);
+const calcMhp=(st,lv)=>70+st[0]*4+st[2]*2+((lv||1)-1)*6+(typeof mhpB==='function'?mhpB():0)+(typeof tkOwn==='function'&&tkOwn('p_skin')?10:0);
 // 능력치가 전투에서 하는 일
 const SNE=['칼을 휘두르는 팔과 쓰러지지 않는 몸','몸 안 어딘가에 고여 있는 무엇','박자를 읽는 눈과 흔들리지 않는 숨','빈틈을 찌르는 손끝과 상처를 감는 손'];
 // 기술: c=기력, st=기대는 능력치, item=필요한 물건
@@ -489,7 +490,7 @@ const SKL={
  hamstring:{n:'발목 긋기',c:1,st:3,d:'손재주만큼 베고, 적의 다음 공격을 느리게 만든다.'},
  mend:{n:'숨 고르기',c:2,st:2,d:'정신을 가다듬어 체력을 되찾는다.'},
  ash:{n:'재 흩뿌리기',c:1,st:2,item:'ash',d:'푸른 재 한 줌을 뿌린다. 적이 다음 공격의 첫 박자를 잊는다.'},
- /* 동료에게 배우는 기술(v118): 그 동료의 퀘스트를 끝내면 저택에서 「가르쳐 줄 게 있다 ✦」. 기술 점수를 쓰지 않는다 */
+ /* v118에 더한 기술 여섯. v119부터 기술 나무의 4단계 */
  shadow:{n:'그림자 밟기',c:1,st:3,co:'kirien',d:'다음 적의 차례 동안 회피 판정이 1.4배가 되고 회피할 때마다 손재주만큼 되벤다.'},
  ledger:{n:'장부 읽기',c:1,st:2,co:'oswin',d:'적의 다음 동작을 읽어 낸다. 그 동작의 속임 · 꺼지는 박 · ▼ · ✕가 모두 보통 박이 된다.'},
  deflect:{n:'흘려 내기',c:2,st:0,co:'barg',d:'다음 적의 차례 동안 ▼ 박도 받아칠 수 있고 되받아치는 피해가 1.5배가 된다.'},
@@ -498,6 +499,37 @@ const SKL={
  pierce:{n:'틈 찌르기',c:2,st:3,co:'kasimir',d:'칼끝으로 틈을 찾아 바로 찌른다. 공격의 1.4배 피해에 실드를 둘 깎는다.'}
 };
 const skPool=()=>Object.keys(SKL).filter(k=>!SKL[k].co);
+/* 기술 나무(v119, 사용자: 1편처럼 스킬트리): 갈래 다섯 × 네 단계. 지닌 재주(●)와 기술(◆)이 번갈아 온다. 레벨이 오를 때마다 점수 하나(레벨 2~12, 모두 11). 단계마다 필요한 레벨 TKR. 갈래 안에서는 위에서부터 차례로. 출신의 첫 기술은 거저(OSK, S.tkF) */
+const TREE2=[
+ ['칼의 길','먼저 벤다',[['p_wrist','단단한 손목','일반 공격 피해 +2.'],['hamstring'],['p_heavy','무거운 손','강타 피해 +15%.'],['pierce']]],
+ ['받아침의 길','맞받아 되갚는다',[['p_peye','맞받는 눈','받아치기 판정 +8%.'],['stance'],['p_repay','되갚기','되받아치는 피해 +3.'],['deflect']]],
+ ['그림자의 길','비켜 간다',[['p_light','가벼운 발','회피 판정 +8%.'],['ash'],['p_slip','빠져나가기','붙잡기 연타가 두 번 덜 들고 0.3초 더 버틴다.'],['shadow']]],
+ ['버팀의 길','쓰러지지 않는다',[['p_skin','두꺼운 살갗','최대 체력 +10.'],['mend'],['p_wrap','감는 손','붕대로 되찾는 체력 +25%.'],['hold']]],
+ ['읽기의 길','숨긴 수를 읽는다',[['p_count','박자 세기','속임 박 판정 +15%.'],['ledger'],['p_dark','어둠 세기','꺼지는 고리가 다가온 거리의 10%만큼 늦게 사라진다.'],['flow']]]];
+const TKR=[2,4,7,10];
+const TKN={};TREE2.forEach(([bn,bd,ns],bi)=>ns.forEach((x,r)=>{TKN[x[0]]={b:bi,r,x}}));
+const tkOwn=id=>!!S&&(SKL[id]?(S.sk||[]).includes(id):!!(S.tk||{})[id]);
+const tkF=id=>!!S&&(!!(S.tkF||{})[id]||OSK[S.og]===id);
+const tkSpent=()=>Object.keys(TKN).filter(id=>tkOwn(id)&&!tkF(id)).length;
+const tkPts=()=>!S?0:Math.max(0,(S.lv||1)-1-tkSpent());
+const tkPrev=id=>{const N=TKN[id];return N.r===0||tkOwn(TREE2[N.b][2][N.r-1][0])};
+const tkCan=id=>{const N=TKN[id];return !!N&&!tkOwn(id)&&(S.lv||1)>=TKR[N.r]&&tkPrev(id)&&tkPts()>0};
+const tkAny=()=>Object.keys(TKN).some(tkCan);
+const tkNm=id=>SKL[id]?SKL[id].n:TKN[id].x[1];
+const tkDs=id=>SKL[id]?SKL[id].d:TKN[id].x[2];
+let TKSEL=null;
+function tkLearn(id){if(!tkCan(id))return;if(SKL[id])S.sk.push(id);else{S.tk=S.tk||{};S.tk[id]=1;if(id==='p_skin'){const m0=S.mhp;S.mhp=calcMhp(S.st,S.lv);S.hp=Math.min(S.mhp,S.hp+(S.mhp-m0))}}log('기술 나무 — '+tkNm(id));save();render()}
+function tkMig(){if(S.tkv)return;S.tk=S.tk||{};S.tkF=S.tkF||{};
+  (S.sk||[]).slice().forEach(k=>{const N=TKN[k];if(!N)return;for(let r=N.r-1;r>=0;r--){const pid=TREE2[N.b][2][r][0];if(tkOwn(pid))continue;S.tkF[pid]=1;if(SKL[pid])S.sk.push(pid);else S.tk[pid]=1}});
+  S.skp=0;S.tkv=1}
+function tkCard(){const n=tkPts(),Bs=TREE2;let h=`<div class="tk"><span></span>${Bs.map(b=>`<div class="tkh"><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}`;
+  for(let r=0;r<4;r++){if(r)h+='<span></span>'+Bs.map(b=>`<div class="tkl${tkOwn(b[2][r-1][0])?' on':''}"></div>`).join('');
+    h+=`<span class="tkr">Lv.${TKR[r]}</span>`+Bs.map(b=>{const id=b[2][r][0],o=tkOwn(id),c=tkCan(id),T=!!SKL[id];return `<button class="tkn ${o?'own':c?'can':'lock'}${TKSEL===id?' sel':''}${T?' t':''}" data-c="tksel" data-a="${id}"><i>${T?'◆':'●'}</i><span>${tkNm(id)}</span></button>`}).join('')}
+  h+='</div>';const id=TKSEL&&TKN[TKSEL]?TKSEL:null;let d='';
+  if(id){const N=TKN[id],T=!!SKL[id],o=tkOwn(id),c=tkCan(id),why=o?(tkF(id)?'처음부터 몸에 익은 것':'익혔다'):(S.lv||1)<TKR[N.r]?'레벨 '+TKR[N.r]+' 필요':!tkPrev(id)?'위 단계를 먼저 익힌다':!n?'점수가 없다':'익힐 수 있다';
+    d=`<div class="tkd"><b>${tkNm(id)}</b> <span class="m">${T?'기술 · 기력 '+'◆'.repeat(SKL[id].c)+(SKL[id].item?' · '+IT[SKL[id].item][0]+' 1':'')+' · '+SN[SKL[id].st]:'지닌 재주'} · ${TREE2[N.b][0]} ${N.r+1}단계</span><div>${tkDs(id)}</div><div class="m">${why}</div>${c?'<div class="acts">'+B('tlearn','익힌다',{a:id})+'</div>':''}</div>`}
+  else d='<p class="m">칸을 누르면 무엇인지 보인다. 갈래마다 위에서부터 차례로 익히고, 점수는 여러 갈래에 나눠 쓸 수 있다.</p>';
+  return `<div class="card"><h2>기술 나무 <span class="m">${Object.keys(TKN).filter(tkOwn).length}/${Object.keys(TKN).length}${n?' · <span class="hbn">점수 '+n+' ✦</span>':''}</span></h2><p class="m">레벨이 오를 때마다 점수가 하나 생긴다. ◆ 기술은 싸움에서 기력을 써서 쓰고, ● 지닌 재주는 늘 몸에 붙어 있다.</p>${h}${d}</div>`}
 /* v108 주문을 기술에서 나눈다(사용자). 주문은 마력(싸움마다 가득 차고 완전한 받아침마다 하나 찬다)을 쓰고, 주문 이름의 음절을 박자에 맞춰 읊는다.
    배우는 법: 깨어날 때 하나(S.mgw), 레벨 4·7·10에 주문 점수(S.spp)로 기본 주문(pt), 이야기 속에서 받는 주문(story). S.spl 가진 주문 */
 const SPL={
@@ -528,7 +560,7 @@ const spCan=()=>!!S&&S.mg&&(S.spp||0)>0&&spAvail().length>0;
 const spC=k=>Math.max(1,SPL[k].c-(lin('i',2)?1:0));
 const mpMax=()=>2+Math.ceil(sv(1)/2);
 const skAvail=()=>skPool().filter(k=>!S.sk.includes(k));
-const skCan=()=>S.skp>0&&skAvail().length>0;
+const skCan=()=>typeof tkPts==='function'&&tkPts()>0&&tkAny();
 const OSK=['stance','hamstring','mend','stance','ash','mend','hamstring','ash']; // 출신마다 시작 기술(ORIGIN 순서)
 const OSK0=['stance','hamstring','spirit','shock','ash','mend','hamstring','ash']; // v9까지의 시작 기술
 const xpNeed=lv=>25*lv;
@@ -916,7 +948,7 @@ function bvary(k){const m=MV[k];G.nbk=k;G.nbn=null;
   if(st==='ragged'&&b.length>1){for(let i=1;i<b.length;i++)b[i].t=Math.max(b[i-1].t+200,b[i].t+R(-80,80))}
   if(st==='feint'&&Math.random()<.35){const c=b.filter((x,i)=>!x.f&&(i>0||b.length===1));if(c.length){const x=c[Math.random()*c.length|0],i=b.indexOf(x),h=380;x.f=[Math.round(x.a*.45),h];x.a=Math.max(x.a,x.f[0]+h+380);x.t+=h;for(let j=i+1;j<b.length;j++)b[j].t+=h}}
   if(st==='combo'&&Math.random()<.3){const F=bfoe(),pool=(G.ph===2&&F.pool2?F.pool2:F.pool).filter(q=>q!==k&&!MV[q].sig);if(pool.length){const k2=pool[Math.random()*pool.length|0],off=b[b.length-1].t+680;b=b.concat(MV[k2].b.map(x=>({t:off+x.t*tf,a:x.a,f:x.f&&x.f.slice()})));G.nbn=m.n+' → '+MV[k2].n}}
-  if(actN()>=3&&b.length){const F=bfoe(),pr=F.boss?(G.ph===2?.35:.25):.22;if(Math.random()<pr){const c=b.filter((x,i)=>!x.f&&(i>0||b.length===1));if(c.length){const x=c[Math.random()*c.length|0];x.z=easyOn()?.75:CFG.diff===2?.5:.58}}}
+  if(actN()>=3&&b.length){const F=bfoe(),pr=F.boss?(G.ph===2?.35:.25):.22;if(Math.random()<pr){const c=b.filter((x,i)=>!x.f&&(i>0||b.length===1));if(c.length){const x=c[Math.random()*c.length|0];x.z=Math.min(.9,(easyOn()?.75:CFG.diff===2?.5:.58)+(tkOwn('p_dark')?.1:0))}}}
   if(actN()>=2&&FOPP[G.foe]&&b.length){const F=bfoe(),pr=easyOn()?.15:F.boss?(G.ph===2?.4:.3):.28;if(Math.random()<pr){const c=b.filter(x=>!x.f&&!x.z);if(c.length){const x=c[Math.random()*c.length|0],ty=FOPP[G.foe];x.o=ty==='ht'?(Math.random()<.5?'h':'t'):ty}}}
   G.nb=b}
 /* 회피만 되는 일격 · 받아치기만 되는 찌르기(v116, 2막부터): h = 받아칠 수 없다(굵은 이중 고리 ▼, 회피해야 한다) · t = 피할 수 없다(가시 고리 ✕, 받아쳐야 한다). 받아치기만 되는 박은 받아침 판정이 1.25배 넓다 */
@@ -936,7 +968,7 @@ const dkM=(m,k)=>1+(m-1)*k;
 const foeHpM=()=>{const F=bfoe(),D=DF();return dkM(F.boss?(BOSSM[G.foe]||BOSSM0)[0]:F.tier>=3?ELITEM[0]:1,D.bk)*dkM(ACTM()[0],D.ak)*D.hp};
 const foeDmM=()=>{const F=bfoe(),D=DF();return dkM(F.boss?(BOSSM[G.foe]||BOSSM0)[G.ph===2?2:1]:F.tier>=3?ELITEM[1]:1,D.bk)*dkM(ACTM()[1],D.ak)};
 const BANDCAP=3;
-const bandH=()=>Math.round((24+2*sv(3)+(G.kind==='fight'?(tal('sew')?8:0)+(lin('p',2)?6:0):0))*(G.kind==='fight'?1+eqSum('bh'):1));
+const bandH=()=>Math.round((24+2*sv(3)+(G.kind==='fight'?(tal('sew')?8:0)+(lin('p',2)?6:0):0))*(G.kind==='fight'?1+eqSum('bh'):1)*(G.kind==='fight'&&tkOwn('p_wrap')?1.25:1));
 const DIFF=[
   {n:'등불 아래',s:'편하게. 판정이 아주 넉넉하고 고리는 느리다. 적은 한 번에 두 번까지만 휘두른다. 적 체력 ×0.75, 받는 피해 ×0.5. 우두머리·엘리트와 막이 넘어갈 때 오르는 몫도 절반 아래로 줄어든다.',d:320,p:110,dm:.5,sp:1.3,hp:.75,bk:.45,ak:.4},
   {n:'가스등 거리',s:'보통. 회피는 넉넉하고 받아치기는 노려야 한다.',d:220,p:65,dm:1,sp:1,hp:1,bk:1,ak:1},
@@ -994,7 +1026,7 @@ let C={av:'i0',r:'p',t:0,o:0,sx:'x',n:'베렌',leg:null,legMsg:''}; // 만들기
 
 function newGame(){
   const st=baseStats(C.r,C.t,C.o),mhp=calcMhp(st,1);
-  S={v:13,spl:[],spp:0,qbm:1,v079:1,mgs:{},aev:{},mort:0,av:C.av||'i0',kids:{},asked:{},tnew:{},cl:{},chd:{},kq:0,lv:1,xp:0,sp:0,skp:0,sk:[OSK[C.o]],sex:C.sx,name:(C.n.trim()||'베렌').replace(/[<>&"'`\\]/g,'').slice(0,12),race:C.r,tr:C.t,og:C.o,st,hp:mhp,mhp,coin:5+(C.r==='p'&&C.t===1?30:0),tl:[],
+  S={v:13,spl:[],spp:0,qbm:1,v079:1,mgs:{},aev:{},mort:0,av:C.av||'i0',kids:{},asked:{},tnew:{},cl:{},chd:{},kq:0,lv:1,xp:0,sp:0,skp:0,tkv:1,tk:{},tkF:{},sk:[OSK[C.o]],sex:C.sx,name:(C.n.trim()||'베렌').replace(/[<>&"'`\\]/g,'').slice(0,12),race:C.r,tr:C.t,og:C.o,st,hp:mhp,mhp,coin:5+(C.r==='p'&&C.t===1?30:0),tl:[],
      inv:{letter:1,band:2},loc:'inn',act:null,disp:[],comps:[],party:null,aff:{},cq:{},rom:null,talked:{},dec:{},fix:{},deco:{...DECO0},own:{},read:{},night:0,tutd:0,base:0,pit:0,pro:0,vis:{docks:1,inn:1},log:[],jr:[],legacy:C.leg,t0:Date.now()};
   log('오지 말라는 편지를 품고 오렌하르트에 닿았다. 운하 부두의 녹슨 닻 여관에 방을 얻었다.');
   save();V='place';try{window.scrollTo(0,0)}catch(e){}
@@ -1440,7 +1472,6 @@ const QTALK=id=>{if(!S||S.loc!=='base'||amnQ(id)||(S.left||{})[id])return [];con
  if(id==='eno'&&typeof bnDue==='function'&&bnDue())L.push(['물길의 목소리들','bn1']);
  if(typeof romP==='function'&&romP()===id&&typeof R3!=='undefined'&&R3[id]){const q=S.c3||0;if(typeof c3Due==='function'&&c3Due()&&q<=1&&!S.r3a)L.push(['둘만의 시간','r3a']);if(q>=4&&!S.route&&!S.r3b)L.push(['둘만의 시간','r3b'])}
  if(typeof romxDue==='function'){const k=romxDue(id);if(k)L.push([`연인의 시간 — ${ROMX[id][k-1].h}`,'romx'])}
- if(typeof sktDue==='function'&&sktDue(id))L.push(['가르쳐 줄 게 있다','skt_'+id]);
  return L};
 const qtDue=id=>QTALK(id).length>0;
 const talkNew=id=>qtDue(id)||mgtDue(id)||(typeof rvtDue==='function'&&rvtDue(id))||(id==='oswin'&&S.mg&&!S.oq0&&S.comps.includes('oswin'))||(id==='barg'&&typeof bqDue==='function'&&bqDue())||(id==='barg'&&S.bq===4)||(id==='ibre'&&typeof iqDue==='function'&&iqDue())||(id==='eno'&&typeof nqDue==='function'&&nqDue())||(id==='kasimir'&&typeof zqDue==='function'&&zqDue())||(typeof romDue==='function'&&(romDue(id)||S.romAsk===id||S.romBk===id))||(typeof payDue==='function'&&payDue(id));
@@ -1458,7 +1489,7 @@ const romReady=id=>romOK(id)&&!S.rom&&((S.aff||{})[id]||0)>=70&&(!COMP[id].demi|
 function gainXp(n){if(S.lv>=LVMAX){S.xp=0;return []}const out=[`경험 +${n}`];S.xp+=n;
   while(S.lv<LVMAX&&S.xp>=xpNeed(S.lv)){S.xp-=xpNeed(S.lv);S.lv++;S.sp++;if(SKILL_LV.includes(S.lv))S.skp++;if(S.mg&&SPL_LV.includes(S.lv))S.spp=(S.spp||0)+1;if(S.lv>=LVMAX)S.xp=0;
     const m0=S.mhp;S.mhp=calcMhp(S.st,S.lv);S.hp=Math.min(S.mhp,S.hp+(S.mhp-m0));
-    out.push(`<b class="g">레벨 ${S.lv}</b> — 능력치 점수 +1${skCan()?' · 새 기술을 배울 수 있다':''}${spCan()?' · 새 주문을 배울 수 있다':''}${TLV.includes(S.lv)?' · 새 재능을 고를 수 있다':''}. 캐릭터 탭에서 고른다.`);log('레벨 '+S.lv+'에 올랐다.')}
+    out.push(`<b class="g">레벨 ${S.lv}</b> — 능력치 점수 +1${skCan()?' · 기술 나무 점수 +1':''}${spCan()?' · 새 주문을 배울 수 있다':''}${TLV.includes(S.lv)?' · 새 재능을 고를 수 있다':''}. 캐릭터 탭에서 고른다.`);log('레벨 '+S.lv+'에 올랐다.')}
   return out}
 function aff(id,n){if(!id||!COMP[id])return;if((S.left||{})[id]||S.shLeft===id)return;if(n>1){const m=n*AFFK;n=Math.floor(m)+(Math.random()<m%1?1:0)}if(n>0){if(stal('seas'))n++;if(lin('i',1)&&Math.random()<.25)n++}S.aff=S.aff||{};const t0=affTier(id),b0=affBad(id);S.aff[id]=Math.max(-50,Math.min(100,(S.aff[id]||0)+n));const t1=affTier(id);if(t1>t0){S.tnew=S.tnew||{};S.tnew[id]=t1}
   if(n&&met(S,id))affToast(id,n);if(n<0&&met(S,id)){log(GES[id][Math.min(2,affBad(id))]);if(affBad(id)>=3&&b0<3&&!(S.left||{})[id]&&!S.pend)S.pend='leave:'+id}}
@@ -2203,7 +2234,7 @@ function migrate(){if(S&&S.romO&&!S.romX&&S.v075!==1){S.romX={};Object.keys(S.ro
   if(!ORIGIN[S.og])S.og=0;if(!S.letter0){S.letter0=1;if(!S.inv.letter)S.inv.letter=1}if(!PL[S.loc]||(PL[S.loc].hide&&PL[S.loc].hide(S)))S.loc='docks';
   S.lv=S.lv||1;S.xp=S.xp||0;S.sp=S.sp||0;S.skp=S.skp||0;S.spl=S.spl||[];if(typeof qbMig==='function')qbMig();S.spp=S.spp||0;
   if((S.v||0)<13){const old=(S.sk||[]).filter(k=>SPL[k]);if(old.length){S.sk=S.sk.filter(k=>!SPL[k]);if(!S.mg&&(S.v||0)<10){if(old.includes(OSK0[S.og])){S.mgOld=[OSK0[S.og]];if(!S.sk.includes(OSK[S.og]))S.sk.push(OSK[S.og])}S.skp+=old.filter(k=>k!==OSK0[S.og]).length;S.v=10}else{old.forEach(k=>{if(!S.spl.includes(k))S.spl.push(k)});S.skp+=old.filter(k=>k!==S.mgw&&SPL[k].pt).length}}if(S.mg)S.spp=Math.max(0,spLvN(S.lv||1)-S.spl.filter(k=>SPL[k].pt&&k!==S.mgw).length)}
-  S.sk=(S.sk||[]).filter(k=>SKL[k]);if(!S.sk.length)S.sk=[OSK[S.og]||'stance'];if(S.v<5)S.v=5;
+  S.sk=(S.sk||[]).filter(k=>SKL[k]);if(!S.sk.length)S.sk=[OSK[S.og]||'stance'];if(typeof tkMig==='function'&&!S.tkv)tkMig();if(S.v<5)S.v=5;
   S.fix=S.fix||{};S.deco=Object.assign({},DECO0,S.deco||{});Object.keys(DECO).forEach(sl=>{if(decoO(sl,S.deco[sl])[0]!==S.deco[sl])S.deco[sl]=DECO0[sl]});S.own=S.own||{};S.read=S.read||{};if(S.v<6)S.v=6;
   S.chd=S.chd||{};S.sx=S.sx||{};S.kq=S.kq||0;if(S.v<7)S.v=7;
   S.asked=S.asked||{};S.tnew=S.tnew||{};S.cl=S.cl||{};S.comps.forEach(cst);if(S.v<8)S.v=8;
@@ -2603,9 +2634,7 @@ function charView(){
   <h3>능력치${S.sp?` <span class="hbn">올릴 수 있는 점수 ${S.sp}</span>`:''}</h3><div class="stats st4">${SN.map((n,i)=>`<span>${n}</span>${bar(S.st[i],14)}<span>${S.st[i]}${S.sp?' '+B('statup','＋',{a:i,cls:'sm'}):''}</span><span class="m sne">${i===1&&S.mg?'목소리에 실려 나오는 불':SNE[i]}</span>`).join('')}</div>
   <p class="m">체력 ${S.mhp} · 공격 ${dAtk(S.st)} · 강타 ${dHeavy(S.st,0)}~${dHeavy(S.st,1)} · 되받아치기 ${dCounter(S.st,0)}</p></div>
   ${eqCard()}
-  <div class="card"><h2>기술 ${skCan()?'<span class="hbn">새 기술을 배울 수 있다</span>':''}</h2>${S.sk.map(k=>`<div class="ms"><b>${SKL[k].n}</b> <span class="m">기력 ${'◆'.repeat(SKL[k].c)}${SKL[k].item?' · '+IT[SKL[k].item][0]+' 1':''} · ${SN[SKL[k].st]}</span><div class="m">${SKL[k].d}</div></div>`).join('')}
-  ${!skCan()&&skAvail().length?`<p class="m">레벨 2부터 6까지 오를 때마다 하나씩 배운다.</p>${skAvail().map(k=>`<div class="ms csk off"><b>${SKL[k].n}</b> <span class="m">기력 ${'◆'.repeat(SKL[k].c)} · ${SN[SKL[k].st]}</span><div class="m">${SKL[k].d}</div></div>`).join('')}`:''}
-  ${skCan()?`<h3>배울 기술 고르기</h3><div class="acts">${skAvail().map(k=>B('learn',SKL[k].n,{a:k,sub:`기력 ${SKL[k].c} · ${SN[SKL[k].st]} — ${SKL[k].d}`})).join('')}</div>`:''}${(()=>{const L=Object.keys(SKT).filter(id=>!(S.sk||[]).includes(SKT[id]));return L.length?`<p class="m">동료에게 배우는 기술 ${L.length}개가 남았다. 동료의 이야기를 끝까지 함께하면 저택에서 가르쳐 준다.</p>`:''})()}</div>`+spellCard()+talentCard();
+  ${tkCard()}`+spellCard()+talentCard();
   if(S.comps.length){const sel=S.comps.includes(CSEL)?CSEL:S.comps.includes(S.party)?S.party:S.comps[0],K=CSK[sel],C=K&&cst(sel);
     const cards=S.comps.map(id=>{const k=CSK[id],c=k&&cst(id);return `<button class="ccard${id===sel?' sel':''}" data-c="csel" data-a="${id}"><b>${cn(id)}${c&&c.cp?' <span class="hbn">✦</span>':''}</b><span class="m">${COMP[id].k}</span><span class="m">${c?'레벨 '+c.lv:''}${S.party===id?' · 함께 걷는 중':''}</span></button>`}).join('');
     const det=K?`<div class="cdet"><p><b>${cn(sel)}</b> <span class="m">레벨 ${C.lv}</span></p><div class="m">경험 ${C.xp} / ${xpNeed(C.lv)}${C.cp?` · <span class="hbn">기술 점수 ${C.cp}</span>`:''}</div>`+Object.keys(K).map(k=>{const r=C.r[k]||0;return `<div class="csk${r?'':' off'}"><b>${K[k].n}</b> ${'◆'.repeat(r)}${'◇'.repeat(3-r)} ${C.cp&&r<3?B('cskup','＋',{a:sel+':'+k,cls:'sm'}):''}<div class="m">${K[k].d(r||0)}</div></div>`}).join('')+'</div>':'';
@@ -2892,7 +2921,9 @@ const CMD={
   cskup:a=>{const [id,k]=(a||'').split(':');const K=CSK[id];if(!K||!K[k]||!S.comps.includes(id))return;const C=cst(id);if(!C.cp||(C.r[k]||0)>=3)return;C.r[k]=(C.r[k]||0)+1;C.cp--;log(`${cn(id)} — ${K[k].n} ${C.r[k]}단계`);save();render()},
   tpick:a=>{if(!tlCan()||!tlAvail().includes(a))return;S.tl=S.tl||[];S.tl.push(a);const m0=S.mhp;S.mhp=calcMhp(S.st,S.lv);S.hp+=S.mhp-m0;log('새 재능 — '+TAL[a][0]);save();render()},
   splearn:a=>{if(!spCan()||!spAvail().includes(a))return;S.spl=S.spl||[];S.spl.push(a);S.spp--;log('새 주문 — '+SPL[a].n);jr(`주문 「${SPL[a].n}」을 익혔다.`);save();render()},
-  learn:a=>{if(!S.skp||!skAvail().includes(a))return;S.sk.push(a);S.skp--;log('새 기술 — '+SKL[a].n);save();render()},
+  learn:a=>{if(TKN[a])tkLearn(a)},
+  tksel:a=>{TKSEL=TKSEL===a?null:a;render()},
+  tlearn:a=>tkLearn(a),
   cav:a=>{if(/^i\d+$/.test(a)){C.av=a;render()}},sav:a=>{if(S&&/^i\d+$/.test(a)){S.av=a;save();render()}},
   race:a=>{C.r=a;C.t=0;render()},sex:a=>{C.sx=a;render()},trait:a=>{C.t=+a;render()},origin:a=>{C.o=+a;render()},
   legread:async()=>{const t=($('#legt')||{}).value||'';try{C.leg=await legacyDecode(t);C.legMsg='1편의 여정을 읽었다.'}catch(e){C.leg=null;C.legMsg='코드를 읽지 못했다. 1편의 설정 → 기록에서 만든 코드를 처음부터 끝까지 붙여 넣었는지 확인하자.'}render()},
@@ -3503,10 +3534,10 @@ const btier=()=>{if(G.kind==='tut')return {w:2,sp:1.8};if(G.kind==='practice')re
 const bsafe=()=>G.kind!=='fight';
 const BW=()=>{const D=G.kind==='tut'?DIFF[0]:DF(),m=(G.guard?1.3:1)*(G.wide?1.3:1)*btier().w*(1+(sv(2)-3)*.03),f=G.kind==='fight',dm=f&&tal('eye')?1.1:1,pm=f?(tal('beat')?1.08:1)*(lin('p',4)?1.1:1)*(stal('teach')&&!G.S.parry?1.1:1):1;const ew=f?1+eqSum('dw'):1,ep=f?1+eqSum('pw'):1;return{d:D.d*m*dm*ew,p:D.p*m*(G.stance?1.5:1)*pm*ep,g:D.d*m*dm*1.6*ew}}; // g: 일찍 누르면 스침. 정신이 높을수록 판정이 넓다
 const sv=i=>G.kind==='fight'?S.st[i]:5;
-const fkW=b=>b&&b.f&&G.kind==='fight'&&S.race==='i'?1.15:1; // 짐승의 감각 // 전투에서 쓰는 능력치(가르침·연습은 5로 고정)
-const dAtk=st=>5+st[0]+(lin('b',3)&&G.kind==='fight'?2:0);
-const dHeavy=(st,perf)=>Math.round((10+1.6*st[0])*(perf?1.7:1))+(lin('b',3)&&G.kind==='fight'?2:0);
-const dCounter=(st,stance)=>Math.round((3+.6*st[1])*(stance?2:1))+(lin('b',0)&&G.kind==='fight'?3:0);
+const fkW=b=>(b&&b.f&&G.kind==='fight'&&S.race==='i'?1.15:1)*(b&&b.f&&G.kind==='fight'&&tkOwn('p_count')?1.15:1); // 짐승의 감각 // 전투에서 쓰는 능력치(가르침·연습은 5로 고정)
+const dAtk=st=>5+st[0]+(lin('b',3)&&G.kind==='fight'?2:0)+(G.kind==='fight'&&tkOwn('p_wrist')?2:0);
+const dHeavy=(st,perf)=>Math.round((10+1.6*st[0])*(perf?1.7:1)*(G.kind==='fight'&&tkOwn('p_heavy')?1.15:1))+(lin('b',3)&&G.kind==='fight'?2:0);
+const dCounter=(st,stance)=>Math.round((3+.6*st[1])*(stance?2:1))+(lin('b',0)&&G.kind==='fight'?3:0)+(G.kind==='fight'&&tkOwn('p_repay')?3:0);
 const SV=()=>[sv(0),sv(1),sv(2),sv(3)];
 
 /* 소리 */
@@ -4140,7 +4171,7 @@ const MASHD=[{n:7,d:3000},{n:11,d:2500},{n:13,d:2300}];
 function mashTry(m){const F=bfoe();if(G.kind!=='fight'||!FGRAB[G.foe]||m.sig||G.turn<1||G.mashCd>0){if(G.mashCd>0)G.mashCd--;return false}
   if(Math.random()>(F.boss?(G.ph===2?.3:.2):.24))return false;
   G.mashCd=2;if(phSeen('grab')){mashStart();return true}phint('grab',mashStart);return true}
-function mashStart(){if(!G.on)return;const D=MASHD[CFG.diff]||MASHD[1],g=FGRAB[G.foe];G.st='mash';G.beats=[];
+function mashStart(){if(!G.on)return;const D0=MASHD[CFG.diff]||MASHD[1],sl=tkOwn('p_slip'),D={n:Math.max(4,D0.n-(sl?2:0)),d:D0.d+(sl?300:0)},g=FGRAB[G.foe];G.st='mash';G.beats=[];
   G.mash={t0:now()+450,dur:D.d,n:D.n,v:G.hold?.5:0,last:now(),m:G.cur,nm:g[0]};
   $('#bmashn').textContent=g[0]+' — '+g[1];$('#bmash').classList.remove('ok');SND.warn();bjudge(g[0],'hit');blog(bfoe().n+' — '+g[1]+'.');brender()}
 /* 새 패턴 첫 만남 안내(v117): 처음 나올 때 한 번 싸움을 멈추고 모르텐의 말로 알려 준다(S.ph). 테스트 모드는 window.__phint가 있을 때만 */
@@ -4210,7 +4241,7 @@ function press(kind,ts){
   if(ts<G.lock)return;
   const t=ts+CFG.lat,w0=BW();let best=null,bo=1e9;
   for(const b of G.beats)if(!b.res){const o=t-b.T;if(Math.abs(o)<Math.abs(bo)){bo=o;best=b}}
-  const ab=Math.abs(bo),fk=fkW(best),w={d:w0.d*fk*(G.shadow?1.4:1),p:w0.p*fk*(best&&best.o==='t'?1.25:1),g:w0.g*fk*(G.shadow?1.4:1)};
+  const ab=Math.abs(bo),fk=fkW(best),tl=G.kind==='fight'&&tkOwn('p_light')?1.08:1,tp=G.kind==='fight'&&tkOwn('p_peye')?1.08:1,w={d:w0.d*fk*tl*(G.shadow?1.4:1),p:w0.p*fk*tp*(best&&best.o==='t'?1.25:1),g:w0.g*fk*tl*(G.shadow?1.4:1)};
   if(best&&best.o==='t'&&kind==='dodge'&&(ab<=w.d||(bo<0&&ab<=w.g)))return resolveBeat(best,'hit',bo,'피할 수 없다');
   if(best&&best.o==='h'&&kind==='parry'&&ab<=w.d&&!G.defl)return resolveBeat(best,'hit',bo,'받아칠 수 없다');
   if(kind==='dodge'){if(best&&ab<=w.d)return resolveBeat(best,'dodge',bo);if(best&&bo<0&&ab<=w.g)return resolveBeat(best,'graze',bo)}
@@ -5506,18 +5537,6 @@ Object.assign(SCENE,{
  rx_s2:()=>{const ok=(S.rtU||0)>=1||S.rtSong==='spare';ev('울릭의 선택','<p>천막촌 끝. 울릭이 맹세 끈을 손에 쥐고 있다.</p>'+(ok?'<p>울릭 — “불 속 목소리가 목자와 손을 잡았다. 우리에게는 목자를 이단이라 했으면서.”</p><p>울릭 — “이번엔 내 눈으로 고르겠다. 그대 쪽이다.”</p><p class="m">울릭이 회색이 된 끈을 대검에 다시 묶는다. 반듯하게.</p>':'<p>울릭 — “나는 불을 따른다. 그대가 불과 싸우겠다면 나는 맨발들을 데리고 물러나겠다. 막지는 않는다. 돕지도 않는다.”</p>'),[['고개를 끄덕인다',rtPick('울릭의 선택',ok?'<p class="m">울릭이 대검을 등에 멘다. 계단 아래까지 함께 가겠다고 한다.</p>':'<p class="m">울릭이 천막 안으로 들어간다. 천막 앞의 가스등 수를 세는 소리가 멈추지 않는다.</p>',()=>{S.rtS2=1;S.rtUj=ok?1:0;jr(ok?'울릭이 내 쪽에 서기로 했다.':'울릭은 불을 따르겠다고 했다. 막지도 돕지도 않겠다고.')})]])}
 });
 Object.assign(CMD,{rtx:()=>{if(!S.act)SCENE.rtx()}});
-/* 동료에게 배우는 기술(v118): 동료 퀘스트를 끝낸 뒤 저택에서. 장면 하나, 호감 +2, 기술 점수는 쓰지 않는다 */
-const SKT={kirien:'shadow',oswin:'ledger',barg:'deflect',ibre:'hold',eno:'flow',kasimir:'pierce'};
-const sktDue=id=>!!(SKT[id]&&S[QEND[id]]&&!(S.sk||[]).includes(SKT[id])&&S.comps.includes(id));
-const SKTL={
- kirien:['*키리엔이 마당 한가운데 서서 신발을 벗는다.','엄마한테 배운 거야. 등불 든 사람 뒤를 밟을 땐 그림자를 밟으래. 그림자는 소리를 안 내거든.','*키리엔이 내 그림자 위로 한 발 디딘다. 발소리가 나지 않는다.','칼이 오면 비켜. 비키면서 한 번 그어. 도망치는 게 아니라 지나가는 거야.','…이건 아무한테도 안 가르쳐 줬어. 너니까.'],
- oswin:['*오스윈이 장부를 펼쳐 탁자에 놓는다. 숫자 대신 사람의 어깨와 발끝이 그려져 있다.','학술원에서 서른 해 동안 사람을 적었습니다. 사람은 칼을 들기 전에 어깨부터 말합니다.','*오스윈이 그림 하나를 손가락으로 짚는다. 무게가 앞발에 실린 자세다.','이 어깨는 속입니다. 이 발끝은 진짜고요. 읽어 내면 숨긴 박자가 없습니다.','장부는 불에 타도 읽는 법은 타지 않습니다. 가져가십시오.'],
- barg:['*바르그가 다시 벼린 대검을 비스듬히 세운다.','무거운 건 받는 게 아니다. 흘리는 거다.','*바르그가 내 칼등에 제 칼을 얹고 천천히 미끄러뜨린다. 쇠가 쇠를 타고 비켜 간다.','칼날을 세우지 마라. 눕혀라. 상대 무게가 네 칼을 타고 땅으로 가게.','…그 사람도 이렇게 가르쳤다. 이번엔 내가 가르친다.'],
- ibre:['*이브레가 마당 흙 위에 발을 넓게 벌리고 선다.','결투장에서는 쓰러지면 끝입니다. 맞는 건 괜찮습니다. 쓰러지지만 않으면 됩니다.','*이브레가 내 발목을 툭 차서 자세를 고쳐 준다. 비늘 낀 손이 내 무릎을 누른다.','무게를 낮추십시오. 잡히면 버티십시오. 버티는 동안 사람은 뭔가를 생각할 시간이 생깁니다.','동생에게 가르쳐 주고 싶었던 겁니다. 당신이 먼저 배우십시오.'],
- eno:['*에노가 우물가에 물 한 바가지를 붓는다. 물이 돌 사이로 갈라져 흐른다.','물은 부딪히지 않아요. 갈라져서 지나가요.','*에노가 내 손을 잡아 물줄기 사이에 넣는다. 차가운 것이 손가락 사이로 비켜 간다.','몸도 그렇게 하면 돼요. 첫 번째 거는 흘려보내요. 그다음은 당신이 해요.','할머니가 그러는데 숨도 물처럼 쉬래요. 그럼 덜 아프대요.'],
- kasimir:['*카시미르가 장갑을 벗고 가는 칼을 뽑는다.','검술 선생은 없었습니다. 도련님이 배우는 걸 문틈으로 훔쳐보았지요.','*카시미르가 칼끝으로 공중의 한 점을 짚는다. 흔들림이 없다.','갑옷에도 사람에게도 틈이 있습니다. 숨을 들이쉴 때 틈이 벌어집니다. 그때 찌르십시오.','안셀이 배운 유일한 것입니다. 그대에게 드리지요.']};
-Object.keys(SKT).forEach(id=>{CMD['skt_'+id]=()=>{if(!sktDue(id))return;const k=SKT[id];
-  ev(`${cn(id)} — ${SKL[k].n}`,tln(id,SKTL[id]),[['배운다',()=>{S.sk.push(k);aff(id,2);jr(`${cn(id)}에게 「${SKL[k].n}」을(를) 배웠다. ${SKL[k].d}`);save();render();ev(SKL[k].n,`<p class="m">「${SKL[k].n}」을(를) 배웠다. 기력 ${'◆'.repeat(SKL[k].c)}. ${SKL[k].d}</p>`,[['고개를 끄덕인다',null]],1)}]])}});
 /* 갈래의 메아리(v112): 동료 퀘스트에서 고른 갈래가 3막부터 한 번씩 돌아온다. 그 동료가 함께 걸으면 한 줄과 호감이 더 붙는다 */
 const ECHB={kirien:'kqB',oswin:'oqB',barg:'bqB',ibre:'iqB',eno:'nqB',kasimir:'zqB'};
 const ECHO={

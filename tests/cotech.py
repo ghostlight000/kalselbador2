@@ -19,17 +19,8 @@ with sync_playwright() as p:
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
     E(pg,"(()=>{S.night=3;S.mort=2;S.eda=1;['kirien','oswin','kasimir','barg','ibre','eno'].forEach(c=>joinComp(c));grantBase()})()");clear(pg)
     E(pg,"(()=>{S.loc='base';S.party='';render()})()")
-    # 퀘스트 전에는 없고, 끝내면 생긴다
-    assert not any('skt_' in c for _,c in E(pg,"QTALK('kirien')"))
-    assert 'shadow' not in E(pg,"skPool()")
-    E(pg,"(()=>{Object.assign(S,{kqe:'pour',oqe:'return',bqe:'new',iqe:'reg',nqe:'live',zqe:'name'});render()})()")
-    for cid,k,t in [('kirien','shadow','그림자를 밟'),('oswin','ledger','어깨부터'),('barg','deflect','흘리는'),('ibre','hold','쓰러지지만'),('eno','flow','갈라져서'),('kasimir','pierce','틈이 있습니다')]:
-        assert any(c=='skt_'+cid for _,c in E(pg,f"QTALK('{cid}')")),cid
-        sp0=E(pg,"S.skp");a0=E(pg,f"S.aff['{cid}']")
-        E(pg,f"CMD['skt_{cid}']()");assert t in pg.inner_text('#ov'),pg.inner_text('#ov')[:200]
-        pg.click('#ov.on button:has-text("배운다")');clear(pg)
-        assert k in E(pg,"S.sk") and E(pg,"S.skp")==sp0 and E(pg,f"S.aff['{cid}']")>a0
-        assert not any('skt_' in c for _,c in E(pg,f"QTALK('{cid}')"))
+    # v119: 동료 기술은 기술 나무 4단계에서 익힌다
+    E(pg,"(()=>{S.lv=12;['p_wrist','p_heavy','p_peye','p_repay','p_light','p_slip','p_skin','p_wrap','p_count','p_dark'].forEach(k=>{S.tk[k]=1});['hamstring','stance','ash','mend','ledger','pierce','deflect','shadow','hold','flow'].forEach(k=>{if(!S.sk.includes(k))S.sk.push(k)});render()})()")
     print('learn ok')
     # 그림자 밟기: 회피 판정 넓고 피하면 되벤다
     fight(pg,'thief');skill(pg,'shadow');assert E(pg,"G.shadow")==1
