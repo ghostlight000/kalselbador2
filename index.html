@@ -415,7 +415,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v116';
+const K='kalsel2',VER='v117';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -4107,6 +4107,7 @@ function enemyTurn(){
   if(G.brk>0){G.brk=0;G.st='wait';G.beats=[];bjudge('무너져 있다','dodge');blog(bfoe().n+'이(가) 무너진 채 일어나지 못한다.');brender();setTimeout(()=>{if(G.on)pkNext(playerTurn)},800);return}
   if(G.shmax&&G.sh===0){G.sh=G.shmax;blog(bfoe().n+'이(가) 다시 자세를 잡는다. 실드가 차올랐다.');bbars()}
   if(G.cut){G.cut=0;const m0=MV[G.next];G.st='wait';G.beats=[];bjudge('공격 끊기','parry');blog(`키리엔 — ${m0.n}을(를) 휘두르기 전에 끼어들어 끊었다.`);G.next=bpick();brender();setTimeout(()=>{if(G.on)pkNext(playerTurn)},900);return}
+  {const hk=phNeed();if(hk){phint(hk,enemyTurn);return}}
   const m=MV[G.next];G.cur=G.next;G.st='enemy';
   const B0=easyB(G.nb&&G.nbk===G.next?G.nb:m.b),sp=(G.kind==='tut'?1:DF().sp)*btier().sp*(G.slow?1.3:1),bs=B0.map(b=>({t:b.t*sp,a:b.a*sp,f:b.f&&b.f.map(x=>x*sp),z:b.z,o:b.o}));G.slow=0;
   if(G.forget){G.forget=0;
@@ -4123,9 +4124,20 @@ const FGRAB={rats:['달라붙기','쥐 떼가 다리를 타고 오른다'],eel:[
 const MASHD=[{n:7,d:3000},{n:11,d:2500},{n:13,d:2300}];
 function mashTry(m){const F=bfoe();if(G.kind!=='fight'||!FGRAB[G.foe]||m.sig||G.turn<1||G.mashCd>0){if(G.mashCd>0)G.mashCd--;return false}
   if(Math.random()>(F.boss?(G.ph===2?.3:.2):.24))return false;
-  const D=MASHD[CFG.diff]||MASHD[1],g=FGRAB[G.foe];G.mashCd=2;G.st='mash';G.beats=[];
+  G.mashCd=2;if(phSeen('grab')){mashStart();return true}phint('grab',mashStart);return true}
+function mashStart(){if(!G.on)return;const D=MASHD[CFG.diff]||MASHD[1],g=FGRAB[G.foe];G.st='mash';G.beats=[];
   G.mash={t0:now()+450,dur:D.d,n:D.n,v:0,last:now(),m:G.cur,nm:g[0]};
-  $('#bmashn').textContent=g[0]+' — '+g[1];$('#bmash').classList.remove('ok');SND.warn();bjudge(g[0],'hit');blog(bfoe().n+' — '+g[1]+'.');brender();return true}
+  $('#bmashn').textContent=g[0]+' — '+g[1];$('#bmash').classList.remove('ok');SND.warn();bjudge(g[0],'hit');blog(bfoe().n+' — '+g[1]+'.');brender()}
+/* 새 패턴 첫 만남 안내(v117): 처음 나올 때 한 번 싸움을 멈추고 모르텐의 말로 알려 준다(S.ph). 테스트 모드는 window.__phint가 있을 때만 */
+const PHINT={grab:['붙잡기','붙잡히면 박자는 없다. 있는 힘을 다해 뿌리쳐라. 손을 쉬면 다시 조여 온다.','게이지가 다 찰 때까지 <kbd>Space</kbd> · <kbd>J</kbd>를 연타하거나 화면을 두드린다. 시간 안에 채우면 뿌리치고 기력이 1 오른다. 누른 채로 두면 세지 않는다.'],
+ fade:['꺼지는 고리','어둠에서 오는 칼은 끝까지 보이지 않는다. 앞 박자를 세어라. 소리를 들어라.','예고에 ◌로 적힌 박은 고리가 다가오다 사라진다. 사라진 뒤에도 같은 빠르기로 다가온다고 여기고 누른다.'],
+ h:['받아칠 수 없는 일격','무거운 것은 받지 마라. 비켜라. 받는 순간 팔이 먼저 부러진다.','예고에 ▼로 적힌 박은 굵은 이중 고리로 온다. 받아치면 그대로 맞는다. 회피(<kbd>Space</kbd>)로 피한다.'],
+ t:['피할 수 없는 찌르기','빠른 칼끝은 몸을 빼 봐야 따라온다. 맞받아라.','예고에 ✕로 적힌 박은 가시 넷 달린 고리로 온다. 회피하면 맞는다. 받아치기(<kbd>J</kbd>)로 맞받는다. 이 박은 받아침 판정이 조금 넓다.']};
+const phSeen=k=>!!((S.ph||{})[k])||(TEST&&!window.__phint);
+function phNeed(){if(G.kind!=='fight')return null;const B=G.nb&&G.nbk===G.next?G.nb:null;if(!B)return null;
+  if(B.some(b=>b.z)&&!phSeen('fade'))return 'fade';if(B.some(b=>b.o==='h')&&!phSeen('h'))return 'h';if(B.some(b=>b.o==='t')&&!phSeen('t'))return 't';return null}
+function phint(k,go){const H=PHINT[k];S.ph=S.ph||{};S.ph[k]=1;save();G.st='hint';G.beats=[];G.phgo=go;brender();
+  bov('<div class="m">'+bfoe().n+' — 처음 보는 수</div><h3>'+H[0]+'</h3><p class="m">모르텐의 말이 떠오른다.</p><p>모르텐 — “'+H[1]+'”</p><p class="m">'+H[2]+'</p>'+bbtns([['phgo','알겠다',1]]))}
 function mashHit(){const M=G.mash;if(!M||M.done)return;const t=now();if(t<M.t0-200)return;M.v=Math.min(1,M.v+1/M.n);if(M.v<1)SND.dodge();if(M.v>=1)mashEnd(true)}
 function mashTick(t){const M=G.mash;if(!M||M.done)return;const dt=t-M.last;M.last=t;if(t>M.t0)M.v=Math.max(0,M.v-dt/1000*.22);
   $('#bmf').style.width=(M.v*100)+'%';$('#bmt').style.width=Math.max(0,1-Math.max(0,t-M.t0)/M.dur)*100+'%';
@@ -4238,7 +4250,7 @@ function endBattle(res){
 $('#bt').addEventListener('click',e=>{const b=e.target.closest('[data-ba]');if(b&&!b.disabled){bact(b.dataset.ba,b.dataset.k);b.blur()}});
 $('#bt').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b)pkPick(+b.dataset.pk)});
 $('#bov').addEventListener('click',e=>{const b=e.target.closest('[data-bo]');if(!b)return;const o=b.dataset.bo;
-  if(o==='fgo'){bovClose();blog(bfoe().intro);playerTurn()}if(o==='tgo')tutGo();if(o==='tnext'){G.tut++;tutStep()}});
+  if(o==='fgo'){bovClose();blog(bfoe().intro);playerTurn()}if(o==='tgo')tutGo();if(o==='tnext'){G.tut++;tutStep()}if(o==='phgo'){bovClose();const f=G.phgo;G.phgo=null;if(f&&G.on)setTimeout(f,250)}});
 $('#bset').addEventListener('click',e=>{e.currentTarget.blur();settings()});
 $('#bstop').addEventListener('click',e=>{e.currentTarget.blur();if(!G.on)return;if(G.kind==='practice')endBattle('practice');else if(G.kind==='tut')endBattle('tut')});
 document.addEventListener('pointerdown',e=>{
