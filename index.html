@@ -416,7 +416,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v123';
+const K='kalsel2',VER='v124';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -765,7 +765,7 @@ const COMPS_MET=()=>Object.keys(COMP).filter(id=>met(S,id));
 
 
 // 아이템
-const IT={bless:['일곱 매듭의 축복장','오르빌 저택에서 노래하던 노인이 품고 있던 대성당 축복장. “잃은 목소리를 돌려주리라. 노래하며 기다리라.” 서명 자리에 일곱 매듭이 그려져 있다. 반듯하고 차가운 글씨다.'],mkey:['일곱째 문 곁방 열쇠','모르텐의 서랍에서 나온 놋쇠 열쇠. 꼬리표에 “대성당 아래 · 일곱째 문 곁방”. 늘 미지근하다.'],moss:['서리이끼','교단 묘지 북쪽 비석에서 긁어 온 이끼. 손이 시리다.'],clap:['종추 조각','이름 없는 종의 청동 종추 조각. 묵직하다.'],vial:['꼬리표 붙은 유리관','운하 계단 가스등 버너에서 빼낸 유리관. 푸른 재가 반쯤 찼다.'],letter:['보낸 이 없는 편지','“오렌하르트로 가. 가스등 거리 끝에서 꺼지지 않는 등불을 든 사람을 찾아. 네가 잊은 것이 거기 있다.” 내 글씨다. 쓴 기억은 없다.'],band:['붕대','전투에서 체력 30을 되찾는다.'],scrap:['고철','공방이 열리면 쓸 수 있다.'],ash:['푸른 재','꺼진 가스등에서 긁어낸 재. 손에 묻으면 무언가를 잠깐 잊는다.'],
+const IT={sd_herb:['들풀 씨','성벽 바깥 들풀에서 받은 씨. 텃밭에 심으면 한 시간 뒤 들풀 셋이 된다.'],sd_moss:['서리이끼 포기','그늘에서만 자라는 이끼 한 줌. 텃밭 그늘 칸에 심으면 두 시간 뒤 서리이끼 둘이 된다.'],sd_rad:['흰 무 씨','부두 아침 장 할머니가 덤으로 준 씨. 한 시간 반 뒤 흰 무 둘이 된다.'],sd_win:['겨울 시대 풀씨','언 땅에서도 싹이 튼다는 오래된 풀씨. 네 시간 뒤 겨울 풀 하나가 된다.'],radish:['흰 무','텃밭에서 뽑은 무. 껍질에 흙냄새가 그대로 배어 있다.'],wgrass:['겨울 풀','잎이 서리처럼 하얀 풀. 손에 쥐면 차가운데 씹으면 따뜻하다.'],bless:['일곱 매듭의 축복장','오르빌 저택에서 노래하던 노인이 품고 있던 대성당 축복장. “잃은 목소리를 돌려주리라. 노래하며 기다리라.” 서명 자리에 일곱 매듭이 그려져 있다. 반듯하고 차가운 글씨다.'],mkey:['일곱째 문 곁방 열쇠','모르텐의 서랍에서 나온 놋쇠 열쇠. 꼬리표에 “대성당 아래 · 일곱째 문 곁방”. 늘 미지근하다.'],moss:['서리이끼','교단 묘지 북쪽 비석에서 긁어 온 이끼. 손이 시리다.'],clap:['종추 조각','이름 없는 종의 청동 종추 조각. 묵직하다.'],vial:['꼬리표 붙은 유리관','운하 계단 가스등 버너에서 빼낸 유리관. 푸른 재가 반쯤 찼다.'],letter:['보낸 이 없는 편지','“오렌하르트로 가. 가스등 거리 끝에서 꺼지지 않는 등불을 든 사람을 찾아. 네가 잊은 것이 거기 있다.” 내 글씨다. 쓴 기억은 없다.'],band:['붕대','전투에서 체력 30을 되찾는다.'],scrap:['고철','공방이 열리면 쓸 수 있다.'],ash:['푸른 재','꺼진 가스등에서 긁어낸 재. 손에 묻으면 무언가를 잠깐 잊는다.'],
   grim:['빛바랜 주문책','하그의 주문책. 주문이 적혀 있던 자리만 하얗다.'],mstaff:['부러진 참나무 막대','모르텐의 막대 반쪽. 손잡이에 손때가 반들반들하다.'],mem:['남의 아버지의 기억','딸을 키운 사내의 기억 한 병. 꼬리표의 이름은 긁혀 있다.'],wick:['그을린 심지','점등꾼의 등불에서 나온 심지. 아직 따뜻하다.'],relic:['1편의 골동품','']};
 const itName=id=>id==='relic'&&S&&S.legacy&&RELIC[S.legacy.pa]?RELIC[S.legacy.pa][0]:(IT[id]||[id])[0];
 
@@ -2521,6 +2521,7 @@ function placeView(){
     if(S.fix.study)AG.rest.push(B('read','서재에서 책 읽기',{sub:`2분 · ${BOOK.filter((b,i)=>!S.read[i]).length?'아직 읽지 않은 책이 있다':'다 읽은 책을 다시 편다'}`,dis:busy}));
     if(S.pit)AG.kids.push(B('ledger','채집 장부',{sub:Object.keys(S.gl||{}).length?Object.keys(S.gl).map(k=>KIDS[k].n+' — '+GSP[S.gl[k].sp].n).join(' · '):'아이들에게 재료 모으기를 맡긴다'}));
     if(S.fix.kitchen)AG.rest.push(B('pot','부엌 솥',{sub:'재료로 요리를 한다'}));
+    AG.rest.push(B('garden','뒷마당 텃밭'+(gdRipe()?' ✦':''),{sub:gdSub()}));
     AG.house.push(B('shop','공방',{sub:S.craft?'만드는 중 — '+RCP[S.craft.id].n:smithIn()?(smChNext()?'✦ 오틸리에가 할 이야기가 있는 것 같다':'오틸리에에게 배우고 만든다'):S.smM?'공방을 고치면 오틸리에가 온다':'장인을 들여야 쓸 수 있다'}));
     const tw=roomL().filter(id=>S.taken!==id&&talkDue(id));
     if(!(S.beren&&!roomL().length))AG.comp.push(B('rooms','동료의 방',{sub:tw.length?`✦ ${tw.map(cn).join(' · ')} — 할 이야기가 있는 것 같다`:roomL().length?`${roomL().length}명 · 이야기하고 동행을 고른다`:'빈 방 네 칸'}));
@@ -3050,6 +3051,8 @@ const CMD={
    채집 장부: 아이 하나를 한 곳에 맡겨 두면 게임을 닫아 둔 동안에도 재료가 쌓인다(한도 2·6·10시간치).
    공방: 장인 오틸리에에게 배운 것을 만든다(실제 시간). 부엌 솥: 재료 둘로 요리, 싸움에서도 쓴다. */
 const DISH={
+ radsoup:{n:'흰 무 맑은국',m:['radish','fish'],hp:45,fx:'wide',likes:'eno',e:'체력 45. 다음 적 차례에 판정이 넓어진다.'},
+ wtea:{n:'겨울 풀 차',m:['wgrass','honey'],hp:30,fp:2,likes:'kasimir',e:'체력 30, 기력 2.'},
  soup:{n:'생선 수프',m:['fish','herb'],hp:35,fx:'wide',likes:'kirien',e:'체력 35. 다음 적 차례에 판정이 넓어진다.'},
  tea:{n:'쓴 차와 빵',m:['flour','herb'],hp:25,fp:1,likes:'oswin',e:'체력 25, 기력 1.'},
  roast:{n:'기름진 고기 구이',m:['meat','oil'],hp:50,likes:'ibre',e:'체력 50.'},
@@ -3073,7 +3076,7 @@ Object.assign(IT,{
  candle:['밀랍 양초','오래 타는 양초. 탐사에 들고 가면 무언가와 맞닥뜨릴 확률이 절반으로 준다. 한 번 쓰면 다 탄다.']
 });
 Object.entries(DISH).forEach(([k,D])=>{IT[k]=[D.n,D.e+' 싸움 중에 먹을 수 있다.']});
-const MATS=['scrap','ash','cloth','herb','oil','thread','wax','fish','flour','meat','honey','warm','moss'];
+const MATS=['scrap','ash','cloth','herb','oil','thread','wax','fish','flour','meat','honey','warm','moss','radish','wgrass','sd_herb','sd_rad','sd_moss','sd_win'];
 
 // 채집 장부. r=레벨마다 더해지는 시간당 양, s=레벨이 오를 때 아이가 전하는 이야기
 const GSP={
@@ -5587,6 +5590,26 @@ const AESC={
 const aeDue=()=>!!(S.end&&AESC[S.end]&&!(S.ae||{})[S.end]&&S.loc===AESC[S.end].at&&(!AESC[S.end].need||AESC[S.end].need()));
 CMD.aesc=()=>{if(S.act||!aeDue())return;const A=AESC[S.end],pn=S.pit?'피트':'넬';
   ev(A.h,tln(null,A.p),A.o.map(([l,r])=>[l,()=>{S.ae=S.ae||{};S.ae[S.end]=1;if(S.party)aff(S.party,2);jr(`엔딩 뒤 — ${A.h}.`);save();ev(A.h,r,[['고개를 끄덕인다',null]],1)}]))};
+/* 뒷마당 텃밭(v124, 사용자: 저택 소일거리 · 정원): 칸 셋(셋째는 그늘). 씨를 심으면 실제 시간 뒤 거둔다. 씨는 부두 아침 장에서 산다. 거둘 때 8%로 겨울 시대 풀씨가 섞여 나온다. 겨울 풀을 처음 거두면 기억 한 줄 */
+const GSEED={sd_herb:{n:'들풀',out:'herb',k:3,d:3600},sd_rad:{n:'흰 무',out:'radish',k:2,d:5400},sd_moss:{n:'서리이끼',out:'moss',k:2,d:7200,shade:1},sd_win:{n:'겨울 풀',out:'wgrass',k:1,d:14400}};
+const GPLOT=['해 드는 칸','담장 옆 칸','그늘 칸'];
+const gdP=()=>{S.gd=S.gd||[null,null,null];return S.gd};
+const gdLeft=x=>Math.max(0,x.t0+x.d*1000-Date.now());
+const gdRipe=()=>!!S.base&&gdP().some(x=>x&&!gdLeft(x));
+const gdSub=()=>{const P=gdP(),r=P.filter(x=>x&&!gdLeft(x)).length,g=P.filter(x=>x&&gdLeft(x)).length;return r?`거둘 것 ${r}칸`:g?`자라는 중 ${g}칸`:'빈 칸 셋 · 씨를 심는다'};
+const gdT=ms=>{const m=Math.ceil(ms/60000);return m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분'};
+function gdView(){const P=gdP();
+  const rows=P.map((x,i)=>{if(!x)return `<p><b>${GPLOT[i]}</b> <span class="m">비어 있다${i===2?' · 서리이끼는 여기에만':''}</span></p>`;const l=gdLeft(x);return `<p><b>${GPLOT[i]}</b> — ${GSEED[x.s].n} <span class="m">${l?gdT(l)+' 남음':'다 자랐다 ✦'}</span></p>`}).join('');
+  const btn=[];P.forEach((x,i)=>{if(x&&!gdLeft(x))btn.push([`${GPLOT[i]}에서 ${josa(GSEED[x.s].n,'을','를')} 거둔다`,()=>gdHarvest(i)]);if(!x){const ok=Object.keys(GSEED).filter(k=>(S.inv[k]||0)>0&&(!GSEED[k].shade||i===2));btn.push([`${GPLOT[i]}에 심는다${ok.length?'':'<small>심을 씨가 없다 · 부두 아침 장에서 산다</small>'}`,ok.length?()=>gdPick(i):null,ok.length?undefined:{dis:1}])}});
+  btn.push(['텃밭을 나선다',null]);
+  ev('뒷마당 텃밭',`<p class="m">저택 뒤 담장 아래 흙을 일군 텃밭. 피트가 돌을 골라내고 물을 길어 둔다.</p>${rows}`,btn)}
+function gdPick(i){const ok=Object.keys(GSEED).filter(k=>(S.inv[k]||0)>0&&(!GSEED[k].shade||i===2));
+  ev(GPLOT[i],'<p class="m">무엇을 심을까.</p>'+ok.map(k=>`<p>${IT[k][0]} ${S.inv[k]}개 — <span class="m">${GSEED[k].n} ${GSEED[k].k} · ${gdT(GSEED[k].d*1000)}</span></p>`).join(''),ok.map(k=>[`${josa(IT[k][0],'을','를')} 심는다`,()=>{add(k,-1);gdP()[i]={s:k,t0:Date.now(),d:GSEED[k].d*SEC()};log(`텃밭 ${GPLOT[i]}에 ${josa(IT[k][0],'을','를')} 심었다.`);save();gdView()}]).concat([['그만둔다',()=>gdView()]]))}
+function gdHarvest(i){const x=gdP()[i];if(!x||gdLeft(x))return;const G0=GSEED[x.s];gdP()[i]=null;const I={};I[G0.out]=G0.k;add(G0.out,G0.k);
+  let n=[`${G0.n} ${['','하나','둘','셋'][G0.k]||G0.k}${G0.k===2?'을':'를'} 거뒀다.`];if(Math.random()<.08||(TEST&&window.__gdwin)){add('sd_win',1);I.sd_win=1;n.push('흙 속에서 처음 보는 씨앗 하나가 굴러 나왔다. 겨울 시대 풀씨다.')}
+  if(G0.out==='wgrass'&&!S.gdW){S.gdW=1;n.push('하얀 잎을 쥐자 손바닥이 차갑다가 따뜻해진다. 언 땅에 처음 풀이 돋던 봄이 잠깐 떠오른다. 누군가 그 풀에 이름을 지어 주었다. 내 목소리였다.');jr('텃밭에서 처음 겨울 풀을 거뒀다. 언 땅에 처음 풀이 돋던 봄과 그 풀에 이름을 지어 주던 내 목소리가 떠올랐다.')}
+  save();pop('뒷마당 텃밭',{i:I,n})}
+CMD.garden=()=>{if(!S.base)return;if(!S.gdF){S.gdF=1;add('sd_win',1);gdP();save();ev('뒷마당 텃밭',`<p class="m">저택 뒤 담장 아래 잡초를 걷어 내자 검은 흙이 드러난다.</p><p>${S.pit?'피트':'넬'} — “여기 땅 좋아요. 지렁이가 많아요. 그리고… 이게 흙 속에 있었어요.”</p><p class="m">아이 손바닥에 하얀 씨앗 하나. 겨울 시대 풀씨다. 씨앗은 부두 아침 장에서도 판다.</p>`,[['텃밭을 둘러본다',()=>gdView()]],1);return}gdView()};
 /* 갈래의 메아리(v112): 동료 퀘스트에서 고른 갈래가 3막부터 한 번씩 돌아온다. 그 동료가 함께 걸으면 한 줄과 호감이 더 붙는다 */
 const ECHB={kirien:'kqB',oswin:'oqB',barg:'bqB',ibre:'iqB',eno:'nqB',kasimir:'zqB'};
 const ECHO={
@@ -5759,9 +5782,9 @@ Object.assign(IT,{spring:['태엽 심장','태엽 경비의 가슴에서 꺼낸 
 Object.assign(DISH,{fry:{n:'운하 생선 튀김',m:['fish','oil'],hp:40,e:'체력 40.'},dumpl:{n:'생선 경단',m:['fish','flour'],hp:35,fp:1,e:'체력 35, 기력 1.'},stew:{n:'약초 고기찜',m:['herb','meat'],hp:55,fx:'ward',e:'체력 55. 다음에 맞는 공격 피해가 절반이 된다.'},pie:{n:'일꾼 고기빵',m:['flour','meat'],hp:45,fp:1,e:'체력 45, 기력 1.'},pan:{n:'기름 부침개',m:['flour','oil'],hp:30,fx:'wide',e:'체력 30. 다음 적 차례에 판정이 넓어진다.'},hwater:{n:'하칸골 꿀물',m:['honey','warm'],hp:15,fp:3,e:'체력 15, 기력 3.'},mossy:{n:'이끼 약탕',m:['herb','moss'],hp:60,e:'체력 60.'},pickle:{n:'꿀 절임 생선',m:['fish','honey'],hp:35,fx:'mark',e:'체력 35. 다음 공격 피해가 15% 는다.'},bread:{n:'맨빵',m:['flour'],hp:15,e:'체력 15.'},grill:{n:'구운 생선',m:['fish'],hp:20,e:'체력 20.'}});
 Object.entries(DISH).forEach(([k,D])=>{if(!IT[k])IT[k]=[D.n,D.e+' 싸움 중에 먹을 수 있다.']});
 const POTM=['fish','herb','meat','oil','flour','honey','warm','moss'];
-const MSRC={scrap:'부두 가장자리 채집 · 하칸골 일꾼 매점 · 거리의 적',ash:'가스등 거리 처마 밑 채집 · 교단의 적',cloth:'시장 뒷골목 채집',herb:'성벽 바깥 들판 채집 · 부두 아침 장',oil:'부두 가장자리·처마 밑 채집 · 부두 아침 장 · 하칸골 일꾼 매점',thread:'시장 뒷골목 채집',wax:'가스등 거리 처마 밑 채집',fish:'부두 가장자리 채집 · 부두 아침 장',flour:'시장 뒷골목 채집 · 부두 아침 장',meat:'성벽 바깥 들판 채집 · 부두 아침 장 · 하칸골 일꾼 매점',honey:'성벽 바깥 들판 채집 · 부두 아침 장',warm:'하칸골 일꾼 매점',moss:'부두 아침 장 · 하수구 아이들',spring:'태엽 경비',shard:'유리관에서 나온 것',eelskin:'하수 장어',cinder:'노 지기',censer:'이데른',vial:'창고의 병지기',redw:'이름을 마신 자',ashcore:'재 짜는 사람 · 기억을 붓는 일꾼'};
+const MSRC={radish:'저택 뒷마당 텃밭(흰 무 씨 · 부두 아침 장)',wgrass:'저택 뒷마당 텃밭(겨울 시대 풀씨)',scrap:'부두 가장자리 채집 · 하칸골 일꾼 매점 · 거리의 적',ash:'가스등 거리 처마 밑 채집 · 교단의 적',cloth:'시장 뒷골목 채집',herb:'성벽 바깥 들판 채집 · 부두 아침 장',oil:'부두 가장자리·처마 밑 채집 · 부두 아침 장 · 하칸골 일꾼 매점',thread:'시장 뒷골목 채집',wax:'가스등 거리 처마 밑 채집',fish:'부두 가장자리 채집 · 부두 아침 장',flour:'시장 뒷골목 채집 · 부두 아침 장',meat:'성벽 바깥 들판 채집 · 부두 아침 장 · 하칸골 일꾼 매점',honey:'성벽 바깥 들판 채집 · 부두 아침 장',warm:'하칸골 일꾼 매점',moss:'부두 아침 장 · 하수구 아이들',spring:'태엽 경비',shard:'유리관에서 나온 것',eelskin:'하수 장어',cinder:'노 지기',censer:'이데른',vial:'창고의 병지기',redw:'이름을 마신 자',ashcore:'재 짜는 사람 · 기억을 붓는 일꾼'};
 const srcTxt=ms=>ms.filter(m=>MSRC[m]).map(m=>`<div class="m">${itName(m)} — ${MSRC[m]}</div>`).join('');
-const MKT={docks:{n:'부두 아침 장',sub:'생선과 곡물, 기름을 판다',t:'새벽마다 짐배가 들어오면 부두 끝에 좌판이 선다. 생선 비린내와 갓 빻은 밀가루 냄새가 섞인다.',it:{fish:2,flour:2,meat:3,herb:2,honey:4,oil:3,moss:3}},
+const MKT={docks:{n:'부두 아침 장',sub:'생선과 곡물, 기름을 판다',t:'새벽마다 짐배가 들어오면 부두 끝에 좌판이 선다. 생선 비린내와 갓 빻은 밀가루 냄새가 섞인다.',it:{fish:2,flour:2,meat:3,herb:2,honey:4,oil:3,moss:3,sd_herb:2,sd_rad:3,sd_moss:4}},
  works:{n:'하칸골 일꾼 매점',sub:'일꾼들이 쓰는 것을 판다',t:'교대 시간마다 일꾼들이 줄을 서는 판잣집 매점. 주인이 미지근한 물이 든 병을 팔면서 어디서 떴는지는 말하지 않는다.',it:{warm:4,scrap:2,oil:3,meat:3}}};
 const DTEACH={inn:{who:'마그다',ks:['fry','dumpl'],c:6,say:'“생선은 기름이 끓은 다음에 넣어. 그 전에 넣으면 기름이 생선을 먹어.”'},street:{who:'브리타',ks:['pan','bread'],c:5,say:'“점등꾼은 밤에 굶어. 그래서 부침개를 품에 넣고 다녔지. 식어도 먹을 만해.”'},works:{who:'매점 주인',ks:['pie','hwater'],c:6,say:'“일꾼 빵은 고기를 크게 써는 게 요령이오. 물은… 어디서 떴는지 묻지 마시오.”'},outskirts:{who:'바람 부족 할머니',ks:['stew','mossy'],c:7,say:'“이끼는 물길 위쪽 것만 써. 아래쪽 건 남의 꿈 맛이 나.”'},docks:{who:'좌판 아주머니',ks:['grill','pickle'],c:5,say:'“꿀에 생선을 재우면 오래가. 배 타는 사람들이 그렇게 먹어.”'}};
 const dKnown=k=>(S.dish||{})[k]||(S.dishL||{})[k];
@@ -5975,7 +5998,7 @@ const ICN={
 "pancake": "<ellipse class='f' cx='12' cy='14' rx='8.5' ry='3.5'/><path d='M3.5 14v1.5c0 2 3.8 3.5 8.5 3.5s8.5-1.5 8.5-3.5V14M9 13.5h.01M13 12.5h.01M15 14.5h.01'/>",
 "moss": "<path class='f' d='M3.5 18.5c1-3 3-4.5 5-4 1-2.5 3.5-3.5 6-2.5 2-1 4.5 0 6 2.5v4Z'/><path d='M8 11V8.5M12 9.5V6M16 10.5V8M8 8.5l-1-1M12 6l1-1.2M16 8l1-1'/>"
 };
-const IMAP={"bless":"scroll","mkey":"key","hkey":"key","clap":"bell","letter":"letter","grim":"book","mstaff":"staff","mem":"jar","wick":"torch","relic":"gem","roll":"scroll","wwater":"vial","rub":"scroll","rubw":"scroll","cogw":"cog","sledg":"book","wash":"ash","invit":"letter","smask":"mask","mledg":"book","gvial":"vial","scrap":"ore","ash":"ash","cloth":"veil","herb":"herb","oil":"drop","thread":"spool","wax":"ingot","fish":"fish","flour":"sack","meat":"meat","honey":"fd_honey","warm":"vial","moss":"moss","spring":"cog","shard":"shard","eelskin":"pelt","cinder":"flame","censer":"lamp","vial":"jar","redw":"drop","ashcore":"crystal","band":"bandage","salve":"jar","candle":"candle","soup":"fd_soup","tea":"fd_cup","roast":"fd_roast","raw":"fd_steak","cake":"fd_rcake","htea":"fd_cup","hwater":"cup","fry":"fd_dishfish","dumpl":"fd_bun","stew":"fd_stewpot","pie":"fd_pie","pan":"pancake","mossy":"fd_broth","pickle":"fd_sfish","bread":"fd_loaf","grill":"fd_gfish","sabre":"sword","hakan":"sword","ablade":"knife","chain":"club","greats":"sword","spblade":"sword","glassd":"knife","ashgs":"sword","quilt":"coat","tcoat":"coat","grey":"coat","eelcoat":"coat","leather":"armor","apron":"armor","hplate":"armor","waxc":"token","flamp":"lamp","hook":"rod","page":"scroll","valve":"cog","mask":"mask","censt":"token","vialt":"necklace","redt":"ring"};
+const IMAP={"radish":"herb","wgrass":"moss","sd_herb":"herb","sd_rad":"herb","sd_moss":"moss","sd_win":"gem","bless":"scroll","mkey":"key","hkey":"key","clap":"bell","letter":"letter","grim":"book","mstaff":"staff","mem":"jar","wick":"torch","relic":"gem","roll":"scroll","wwater":"vial","rub":"scroll","rubw":"scroll","cogw":"cog","sledg":"book","wash":"ash","invit":"letter","smask":"mask","mledg":"book","gvial":"vial","scrap":"ore","ash":"ash","cloth":"veil","herb":"herb","oil":"drop","thread":"spool","wax":"ingot","fish":"fish","flour":"sack","meat":"meat","honey":"fd_honey","warm":"vial","moss":"moss","spring":"cog","shard":"shard","eelskin":"pelt","cinder":"flame","censer":"lamp","vial":"jar","redw":"drop","ashcore":"crystal","band":"bandage","salve":"jar","candle":"candle","soup":"fd_soup","tea":"fd_cup","roast":"fd_roast","raw":"fd_steak","cake":"fd_rcake","htea":"fd_cup","hwater":"cup","fry":"fd_dishfish","dumpl":"fd_bun","stew":"fd_stewpot","pie":"fd_pie","pan":"pancake","mossy":"fd_broth","pickle":"fd_sfish","bread":"fd_loaf","grill":"fd_gfish","sabre":"sword","hakan":"sword","ablade":"knife","chain":"club","greats":"sword","spblade":"sword","glassd":"knife","ashgs":"sword","quilt":"coat","tcoat":"coat","grey":"coat","eelcoat":"coat","leather":"armor","apron":"armor","hplate":"armor","waxc":"token","flamp":"lamp","hook":"rod","page":"scroll","valve":"cog","mask":"mask","censt":"token","vialt":"necklace","redt":"ring"};
 const iico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICN[IMAP[k]]||ICN.misc}</svg>`;
 const BCAT=[['use','쓸 것'],['mat','재료'],['eq','장비'],['story','이야기']];
 const bcat=k=>EQI[k]?'eq':(['band','salve','candle'].includes(k)||DISH[k])?'use':(MATS.includes(k)||Object.values(TROPHY).includes(k))?'mat':'story';

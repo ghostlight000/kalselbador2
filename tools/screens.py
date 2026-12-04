@@ -9,6 +9,7 @@ def clear(pg):
         pg.click('#ov.on button:not([disabled]) >> nth=-1');pg.wait_for_timeout(60);n+=1
 def fresh(pg):
     pg.goto(URL);pg.evaluate('localStorage.clear()');pg.goto(URL);pg.wait_for_timeout(200)
+    pg.evaluate("Math.random=(()=>{let x=12345;return()=>{x=(x*16807)%2147483647;return x/2147483647}})()")  # 그림 비교가 흔들리지 않게
 def newgame(pg):
     fresh(pg)
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
