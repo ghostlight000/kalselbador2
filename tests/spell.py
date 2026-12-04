@@ -3,7 +3,8 @@ import pathlib,json
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent;url=(ROOT/'index.html').as_uri()+'?test'
 errs=[];E=lambda pg,x:pg.evaluate(x)
-def step(pg,ok):E(pg,f"()=>{{const K=window.__k2;K.G.q.done=true;K.castStep({'true' if ok else 'false'})}}");pg.wait_for_timeout(330)
+def step(pg,ok):
+    pg.wait_for_function('window.__k2.G.q&&!window.__k2.G.q.done',timeout=5000);E(pg,f"()=>{{const K=window.__k2;K.G.q.done=true;K.castStep({'true' if ok else 'false'})}}");pg.wait_for_timeout(330)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1200,'height':1000});pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(url);pg.wait_for_timeout(200)

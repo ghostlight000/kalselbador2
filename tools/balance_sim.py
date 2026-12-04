@@ -8,6 +8,8 @@ N=int(sys.argv[1]) if len(sys.argv)>1 else 30
 ONLY=sys.argv[2] if len(sys.argv)>2 else None
 NOPAT='nopat' in sys.argv  # 붙잡기 · ▼✕ 없이 비교
 PONLY=[a[5:] for a in sys.argv if a.startswith('prof=')]
+TREE='tree' in sys.argv  # 기술 나무 지닌 재주를 막마다 흔히 고를 만큼 넣는다
+TREEP={5:['p_wrist','p_peye','p_light','p_skin'],7:['p_wrist','p_peye','p_light','p_skin','p_heavy','p_repay'],9:['p_wrist','p_peye','p_light','p_skin','p_heavy','p_repay','p_wrap','p_count']}
 url=(pathlib.Path(__file__).resolve().parent.parent/'index.html').as_uri()+'?test'
 PROF={
  '능숙':dict(par=.45,dod=.50,feint=.05,fade=.15,tpar=.80,hwrong=.08,grab=.92,qte=.70),
@@ -39,7 +41,7 @@ BOT=r"""
 })()"""
 def setup(pg,lv,eq,flags):
     pg.evaluate(f"""(()=>{{{flags}S.party='';S.lv={lv};const pts={lv}-1;S.st=S.st.slice();S.st[0]+=Math.ceil(pts*2/3);S.st[1]+=Math.floor(pts/3);
-      S.mhp=calcMhp(S.st,S.lv);S.hp=S.mhp;S.geq=S.geq||[];S.eq={json.dumps(eq)};Object.values(S.eq).forEach(k=>{{if(!S.geq.includes(k))S.geq.push(k)}});save();render()}})()""")
+      S.tk={{}};(window.__TREE||[]).forEach(k=>{{S.tk[k]=1}});S.mhp=calcMhp(S.st,S.lv);S.hp=S.mhp;S.geq=S.geq||[];S.eq={json.dumps(eq)};Object.values(S.eq).forEach(k=>{{if(!S.geq.includes(k))S.geq.push(k)}});save();render()}})()""")
 def one(pg,foe):
     pg.evaluate("(()=>{S.lv=window.__LV;S.st=window.__ST.slice();S.xp=0})()")
     pg.evaluate(f"(()=>{{S.hp=S.mhp=calcMhp(S.st,S.lv)+(typeof eqSum==='function'?eqSum('h'):0);EV0=null;POP=null;render();startBattle('fight','{foe}');}})()")
@@ -60,7 +62,7 @@ with sync_playwright() as p:
     if NOPAT:pg.evaluate("(()=>{for(const k in FOPP)delete FOPP[k];for(const k in FGRAB)delete FGRAB[k]})()")
     for name,lv,eq,flags,bosses in STAGES:
         if ONLY and ONLY!=name:continue
-        pg.evaluate(f"(()=>{{S.st={json.dumps(base)}}})()");setup(pg,lv,eq,flags);pg.evaluate("(()=>{window.__LV=S.lv;window.__ST=S.st.slice()})()")
+        pg.evaluate(f"window.__TREE={json.dumps(TREEP.get(lv,[]) if TREE else [])}");pg.evaluate(f"(()=>{{S.st={json.dumps(base)}}})()");setup(pg,lv,eq,flags);pg.evaluate("(()=>{window.__LV=S.lv;window.__ST=S.st.slice()})()")
         for foe in bosses:
             for pn,P in PROF.items():
                 if PONLY and pn not in PONLY:continue
