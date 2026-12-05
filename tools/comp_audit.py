@@ -4,7 +4,7 @@ python3 tools/comp_audit.py ID A|B  (ID: kirien oswin barg ibre eno kasimir)
 싸움은 국면을 거쳐 이기게 한다. 결과는 /tmp/comp_<ID><갈래>.json"""
 import sys,json,re,time,pathlib
 from playwright.sync_api import sync_playwright
-CID=sys.argv[1];VAR=sys.argv[2] if len(sys.argv)>2 else 'A'
+CID=sys.argv[1];VAR=sys.argv[2] if len(sys.argv)>2 else 'A';import os;SOLO=bool(os.environ.get('SOLO'))  # SOLO=1: 그 동료 하나만 영입한 판(v129)
 URL=(pathlib.Path(__file__).resolve().parent.parent/'index.html').as_uri()+'?test'
 PFX={'kirien':'kq','oswin':'oq','barg':'bq','ibre':'iq','eno':'nq','kasimir':'zq'}[CID]
 QE={'kirien':'kqe','oswin':'oqe','barg':'bqe','ibre':'iqe','eno':'nqe','kasimir':'zqe'}[CID]
@@ -72,7 +72,7 @@ def start(pg):
     pg.goto(URL);pg.evaluate('localStorage.clear()');pg.goto(URL);pg.wait_for_timeout(200)
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
     E(pg,"""(()=>{Object.assign(S,{acad:1,night:5,mort:2,pit:1,eda:1,a2:6,vrev:1,rev:1,revd:1,h2:6,a3:1,mg:1,mgw:'spirit',bk:'stay',lv:8,coin:300});
-      ['kirien','oswin','barg','ibre','eno','kasimir'].forEach(c=>joinComp(c));grantBase();S.inv.scrap=10;S.inv.band=5;S.party='"""+CID+"""';
+      """+("['"+CID+"']" if SOLO else "['kirien','oswin','barg','ibre','eno','kasimir']")+""".forEach(c=>joinComp(c));grantBase();S.inv.scrap=10;S.inv.band=5;S.party='"""+CID+"""';
       Object.keys(PL).forEach(k=>{S.vis=S.vis||{};S.vis[k]=1});render()})()""")
     settle(pg)
 def locs(pg):return E(pg,"Object.keys(PL).sort((a,b)=>((PL[a].hide&&PL[a].hide(S))?1:0)-((PL[b].hide&&PL[b].hide(S))?1:0))")
@@ -111,6 +111,6 @@ def main():
             LOG['stuck'].append({'why':'퀘스트 단추를 찾지 못함','q':st});break
         LOG['end']=E(pg,f"({{e:S.{QE}||null,b:S.{PFX}B||null,bd:S.{PFX}Bd||null,q:S.{PFX}}})");LOG['time']=round(time.time()-t0)
         b.close()
-    pathlib.Path(f'/tmp/comp_{CID}{VAR}.json').write_text(json.dumps(LOG,ensure_ascii=False,indent=1))
+    pathlib.Path(f'/tmp/comp_{CID}{VAR}{"_solo" if SOLO else ""}.json').write_text(json.dumps(LOG,ensure_ascii=False,indent=1))
     print(CID,VAR,json.dumps({k:(len(v) if isinstance(v,list) else v) for k,v in LOG.items() if k not in('id','var')},ensure_ascii=False))
 main()

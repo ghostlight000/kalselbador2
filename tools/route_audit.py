@@ -1,7 +1,7 @@
 """갈래 점검 드라이버: 새 게임에서 할 일 상자(goalNow)를 따라 엔딩까지 간다.
 python3 run.py ROUTE [--trust]  · ROUTE: shep | ret | ext
 기록: 막힌 곳, 숨은 장소, 이상한 글자, 페이지 오류, 싸움 수치, 고른 선택지."""
-import sys, json, re, time, pathlib
+import os,sys, json, re, time, pathlib
 from playwright.sync_api import sync_playwright
 ROUTE=sys.argv[1] if len(sys.argv)>1 else 'ext'
 VARIANT=sys.argv[2] if len(sys.argv)>2 else ''
@@ -152,6 +152,7 @@ def main():
             key=g['t']+'|'+g['d']
             if key!=last:
                 note('goals',key);print('GOAL',len(LOG['goals']),key[:50],flush=True);last=key;same=0;miss=0
+                if os.environ.get('SNAPDIR'):pathlib.Path(os.environ['SNAPDIR'],f"{len(LOG['goals']):03d}.json").write_text(E(pg,"JSON.stringify(S)"))
             else:same+=1
             if g['at'] and E(pg,"S.loc")!=g['at']:travel(pg,g['at']);continue
             anomalies(pg,'.M')
