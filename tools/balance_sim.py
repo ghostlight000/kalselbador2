@@ -6,9 +6,12 @@ import sys, json, pathlib
 from playwright.sync_api import sync_playwright
 N=int(sys.argv[1]) if len(sys.argv)>1 else 30
 ONLY=sys.argv[2] if len(sys.argv)>2 else None
+FOEONLY=[a[4:] for a in sys.argv if a.startswith('foe=')]
 NOPAT='nopat' in sys.argv  # 붙잡기 · ▼✕ 없이 비교
 PONLY=[a[5:] for a in sys.argv if a.startswith('prof=')]
-TREE='tree' in sys.argv  # 기술 나무 지닌 재주를 막마다 흔히 고를 만큼 넣는다
+TREE='tree' in sys.argv
+import os
+LVD=int(os.environ.get('LVD','0'))  # 막마다 레벨을 이만큼 옮긴다(싸움을 건너뛴 판 · 3막 이데른처럼 한 레벨 높은 곳)  # 기술 나무 지닌 재주를 막마다 흔히 고를 만큼 넣는다
 TREEP={5:['p_wrist','p_peye','p_light','p_skin'],7:['p_wrist','p_peye','p_light','p_skin','p_heavy','p_repay'],9:['p_wrist','p_peye','p_light','p_skin','p_heavy','p_repay','p_wrap','p_count']}
 url=(pathlib.Path(__file__).resolve().parent.parent/'index.html').as_uri()+'?test'
 PROF={
@@ -61,9 +64,11 @@ with sync_playwright() as p:
     pg.evaluate(BOT)
     if NOPAT:pg.evaluate("(()=>{for(const k in FOPP)delete FOPP[k];for(const k in FGRAB)delete FGRAB[k]})()")
     for name,lv,eq,flags,bosses in STAGES:
+        lv+=LVD
         if ONLY and ONLY!=name:continue
-        pg.evaluate(f"window.__TREE={json.dumps(TREEP.get(lv,[]) if TREE else [])}");pg.evaluate(f"(()=>{{S.st={json.dumps(base)}}})()");setup(pg,lv,eq,flags);pg.evaluate("(()=>{window.__LV=S.lv;window.__ST=S.st.slice()})()")
+        pg.evaluate(f"window.__TREE={json.dumps(TREEP.get(lv-LVD,[]) if TREE else [])}");pg.evaluate(f"(()=>{{S.st={json.dumps(base)}}})()");setup(pg,lv,eq,flags);pg.evaluate("(()=>{window.__LV=S.lv;window.__ST=S.st.slice()})()")
         for foe in bosses:
+            if FOEONLY and foe not in FOEONLY:continue
             for pn,P in PROF.items():
                 if PONLY and pn not in PONLY:continue
                 pg.evaluate(f"window.__P={json.dumps(P)}")
@@ -76,4 +81,4 @@ with sync_playwright() as p:
     err=pg.evaluate("window.__err||null")
     if err:print('BOT ERR',err)
     b.close()
-pathlib.Path(f'/tmp/balance_{ONLY or "all"}.json').write_text(json.dumps(out,ensure_ascii=False,indent=1))
+pathlib.Path(f'/tmp/balance_{ONLY or "all"}_{LVD}.json').write_text(json.dumps(out,ensure_ascii=False,indent=1))
