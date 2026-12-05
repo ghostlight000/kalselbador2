@@ -57,6 +57,12 @@ with sync_playwright() as p:
             if not bs.count():break
             bs.last.click();pg.wait_for_timeout(40)
         assert E(pg,f"window.__k2.S.aev['{c}']")==9,c
+    E(pg,"()=>{const K=window.__k2;K.S.rom='kirien';K.S.c3=4;K.S.route=null;K.S.r3b=0;K.S.hald=1;K.S.hc=1;K.render()}")
+    h=E(pg,"c3Council()");assert '내 손을 놓지 않는다' in h and '냄새로도 못 찾아' in h,h[:400]
+    E(pg,"window.__k2.SCENE.c3r()");assert pg.locator('#ov.on button:has-text("먼저 키리엔에게 간다")').count()==1
+    pg.click('#ov.on button:has-text("먼저 키리엔에게 간다")');pg.wait_for_timeout(100);assert '현관 계단' in pg.inner_text('#ov'),pg.inner_text('#ov')[:200]
+    E(pg,"()=>{const K=window.__k2;K.S.r3b=1;K.S.rom=null;K.render()}")
+    E(pg,"window.__k2.SCENE.c3r()");assert pg.locator('#ov.on button:has-text("먼저")').count()==0
     h=E(pg,"c3Council()");assert '편지 셋을 돌려 읽는다' in h and h.count('— “')==6,h[:300]
     print('errors',errs);assert not errs
     b.close()
