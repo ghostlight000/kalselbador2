@@ -55,6 +55,22 @@ with sync_playwright() as p:
     go(pg,'docks');step(pg,'xtx','dockv');assert '3번 노가 꺼진 뒤라' in pg.inner_text('#ov')
     assert E(pg,"window.__k2.S.r4o")[-2:]==['xt2','dockv'],E(pg,"window.__k2.S.r4o")
     L=E(pg,"R4EP('extF')");assert any('3번 노였다' in x for x in L),L
+    # ---- 같은 밤에 두 곳 (불을 끄는 길)
+    for _ in range(3):
+        if pg.locator('#ov.on button').count():pg.locator('#ov.on button').first.click();pg.wait_for_timeout(150)
+    E(pg,"()=>{const K=window.__k2;['eno','barg','kirien'].forEach(c=>K.joinComp(c));K.S.party='kirien';K.S.aff.eno=90;K.S.aff.barg=5;K.S.r4o=['xt2','dockv','acadv'];K.S.twin=null;K.S.loc='base';K.render()}")
+    for _ in range(3):
+        if pg.locator('#ov.on button').count():pg.locator('#ov.on button').first.click();pg.wait_for_timeout(150)
+    assert pg.locator('.M button[data-c=twin]').count()==1
+    pg.click('.M button[data-c=twin]');choose(pg,'내가 헌병 초소의 아이에 간다');t=pg.inner_text('#ov');assert '이 일에 맞는다' in t and '그저 그렇다' in t,t
+    choose(pg,'에노를 보낸다');t=pg.inner_text('#ov');assert '에노가 밸브를 제때' in t,t;okpop(pg)
+    s=E(pg,"window.__k2.S");assert s['twin']['a']=='me' and s['twin']['b']=='good' and s['twin']['c']=='eno' and not s.get('cHurt')
+    assert pg.locator('.M button[data-c=twin]').count()==0
+    L=E(pg,"R4EP('extF')");assert any('에노는 그 일을 길게' in x for x in L),L
+    # 맞지 않는 동료면 반만 풀리고 다음 싸움 한 번 쉰다
+    E(pg,"()=>{const K=window.__k2;K.S.twin=null;K.render()}");pg.click('.M button[data-c=twin]');choose(pg,'내가 헌병 초소의 아이에 간다');choose(pg,'바르그를 보낸다');t=pg.inner_text('#ov');assert '다음 싸움 한 번은 쉬어야' in t,t;okpop(pg)
+    assert E(pg,"window.__k2.S.cHurt")=='barg'
+    E(pg,"()=>{const K=window.__k2;K.S.party='barg';K.startBattle('fight','dog')}");assert E(pg,"bcomp()") is None and E(pg,"window.__k2.S.cHurt") is None
     print('errors',errs);assert not errs
     b.close()
 print('ALL OK')
