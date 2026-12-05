@@ -1,4 +1,4 @@
-"""v031: 2막 전반 줄기 — 검사실 → 천막촌의 노래 → 장로의 천막 → 고해소 → 정화자 숙소 → 지하 예배실 → 금서고가 열린다. 작은 장소·곁가지·부탁"""
+"""v031·v127: 2막 전반 줄기 — 검사실 → 천막촌의 노래 → 장로의 천막 → 고해소 → 정화자 숙소 → 지하 예배실 → 금서고가 열린다. 작은 장소·곁가지·부탁"""
 import pathlib
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent;url=(ROOT/'index.html').as_uri()+'?test'
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     go(pg,'elder');pg.click('button[data-c=a2c]');assert '오르마' in pg.inner_text('#ov');choose(pg,'밖으로 나간다');assert E(pg,"window.__k2.G.foe")=='preacher';win(pg)
     pg.wait_for_selector('#ov.on h2:has-text("장로의 천막")',timeout=5000);t=pg.inner_text('#ov');assert '재의 형제단' in t and '등잔 불꽃' in t;okpop(pg)
     go(pg,'outskirts');go(pg,'street');go(pg,'church');go(pg,'confess');pg.click('button[data-c=a2d]');assert '돌아오는 이를 위하여' in pg.inner_text('#ov');choose(pg,'노인을 말린다');okpop(pg);assert E(pg,"window.__k2.S.cfs")=='stop'
-    t=pg.inner_text('.goalc');assert '흰 옷의 초대' in t,t
+    t=pg.inner_text('.goalc');assert '실마리 셋' in t and '대성당 회랑에서 차를 청한다' in t and '(1/3)' in t,t
     go(pg,'church');pg.click('button[data-c=hald]');choose(pg,'불은 있어야 해');choose(pg,'회랑을 나선다')
     go(pg,'barracks');pg.click('button[data-c=a2e]');assert '울릭 놈 자리' in pg.inner_text('#ov');choose(pg,'맞선다');assert E(pg,"window.__k2.G.foe")=='pilgrim';win(pg)
     pg.wait_for_selector('#ov.on h2:has-text("운반 일지")',timeout=5000);okpop(pg);assert E(pg,"window.__k2.S.vk")==1
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     assert E(pg,"window.__k2.travelSec('church','chapel')")==30 and E(pg,"window.__k2.travelSec('confess','chapel')")==30 and E(pg,"window.__k2.travelSec('docks','chapel')")>E(pg,"window.__k2.travelSec('docks','church')")
     # 곁가지 정의와 부탁
     sx=E(pg,"Object.keys(window.__k2.SX)");assert all(k in sx for k in ['tag','warmw','dreamk','feast','jobAc','jobWk','jobOt','jobCh']),sx
-    pg.click('button[data-c=tab][data-a=quest]');assert '지하 예배실' in pg.inner_text('.M')
+    pg.click('button[data-c=tab][data-a=quest]');assert '실마리 셋' in pg.inner_text('.M')
     print('errors',errs);assert not errs
     b.close()
 print('ALL OK')

@@ -22,7 +22,7 @@ with sync_playwright() as p:
     E(pg,"()=>{const K=window.__k2;K.S.h2=1;K.render()}")
     act(pg,'rest');okpop(pg);pg.wait_for_selector('#ov.on h2:has-text("분필 가루")',timeout=8000);t=pg.inner_text('#ov');assert '손등이 내 손등' in t and '오스윈' in t,t
     choose(pg,'손을 씻는다');okpop(pg);assert E(pg,"window.__k2.S.drm[1]")==1
-    E(pg,"()=>{const K=window.__k2;K.S.h2=3;K.S.fix.study=1;K.render()}")
+    E(pg,"()=>{const K=window.__k2;K.S.h2=3;K.S.h2s={ledger:2};K.S.fix.study=1;K.render()}")
     act(pg,'rest');okpop(pg);pg.wait_for_timeout(600);assert pg.locator('#ov.on h2:has-text("한 박자")').count()==0,'서재가 있으면 책 읽기에서'
     act(pg,'read');
     for _ in range(4):

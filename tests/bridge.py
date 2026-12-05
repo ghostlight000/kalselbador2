@@ -26,7 +26,7 @@ with sync_playwright() as p:
     E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{pit:1,manor:1,mr:3,eda:1,acad:1,mg:1,mgh:'hide',rev:1,revd:1,a2:6,h2:3,orx:{kirien:1,oswin:1,eno:1},mgt:{kirien:1,oswin:1,eno:1},rvt:{kirien:1,oswin:1,eno:1},oq0:1});K.S.vis.academy=1;K.render()}")
     # 구호소의 노래: 종지기의 사다리보다 먼저
     go(pg,'church');assert pg.locator('.M button[data-c=h2abel]').count()==0 and pg.locator('.M button[data-c=idM]').count()==1
-    assert '구호소의 노래' in pg.inner_text('.goalc')
+    assert '일곱째 문으로 가는 길' in pg.inner_text('.goalc') and '구호소 앞에 회색 옷 대장' in pg.inner_text('.goalc')
     pg.click('.M button[data-c=idM]');assert '마르테' in pg.inner_text('#ov');choose(pg,'곁에 앉는다');t=pg.inner_text('#ov');assert '우리 이데른' in t and '모퉁이 뒤' in t,t
     choose(pg,'빵을 나눠 먹는다');okpop(pg);assert E(pg,"window.__k2.S.idM")==1
     go(pg,'church');assert pg.locator('.M button[data-c=h2abel]').count()==1
