@@ -447,7 +447,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v135';
+const K='kalsel2',VER='v136';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -3816,12 +3816,12 @@ function startBattle(kind,foe,extra){
   G={on:true,kind,foe:foe||(kind==='practice'?'drill':null),st:'wait',hp:kind==='fight'?S.hp:100,mhp:kind==='fight'?S.mhp:100,fp:2+(kind==='fight'?eqSum('fp'):0),mp:S.mg?mpMax():0,mpx:S.mg?mpMax():0,band:kind==='fight'?(S.inv.band||0):0,
      fhp:0,ph:1,guard:false,open:false,next:null,cur:null,beats:[],fx:[],lock:0,turn:0,tg:0,tut:kind==='tut'?0:null,last:null,q:null,
      S:{dodge:0,parry:0,hit:0,graze:0,whiff:0,full:0,ofs:[],perf:0,qte:0}};
-  G.fmax=Math.round(bfoe().hp*(kind==='fight'?foeHpM():1));G.pay=kind==='fight'&&typeof payFinal==='function'&&payFinal(G.foe)?payLines():[];if(G.pay.length)G.fmax=Math.round(G.fmax*(1-.05*G.pay.length));G.fhp=G.fmax;G.bandU=0;G.shmax=kind==='fight'&&bfoe()&&(bfoe().boss||bfoe().tier>=3)?(bfoe().boss?(G.foe==='lamp'?4:6):4):0;G.sh=G.shmax;G.brk=0;G.pack=null;G.atkQ=null;if(kind==='fight')pkInit(extra);if(kind==='fight'&&S.cHurt&&S.cHurt===S.party){G.hurtC=S.party;S.cHurt=null}if(kind==='fight'&&lin('p',0))G.slow=1;
+  G.fmax=Math.round(bfoe().hp*(kind==='fight'?foeHpM():1));G.pay=kind==='fight'&&typeof payFinal==='function'&&payFinal(G.foe)?payLines():[];G.payNo=kind==='fight'&&typeof payFinal==='function'&&payFinal(G.foe)?payNo():null;if(G.pay.length)G.fmax=Math.round(G.fmax*(1-.05*G.pay.length));G.fhp=G.fmax;G.bandU=0;G.shmax=kind==='fight'&&bfoe()&&(bfoe().boss||bfoe().tier>=3)?(bfoe().boss?(G.foe==='lamp'?4:6):4):0;G.sh=G.shmax;G.brk=0;G.pack=null;G.atkQ=null;if(kind==='fight')pkInit(extra);if(kind==='fight'&&S.cHurt&&S.cHurt===S.party){G.hurtC=S.party;S.cHurtN=(S.cHurtN||1)-1;if(S.cHurtN<=0){S.cHurt=null;S.cHurtN=0}}if(kind==='fight'&&lin('p',0))G.slow=1;
   $('#bt').classList.add('on');$('#blog').innerHTML='';sizeCv();readCols();
   $('#bstop').hidden=kind==='fight'||(kind==='tut'&&!S.tutd);$('#bstop').textContent=kind==='tut'?'가르침 건너뛰기':'연습 끝내기';
   if(kind==='tut'){brender();tutStep()}
   else if(kind==='practice'){G.next=bpick();blog(S.mort===2?'박자 연습. 기억 속 모르텐이 막대를 휘두른다. 피해는 없다.':'박자 연습. 모르텐이 막대를 휘두른다. 피해는 없다.');brender();setTimeout(()=>{if(G.on&&G.st==='wait')enemyTurn()},900)}
-  else{const F=bfoe(),BP=G.kind==='fight'&&BOSSP[G.foe];G.next=bpick();brender();bov(BP?`<p class="bep">${BP.ep}</p><h2>${F.n}</h2><div class="bpre">${preH(BP.pre)}</div><p class="m">${F.intro}</p>`+(G.pay&&G.pay.length?`<div class="bpay">${G.pay.map(t=>`<p class="m">${t}</p>`).join('')}</div>`:'')+bbtns([['fgo','맞선다',1]]):`<h2>${F.n}</h2><p>${F.intro}</p>${F.tier>1?'<p class="m">밤이 깊어졌다. 박자가 빨라진다.</p>':''}`+(G.pay&&G.pay.length?`<div class="bpay">${G.pay.map(t=>`<p class="m">${t}</p>`).join('')}</div>`:'')+bbtns([['fgo','맞선다',1]]))}
+  else{const F=bfoe(),BP=G.kind==='fight'&&BOSSP[G.foe];G.next=bpick();brender();bov(BP?`<p class="bep">${BP.ep}</p><h2>${F.n}</h2><div class="bpre">${preH(BP.pre)}</div><p class="m">${F.intro}</p>`+(G.pay&&G.pay.length||G.payNo?`<div class="bpay">${(G.pay||[]).map(t=>`<p class="m">${t}</p>`).join('')}${G.payNo?`<p class="m">${josa(cn(G.payNo),'은','는')} 같은 밤에 입은 상처가 아직 낫지 않았다. 문 밖에서 기다린다.</p>`:''}</div>`:'')+bbtns([['fgo','맞선다',1]]):`<h2>${F.n}</h2><p>${F.intro}</p>${F.tier>1?'<p class="m">밤이 깊어졌다. 박자가 빨라진다.</p>':''}`+(G.pay&&G.pay.length||G.payNo?`<div class="bpay">${(G.pay||[]).map(t=>`<p class="m">${t}</p>`).join('')}${G.payNo?`<p class="m">${josa(cn(G.payNo),'은','는')} 같은 밤에 입은 상처가 아직 낫지 않았다. 문 밖에서 기다린다.</p>`:''}</div>`:'')+bbtns([['fgo','맞선다',1]]))}
   requestAnimationFrame(bloop);
 }
 function bpick(){
@@ -4947,16 +4947,18 @@ function r4Mark(k){const r=S&&S.route,P=r&&P2K[r];if(!P||!P.has(k))return;S.r4o=
 /* v130 같은 밤에 두 곳(4막 2부, 갈래마다 한 번): 내가 한 곳 · 다른 곳에는 동료 하나. 맞는 동료이고 호감 「난롯불」(6단계) 이상이면 잘 풀리고, 아니면 반만 풀리고 동료가 다쳐 다음 싸움 한 번을 쉰다(S.cHurt). S.twin={a,b: me|good|half|none} */
 const TWIN={
  shep:{h:'종이 두 번 울리는 밤',i:'<p>저택 문을 두드리는 소리가 두 번 겹친다. 흰 옷 사제 둘이 숨을 몰아쉰다.</p>',
-  a:{n:'구호소의 불',d:'교단 구역 구호소에 불이 났다. 마르테가 안에 있다.',fit:['ibre','barg'],me:'연기 속에서 마르테의 숨소리를 찾는다. 하나. 둘. 노인이 아이 숨을 세듯 내가 노인의 숨을 센다. 마르테를 업고 나오자 등 뒤에서 들보가 내려앉는다.',good:'@ 무너지는 문짝을 어깨로 받치고 마르테를 안아 나왔다. 그을린 팔을 내밀며 아무렇지 않은 얼굴을 한다.',half:'@ 마르테를 구해 나왔지만 들보에 팔을 다쳤다. 붕대를 감은 채 웃으려다 얼굴을 찡그린다.',none:'구호소는 반쯤 탔다. 마르테는 이웃들 손에 겨우 나왔다. 빵 굽던 화덕이 무너졌다.'},
-  b:{n:'고해소 뒤뜰',d:'레안 무리가 흰 옷 사제 하나를 붙잡았다. 이단 편을 든 벌로 그의 기억을 덜어 내려 한다.',fit:['kirien','kasimir'],me:'뒤뜰 담장을 넘자 레안이 향로를 든 채 굳는다. 사제를 등 뒤로 감춘다. 레안이 한참 나를 보다가 향로를 내린다. “…목자께서 아실 거다.”',good:'@ 뒤뜰 그늘에서 레안 무리를 흩어 놓고 사제를 데려왔다. 사제가 고맙다며 동료의 손을 오래 놓지 않았다고 한다.',half:'@ 사제를 데려오기는 했다. 대신 향로에 맞아 이마가 찢어졌다.',none:'아무도 가지 못했다. 이튿날 그 사제는 자기가 왜 흰 옷을 입었는지 기억하지 못했다.'}},
+  a:{n:'구호소의 불',d:'교단 구역 구호소에 불이 났다. 마르테가 안에 있다.',fit:['ibre','barg'],me:'연기 속에서 마르테의 숨소리를 찾는다. 하나. 둘. 노인이 아이 숨을 세듯 내가 노인의 숨을 센다. 마르테를 업고 나오자 등 뒤에서 들보가 내려앉는다.',good:'@ 무너지는 문짝을 어깨로 받치고 마르테를 안아 나왔다. 그을린 팔을 내밀며 아무렇지 않은 얼굴을 한다.',half:'@ 마르테를 업고 나왔다. 안쪽 방의 늙은 빵장수는 끝내 나오지 못했다. 그을린 팔에 붕대를 감은 채 아무 말도 하지 않는다.',hep:'교단 구역 구호소의 빵 굽는 사람이 바뀌었다. 마르테는 아침마다 옛 빵장수의 화덕 자리에 빵 한 조각을 둔다.',none:'구호소는 반쯤 탔다. 마르테는 이웃들 손에 겨우 나왔다. 빵 굽던 화덕이 무너졌다.'},
+  b:{n:'고해소 뒤뜰',d:'레안 무리가 흰 옷 사제 하나를 붙잡았다. 이단 편을 든 벌로 그의 기억을 덜어 내려 한다.',fit:['kirien','kasimir'],me:'뒤뜰 담장을 넘자 레안이 향로를 든 채 굳는다. 사제를 등 뒤로 감춘다. 레안이 한참 나를 보다가 향로를 내린다. “…목자께서 아실 거다.”',good:'@ 뒤뜰 그늘에서 레안 무리를 흩어 놓고 사제를 데려왔다. 사제가 고맙다며 동료의 손을 오래 놓지 않았다고 한다.',half:'@ 사제를 데려오기는 했다. 레안의 향로가 먼저 닿았다. 사제는 제 어머니 이름을 잃었다. 이마가 찢어진 채 그 사제 곁을 밤새 지켰다고 한다.',hep:'흰 옷 사제 하나는 어머니 이름 칸을 비워 둔 채 축일 명부에 제 이름을 올린다.',none:'아무도 가지 못했다. 이튿날 그 사제는 자기가 왜 흰 옷을 입었는지 기억하지 못했다.'}},
  ret:{h:'두 개의 불',i:'<p>맨발 아이 하나와 하얀 요양소 견습 학자 하나가 같은 시각에 대문을 두드린다.</p>',
-  a:{n:'천막촌의 첫 줄',d:'천막촌 끝에서 맨발들이 아이 하나의 이마에 첫 줄을 그으려 한다.',fit:['kirien','eno'],me:'재 그릇을 든 손목을 붙잡는다. 맨발들이 나를 보고 무릎을 꿇는다. 돌아오는 이가 막으니 아무도 그 아이 이마를 건드리지 못한다. 아이 이마에 재 대신 내 손바닥 온기가 남는다.',good:'@ 아이를 데리고 천막촌을 빠져나왔다. 아이는 제 이름을 세 번 말해 보고서야 울음을 그쳤다고 한다.',half:'@ 아이를 데려오기는 했다. 맨발들에게 붙들려 팔목에 재를 뒤집어썼다.',none:'아무도 가지 못했다. 아이 이마에 첫 줄이 그어졌다. 아이는 그 밤 무엇을 잊었는지 모른다.'},
-  b:{n:'요양소 뒷문',d:'정화자들이 요양소에서 깨어난 사람들을 다시 실어 가려 한다.',fit:['oswin','ibre'],me:'뒷문 앞에 선다. 정화자들이 수배서 속 얼굴을 알아보고 물러선다. 깨어난 사람들이 내 등 뒤에 줄을 선다. 이름을 받은 사람들이다.',good:'@ 뒷문을 막아 서서 정화자들을 돌려보냈다. 깨어난 사람들의 이름을 하나씩 장부에 적어 두었다고 한다.',half:'@ 몇은 지켰다. 둘은 결국 마차에 실렸다.',none:'아무도 가지 못했다. 깨어난 사람들은 다시 유리관에 누웠다.'}},
+  a:{n:'천막촌의 첫 줄',d:'천막촌 끝에서 맨발들이 아이 하나의 이마에 첫 줄을 그으려 한다.',fit:['kirien','eno'],me:'재 그릇을 든 손목을 붙잡는다. 맨발들이 나를 보고 무릎을 꿇는다. 돌아오는 이가 막으니 아무도 그 아이 이마를 건드리지 못한다. 아이 이마에 재 대신 내 손바닥 온기가 남는다.',good:'@ 아이를 데리고 천막촌을 빠져나왔다. 아이는 제 이름을 세 번 말해 보고서야 울음을 그쳤다고 한다.',half:'@ 아이를 데려오기는 했다. 이마에 반 줄이 이미 그어져 있었다. 아이는 제 동생 이름을 기억하지 못한다. 재를 뒤집어쓴 팔로 아이 손을 끝내 놓지 않았다고 한다.',hep:'천막촌의 한 아이는 이마에 반쯤 그어진 줄을 앞머리로 가리고 산다. 동생이 부르면 한 박자 늦게 돌아본다.',none:'아무도 가지 못했다. 아이 이마에 첫 줄이 그어졌다. 아이는 그 밤 무엇을 잊었는지 모른다.'},
+  b:{n:'요양소 뒷문',d:'정화자들이 요양소에서 깨어난 사람들을 다시 실어 가려 한다.',fit:['oswin','ibre'],me:'뒷문 앞에 선다. 정화자들이 수배서 속 얼굴을 알아보고 물러선다. 깨어난 사람들이 내 등 뒤에 줄을 선다. 이름을 받은 사람들이다.',good:'@ 뒷문을 막아 서서 정화자들을 돌려보냈다. 깨어난 사람들의 이름을 하나씩 장부에 적어 두었다고 한다.',half:'@ 뒷문을 지키다 밀려났다. 깨어난 사람 둘이 결국 마차에 실렸다. 그 둘 가운데 하나는 내가 이름을 지어 준 사람이다. 장부에 그 이름을 적고 줄을 긋지 못했다고 한다.',hep:'하얀 요양소 유리관 둘에는 아직 사람이 누워 있다. 꼬리표에는 내가 지어 준 이름이 적혀 있다.',none:'아무도 가지 못했다. 깨어난 사람들은 다시 유리관에 누웠다.'}},
  ext:{h:'밸브와 아이',i:'<p>하수구 아이 하나가 숨을 헐떡이며 부엌으로 뛰어든다. 같은 시각 브리타가 쪽지를 보낸다.</p>',
-  a:{n:'헌병 초소의 아이',d:'밸브 열쇠를 목에 건 아이가 헌병 초소에 붙잡혔다.',fit:['kasimir','barg'],me:'초소 문을 두드린다. 헌병이 아이 목의 열쇠를 들어 보인다. “이게 뭔지 알면 데려가.” “밸브 열쇠야. 내 거야.” 헌병이 한참 웃고 아이를 내준다. 열쇠는 돌려주지 않는다.',good:'@ 초소에서 아이를 데려왔다. 열쇠까지 되찾아 아이 목에 다시 걸어 주었다고 한다.',half:'@ 아이는 데려왔다. 헌병과 실랑이하다 손목을 삐었다.',none:'아무도 가지 못했다. 아이는 초소에서 하룻밤을 떨고 이튿날 풀려났다. 열쇠는 돌아오지 않았다.'},
-  b:{n:'오늘 밤의 밸브',d:'오늘 밤 돌리지 않으면 그 구역 관이 다시 채워진다. 꺼지는 날이 하루 늦어진다.',fit:['eno','ibre'],me:'얼어붙은 밸브에 외투를 감고 온몸으로 돌린다. 관 속에서 마지막 불이 숨을 내쉰다. 골목 등이 하나씩 꺼진다.',good:'@ 밸브를 제때 돌렸다. 꺼진 골목 끝에서 사람들이 촛불을 켜는 걸 보고 돌아왔다고 한다.',half:'@ 밸브를 돌리기는 했다. 손바닥 살갗이 쇠에 붙어 벗겨졌다.',none:'아무도 가지 못했다. 그 구역은 하루를 더 가스등 아래 있었다.'}}};
+  a:{n:'헌병 초소의 아이',d:'밸브 열쇠를 목에 건 아이가 헌병 초소에 붙잡혔다.',fit:['kasimir','barg'],me:'초소 문을 두드린다. 헌병이 아이 목의 열쇠를 들어 보인다. “이게 뭔지 알면 데려가.” “밸브 열쇠야. 내 거야.” 헌병이 한참 웃고 아이를 내준다. 열쇠는 돌려주지 않는다.',good:'@ 초소에서 아이를 데려왔다. 열쇠까지 되찾아 아이 목에 다시 걸어 주었다고 한다.',half:'@ 아이를 데려오기는 했다. 열쇠는 헌병 손에 남았다. 그 열쇠로 헌병대가 꺼 둔 밸브 하나를 다시 열었다. 삔 손목을 감싼 채 고개를 들지 못한다.',hep:'헌병대가 다시 연 밸브 하나 때문에 한 골목은 그해 겨울 내내 가스등 아래 있었다.',none:'아무도 가지 못했다. 아이는 초소에서 하룻밤을 떨고 이튿날 풀려났다. 열쇠는 돌아오지 않았다.'},
+  b:{n:'오늘 밤의 밸브',d:'오늘 밤 돌리지 않으면 그 구역 관이 다시 채워진다. 꺼지는 날이 하루 늦어진다.',fit:['eno','ibre'],me:'얼어붙은 밸브에 외투를 감고 온몸으로 돌린다. 관 속에서 마지막 불이 숨을 내쉰다. 골목 등이 하나씩 꺼진다.',good:'@ 밸브를 제때 돌렸다. 꺼진 골목 끝에서 사람들이 촛불을 켜는 걸 보고 돌아왔다고 한다.',half:'@ 밸브를 돌리다 손을 놓쳤다. 반쯤 열린 관에서 가스가 샜다. 골목 사람 셋이 이튿날 정오까지 깨어나지 못했다. 손바닥 살갗이 쇠에 붙어 벗겨졌다.',hep:'반쯤 열린 밸브가 있던 골목 사람 셋은 그 밤을 기억하지 못한다. 그날 이름 셋이 가스와 함께 샜다.',none:'아무도 가지 못했다. 그 구역은 하루를 더 가스등 아래 있었다.'}}};
 const twinDue=()=>!!(S&&S.route&&TWIN[S.route]&&!S.twin&&!S.end&&(S.r4o||[]).length>=3);
 const twinOK=(r)=>r==='me'||r==='good';
+const TWINH={kirien:'…냄새로 찾았는데 한 걸음 늦었어. 그 한 걸음이 계속 코에 남아.',oswin:'제 장부에 처음으로 적지 못한 줄이 생겼습니다. 지우지도 못하겠군요.',barg:'…내 칼이 늦었다. 변명은 없다.',ibre:'셈이 하나 모자랍니다. 제가 센 셈입니다.',kasimir:'대신 서는 일은 잘하는데 이번엔 제가 서지 못했습니다.',eno:'물이 늦게 흘렀어요. 제가 늦었어요.'};
+const twinHalf=()=>S.twin&&S.twin.c&&(S.twin.a==='half'||S.twin.b==='half')?S.twin.c:null;
 function twinLine(){const T=S.twin,D=S.route&&TWIN[S.route];if(!T||!D)return '';const x=['a','b'].filter(k=>!twinOK(T[k]))[0];return x?`<p class="m">${D[x].n}의 밤이 아직 마음에 걸린다. ${D[x].none&&T[x]==='none'?'그날 아무도 가지 못했다.':'반만 막았다.'}</p>`:''}
 function R4EP(k){const o=S.r4o||[],f=o[0],L=[];
   if(/^shep/.test(k)){
@@ -4970,7 +4972,7 @@ function R4EP(k){const o=S.r4o||[],f=o[0],L=[];
   if(/^ext/.test(k)){const d=(S.xdk||[]).filter(x=>x!=='street'&&x!=='square')[0];
     if(d==='docks')L.push('도시에서 가장 먼저 어두워진 곳은 부두였다. 짐배의 등잔이 그 겨울의 첫 불빛이 되었다.');else if(d==='academy')L.push('가장 먼저 어두워진 곳은 학술원 언덕이었다. 유리관에서 나온 사람들이 그 겨울 처음으로 별을 셌다.');else if(d==='works'||d==='mill'||d==='furn')L.push('가장 먼저 꺼진 것은 3번 노였다. 하칸골 일꾼들은 그날을 노가 숨을 멈춘 날이라 부른다.');
     if(S.xtKid)L.push('밸브 열쇠를 목에 걸었던 아이들은 지금도 그 열쇠를 버리지 않는다.')}
-  const T=S.twin,D=S.route&&TWIN[S.route];if(T&&D)['a','b'].forEach(x=>{const r=T[x];if(r==='me')L.push(`${D[x].n}의 밤에 내가 간 곳은 끝까지 지켜졌다.`);else if(r==='good')L.push(`${D[x].n}의 밤을 맡았던 ${cn(T.c)}은(는) 그 일을 길게 말하지 않는다. 묻는 사람에게 손을 들어 보일 뿐이다.`.replace('은(는)',josa(cn(T.c),'은','는').slice(cn(T.c).length)));else if(r==='none')L.push(D[x].none)});
+  const T=S.twin,D=S.route&&TWIN[S.route];if(T&&D)['a','b'].forEach(x=>{const r=T[x];if(r==='me')L.push(`${D[x].n}의 밤에 내가 간 곳은 끝까지 지켜졌다.`);else if(r==='good')L.push(`${D[x].n}의 밤을 맡았던 ${cn(T.c)}은(는) 그 일을 길게 말하지 않는다. 묻는 사람에게 손을 들어 보일 뿐이다.`.replace('은(는)',josa(cn(T.c),'은','는').slice(cn(T.c).length)));else if(r==='half'&&D[x].hep)L.push(D[x].hep);else if(r==='none')L.push(D[x].none)});
   if(S.ogT&&typeof OGT!=='undefined'&&OGT[S.og])L.push(OGT[S.og].ep[S.ogT-1]);
   return L}
 function endShow(k,lead){const E=ENDS[k],g=E.g?1:0;S.end=k;jr(`엔딩 「${E.n}」.`);log(`엔딩 「${E.n}」에 닿았다.`);save();
@@ -5056,12 +5058,12 @@ Object.assign(SCENE,{
   ev(D.h,`<p>${X.n}에 누구를 보낼까. ${X.d}</p><p class="m">맞는 동료이고 서로 깊이 믿는 사이(호감 「난롯불」 이상)면 잘 풀린다. 그렇지 않으면 반만 풀리고 그 동료가 다친다.</p>`,
    cs.map(c=>[`${cn(c)}을(를) 보낸다`.replace('을(를)',josa(cn(c),'을','를').slice(cn(c).length))+`<small>${X.fit.includes(c)?'이 일에 맞는다':'그저 그렇다'} · ${affLbl(c)}</small>`,()=>SCENE.twinGo(me,c)]).concat([['아무도 보내지 않는다',()=>SCENE.twinGo(me,null)]]))},
  twinGo:(me,c)=>{const D=TWIN[S.route],o=me==='a'?'b':'a',X=D[o],r=!c?'none':(X.fit.includes(c)&&affTier(c)>=6?'good':'half');
-  S.twin={[me]:'me',[o]:r,c};if(c){aff(c,r==='good'?3:1);if(r==='half')S.cHurt=c}
+  S.twin={[me]:'me',[o]:r,c};if(c){aff(c,r==='good'?3:-2);if(r==='half'){S.cHurt=c;S.cHurtN=2}}
   if(S.route==='shep'){if(twinOK(S.twin.b))S.idT=(S.idT||0)+1}
-  if(S.route==='ext'&&S.twin.b==='none')S.twinLate=1;
+  if(S.route==='ext'&&(S.twin.b==='none'||S.twin.b==='half'))S.twinLate=1;
   jr(`${D.h}. 내가 ${D[me].n}에 갔다. ${X.n}에는 ${c?cn(c)+'('+({good:'잘 풀렸다',half:'반만 풀렸다'})[r]+')':'아무도 가지 못했다'}.`);save();
   const rep2=c?X[r].replace('@',josa(cn(c),'이','가')):X.none;
-  ev(D.h,`<p>${D[me].n}.</p><p class="m">${D[me].me}</p><p class="m">새벽에 저택으로 돌아온다.</p><p class="m">${rep2}</p>`+(r==='half'?`<p class="m">${josa(cn(c),'은','는')} 다음 싸움 한 번은 쉬어야 한다.</p>`:''),[['날이 밝는다',null]],1)}
+  ev(D.h,`<p>${D[me].n}.</p><p class="m">${D[me].me}</p><p class="m">새벽에 저택으로 돌아온다.</p><p class="m">${rep2}</p>`+(r==='half'?`<p>${cn(c)} — “${TWINH[c]}”</p><p class="m">${josa(cn(c),'은','는')} 다음 싸움 두 번을 쉬어야 한다. 마지막 싸움까지 상처가 남는다.</p>`:''),[['날이 밝는다',null]],1)}
 });
 Object.assign(CMD,{htalk:()=>{if(!S.act&&hGuest())SCENE.htalk()},sh1:()=>{if(!S.act&&S.route==='shep'&&S.sh===1)SCENE.sh1()},sh2:()=>{if(!S.act&&S.route==='shep'&&S.sh===2){r4Mark('sh2');SCENE.sh2()}},sh3:()=>{if(!S.act&&S.route==='shep'&&S.sh===3)SCENE.sh3()},sh4:()=>{if(!S.act&&S.route==='shep'&&S.sh===4&&!S.end)SCENE.sh4()}});
 
@@ -5580,7 +5582,8 @@ const payN=()=>Object.keys(PAYR).filter(id=>(S.pay||{})[id]===S.route&&payOK(id)
 function payScene(id){const R=PAYR[id][S.route],L=R.slice(0,-1).concat([PAYE[id][S[QEND[id]]],R[R.length-1]]),T=`${cn(id)} — 결실`;
   seq(id,T,L,h=>tev(id,T,h,[['고마워',()=>{(S.pay=S.pay||{})[id]=S.route;aff(id,2);jr(`${josa(cn(id),'이','가')} 마지막 길을 거들겠다고 했다.`);save();tev(id,T,'<p class="m">마지막 불 앞에서 함께하겠다고 한다.</p>',[['곁에 있는다',null]])}]]))}
 const payFinal=foe=>S.route&&(S.c3||0)>=4&&(foe==='haldF'||foe==='oldB'||(foe==='ulrik'&&S.route==='shep'&&S.shc==='follow'));
-const payLines=()=>Object.keys(PAYR).filter(id=>(S.pay||{})[id]===S.route&&payOK(id)).map(id=>S.route==='shep'&&S.shc==='keep'&&typeof PAYK!=='undefined'&&PAYK[id]?PAYK[id]:PAYH[id][S.route]);
+const payNo=()=>{const c=typeof twinHalf==='function'&&twinHalf();return c&&(S.pay||{})[c]===S.route&&payOK(c)?c:null};
+const payLines=()=>Object.keys(PAYR).filter(id=>(S.pay||{})[id]===S.route&&payOK(id)&&id!==payNo()).map(id=>S.route==='shep'&&S.shc==='keep'&&typeof PAYK!=='undefined'&&PAYK[id]?PAYK[id]:PAYH[id][S.route]);
 /* ===== 3막 「일곱 의자의 이름」 (v076) — 잊은 사람 뒤, 마지막 잔 앞. 이름판 조각 → 판 넷 → 이데른의 첫 흔들림 → 운반 일지 → 막힌 물길 → 세레인의 이름. 셋째~여섯째 마법사는 이름과 한 일만 밝히고 행방은 남겨 둔다(사용자). 코스마는 마법사가 아니다(사용자) ===== */
 const c3Base=()=>S.a3&&(typeof brDone!=='function'||brDone())&&((S.rq||0)>=3||!(S.rqId||S.amn));
 const N7P={dome:{no:'셋째',n:'오르테아',d:'유리에 처음 금을 그었다',back:'남쪽 바다 건너. 돌아오지 않음.',foe:'clock',cog:['tag','jobAc'],
@@ -6005,7 +6008,17 @@ Object.assign(CMD,{
 });
 
 /* ===== 저택의 동료들 (v061, 사용자: 동료끼리 대화·말다툼·질투) — 저택에 있으면 가끔 거실에서 말소리가 들린다(S.duo, 쿨다운 S.duoT 20분).
-   chat: 엿듣기(둘 다 +1) · argue: 편들기(편든 쪽 +3, 다른 쪽 −1, 말리면 둘 다 +1) · 질투(JEAL): 호감 50 넘는 동료가 나와 더 가까운 동료를 볼 때 */
+   chat: 엿듣기(둘 다 +1) · argue: 편들기(편든 쪽 +3, 다른 쪽 −1, 말리기는 DUOMT 참고) · 질투(JEAL): 호감 50 넘는 동료가 나와 더 가까운 동료를 볼 때 */
+/* v136 말리기: 둘 다 호감 「등잔불」(5단계) 이상이면 말이 먹혀 둘 다 +1 · 하나만이면 그쪽 +1 · 다른 쪽 −1(기울었다고 여긴다) · 둘 다 아래면 둘 다 −1 (사용자: 말리기가 늘 +1이면 모두 말리기만 고른다) */
+const DUOMT=5;
+const DUOMX={kirien:'…넌 결국 저쪽 편이잖아. 냄새로 다 알아.',oswin:'말리셨다고 적겠습니다. 누구 쪽에 가까웠는지는 각주로 남기지요.',barg:'…말리는 손이 어느 쪽으로 기우는지는 봤다.',ibre:'공평하게 말리셨습니다. 셈은 그렇게 안 나옵니다만.',kasimir:'중재에도 기울기가 있군요. 촛불처럼요.',eno:'말소리가 저쪽으로 흘렀어요. 저도 다 들었어요.'};
+const DUOF={
+ osKas:['*둘이 동시에 나를 돌아본다.','카시미르 — 집주인께서 끼어드실 일은 아닙니다.','오스윈 — 동감입니다. 드물게 저도 같은 의견이군요.','*둘이 각자 다른 문으로 나간다. 벽난로 앞에 나만 남는다.'],
+ bargKir:['키리엔 — 넌 빠져. 이건 네 얘기라서 더 그래.','바르그 — …여우 말이 맞다. 네가 말리면 우리가 할 말이 없어진다.','*키리엔이 문을 세게 닫고 나간다. 바르그는 창가로 돌아앉는다.'],
+ ibreKas:['이브레 — 말리지 마십시오. 이건 셈이 맞을 때까지 해야 하는 얘기입니다.','카시미르 — 그대가 가운데 서면 둘 다 칼을 거둬야 하지요. 오늘은 거두고 싶지 않습니다.','*둘이 말을 멈춘다. 대신 서로를 보지도 않는다.'],
+ kirOsw:['키리엔 — 또 그 얼굴. 다 잘 되자는 얼굴.','오스윈 — 정정하자면 아무것도 정하지 않겠다는 얼굴입니다.','*둘이 처음으로 같은 쪽을 본다. 나를 보고 있다. 좋은 뜻은 아니다.'],
+ oswBarg:['바르그 — 같은 거 아니다.','오스윈 — 같은 게 아닙니다. 같다고 하시면 둘 다 틀린 겁니다.','*바르그가 끈을 손목에 감고 나간다. 오스윈은 쓰던 장을 찢어 접는다.'],
+ bargKas:['바르그 — 등 뒤에 둘이 서면 하나는 등에 칼을 꽂는다.','카시미르 — 오늘만은 늙은 늑대 말에 동의합니다. 자리는 하나입니다.','*둘이 동시에 등을 돌린다. 현관 계단에 아무도 남지 않는다.']};
 const DUO=[
  {id:'osKas',k:'argue',a:'oswin',b:'kasimir',h:'붉은 물',w:s=>true,
   p:['*거실 벽난로 앞. 오스윈이 카시미르의 붉은 병을 가스등에 비춰 보려다 손목을 잡힌다.','카시미르 — 남의 병을 함부로 들여다보는 건 무례입니다. 이백 년 전에도 그랬고 지금도 그렇습니다.','오스윈 — 무례는 인정합니다. 하지만 학자로서 묻는 겁니다. 그 물이 당신에게서 무엇을 가져가는지 아십니까.','카시미르 — 시간을 가져가지요. 대가로 시간을 줍니다. 공정한 거래입니다.','오스윈 — 이름도 가져갑니다. 그건 거래 장부에 적혀 있지 않더군요.','*둘이 동시에 나를 본다.'],
@@ -6083,7 +6096,12 @@ Object.assign(SCENE,{
   S.duo[d.id]=1;const A=cn(d.a),Bn=cn(d.b),H=`거실의 목소리 — ${d.h}`;
   const body=duoLn(d.p);
   if(d.k==='chat'){aff(d.a,1);aff(d.b,1);jr(`${josa(A,'과','와')} ${josa(Bn,'이','가')} 나누는 이야기를 엿들었다. 「${d.h}」`);ev(H,body,[['조용히 자리를 뜬다',null]],1);return}
-  ev(H,body,[[d.A[0],()=>{aff(d.a,3);aff(d.b,-1);SCENE.duoR(H,d,d.A[1],`${josa(A,'과','와')} ${josa(Bn,'이','가')} 다퉜다. ${A} 편을 들었다.`)}],[d.Bs[0],()=>{aff(d.b,3);aff(d.a,-1);SCENE.duoR(H,d,d.Bs[1],`${josa(A,'과','와')} ${josa(Bn,'이','가')} 다퉜다. ${Bn} 편을 들었다.`)}],[d.M[0],()=>{aff(d.a,1);aff(d.b,1);SCENE.duoR(H,d,d.M[1],`${josa(A,'과','와')} ${josa(Bn,'이','가')} 다퉜다. 둘 다 말렸다.`)}]])},
+  ev(H,body,[[d.A[0],()=>{aff(d.a,3);aff(d.b,-1);SCENE.duoR(H,d,d.A[1],`${josa(A,'과','와')} ${josa(Bn,'이','가')} 다퉜다. ${A} 편을 들었다.`)}],[d.Bs[0],()=>{aff(d.b,3);aff(d.a,-1);SCENE.duoR(H,d,d.Bs[1],`${josa(A,'과','와')} ${josa(Bn,'이','가')} 다퉜다. ${Bn} 편을 들었다.`)}],[d.M[0],()=>SCENE.duoM(H,d,A,Bn)]])},
+ duoM:(H,d,A,Bn)=>{const ta=affTier(d.a),tb=affTier(d.b),J=`${josa(A,'과','와')} ${josa(Bn,'이','가')} 다퉜다. 둘 다 말렸다`;
+  if(ta>=DUOMT&&tb>=DUOMT){aff(d.a,1);aff(d.b,1);SCENE.duoR(H,d,d.M[1],J+'.');return}
+  if(ta<DUOMT&&tb<DUOMT){aff(d.a,-1);aff(d.b,-1);SCENE.duoR(H,d,DUOF[d.id]||['*둘이 동시에 나를 돌아본다. 그리고 각자 다른 문으로 나간다.'],J+'. 둘 다 내 말을 듣지 않았다.');return}
+  const hi=ta>=DUOMT?d.a:d.b,lo=hi===d.a?d.b:d.a;aff(hi,1);aff(lo,-1);
+  SCENE.duoR(H,d,[`*${josa(cn(hi),'은','는')} 고개를 끄덕인다. ${josa(cn(lo),'은','는')} 대답 없이 나를 본다.`,`${cn(lo)} — ${DUOMX[lo]}`,`*${josa(cn(lo),'이','가')} 먼저 자리를 뜬다.`],J+`. ${josa(cn(lo),'은','는')} 내가 ${cn(hi)} 쪽으로 기울었다고 여겼다.`)},
  duoR:(H,d,L,j)=>{jr(j);save();ev(H,duoLn(L),[['자리를 뜬다',null]],1)},
  duoE:(id,L,j)=>{jr(j);save();seq(id,'',L,h=>tev(id,'',h,[['이야기를 마친다',null]]))}
 });

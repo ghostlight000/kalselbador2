@@ -67,10 +67,18 @@ with sync_playwright() as p:
     s=E(pg,"window.__k2.S");assert s['twin']['a']=='me' and s['twin']['b']=='good' and s['twin']['c']=='eno' and not s.get('cHurt')
     assert pg.locator('.M button[data-c=twin]').count()==0
     L=E(pg,"R4EP('extF')");assert any('에노는 그 일을 길게' in x for x in L),L
-    # 맞지 않는 동료면 반만 풀리고 다음 싸움 한 번 쉰다
-    E(pg,"()=>{const K=window.__k2;K.S.twin=null;K.render()}");pg.click('.M button[data-c=twin]');choose(pg,'내가 헌병 초소의 아이에 간다');choose(pg,'바르그를 보낸다');t=pg.inner_text('#ov');assert '다음 싸움 한 번은 쉬어야' in t,t;okpop(pg)
-    assert E(pg,"window.__k2.S.cHurt")=='barg'
+    # 맞지 않는 동료면 반만 풀린다(v136): 호감 −2 · 다음 싸움 두 번 쉼 · 엔딩 한 줄 · 마지막 싸움에서 거들지 못함 · 꺼지는 날이 늦음
+    a0=E(pg,"window.__k2.S.aff.barg")
+    E(pg,"()=>{const K=window.__k2;K.S.twin=null;K.render()}");pg.click('.M button[data-c=twin]');choose(pg,'내가 헌병 초소의 아이에 간다');choose(pg,'바르그를 보낸다');t=pg.inner_text('#ov');assert '다음 싸움 두 번을 쉬어야' in t and '내 칼이 늦었다' in t and '골목 사람 셋' in t,t;okpop(pg)
+    assert E(pg,"window.__k2.S.cHurt")=='barg' and E(pg,"window.__k2.S.aff.barg")==a0-2 and E(pg,"window.__k2.S.twinLate")==1
+    L=E(pg,"R4EP('extF')");assert any('이름 셋이 가스와 함께' in x for x in L),L
+    E(pg,"()=>{const K=window.__k2;K.S.party='barg';K.startBattle('fight','dog')}");assert E(pg,"bcomp()") is None and E(pg,"window.__k2.S.cHurt")=='barg'
+    E(pg,"()=>{window.__k2.endBattle('fight')}");pg.wait_for_timeout(200)
     E(pg,"()=>{const K=window.__k2;K.S.party='barg';K.startBattle('fight','dog')}");assert E(pg,"bcomp()") is None and E(pg,"window.__k2.S.cHurt") is None
+    E(pg,"()=>{window.__k2.endBattle('fight')}");pg.wait_for_timeout(200)
+    # 결실을 받은 동료라면 마지막 싸움에서 빠지고 한 줄이 남는다
+    E(pg,"()=>{const K=window.__k2;K.S.pay={eno:'ext',barg:'ext'};K.S.bqe='new'}")
+    ids=E(pg,"payLines().length");no=E(pg,"payNo()");assert no in ('barg',None),no
     print('errors',errs);assert not errs
     b.close()
 print('ALL OK')
