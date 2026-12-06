@@ -447,7 +447,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v136';
+const K='kalsel2',VER='v137';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -2007,6 +2007,8 @@ function sxActs(){const out=[];Object.entries(SX).forEach(([id,D])=>{const q=sxQ
   Object.entries(SX).forEach(([id,D])=>{const q=sxQ(id);if(!q||q.e)return;const st=D.steps[q.i];if(st&&st.col&&st.col.alt===S.loc&&sxHave(st)<st.col.n)out.push(B('sxcol',st.col.altB[0],{a:id,sub:st.col.altB[1]+` (${sxHave(st)}/${st.col.n})`,dis:!!S.act}))});return out}
 /* 탐사가 끝났을 때: 모으기 진행, 새 사건 발견. 돌려주는 값은 덧붙일 문장들 */
 function sxCol(id){const D=SX[id],q=sxQ(id);if(!D||!q||q.e)return;const st=D.steps[q.i];if(!st||!st.col||st.col.alt!==S.loc)return;const k=st.col.n-sxHave(st);if(k<=0)return;add(st.col.it,k);sxNext(id);save();ev(D.t,`<p>${st.col.say}</p><p class="m">${st.col.done}</p>`,[['자리를 뜬다',null]],1)}
+/* v137 모으기 단계에서 이미 필요한 만큼 가지고 있으면(상점 · 텃밭 · 다른 곳에서 얻음) 바로 다음 단계로 (사용자 제보: 서리이끼를 사 버려 퀘스트가 멈췄다) */
+function sxColCheck(){let ch=false;Object.entries(SX).forEach(([id,D])=>{const q=sxQ(id);if(!q||q.e)return;const st=D.steps[q.i];if(st&&st.col&&sxHave(st)>=st.col.n){sxNext(id);log(`${D.t} — ${st.col.done}`);ch=true}});if(ch)save();return ch}
 function sxExplore(at){const notes=[];let started=false;const on=!TEST||S.sxon;
   Object.entries(SX).forEach(([id,D])=>{const q=sxQ(id);
     if(q&&!q.e){const st=D.steps[q.i];if(st&&st.col&&st.col.at===at&&sxHave(st)<st.col.n&&Math.random()<st.col.p){add(st.col.it,1);notes.push(st.col.say+` (${sxHave(st)}/${st.col.n})`);
@@ -2328,7 +2330,7 @@ function add(id,n){S.inv[id]=(S.inv[id]||0)+n;if(S.inv[id]<=0)delete S.inv[id]}
 /* ===================== 저장 정화 (1편 scs/scrub) ===================== */
 const WTAG=/<\/?(?:b|i|em|strong|br|p|span)(?: class=(?:'[\w -]*'|"[\w -]*"|[\w-]+))?\s*\/?>/gi,sesc=t=>t.replace(/[<>]/g,'').replace(/['"`\\]/g,'’');
 function scs(x){let o='',i=0;x.replace(WTAG,(m,off)=>{o+=sesc(x.slice(i,off))+m;i=off+m.length;return m});return o+sesc(x.slice(i))}
-function scrub(v,d){d=d||0;if(d>40)return null;if(typeof v=='string')return scs(v);if(Array.isArray(v))return v.map(x=>scrub(x,d+1));if(v&&typeof v=='object'){const o={};for(const k of Object.keys(v)){if(!/^[\w:.\-]{1,64}$/.test(k)||k=='__proto__'||k=='constructor'||k=='prototype')continue;o[k]=scrub(v[k],d+1)}return o}return typeof v=='number'?(isFinite(v)?v:0):typeof v=='boolean'||v===null?v:null}
+function scrub(v,d){d=d||0;if(d>40)return null;if(typeof v=='string')return scs(v);if(Array.isArray(v))return v.map(x=>scrub(x,d+1));if(v&&typeof v=='object'){const o={};for(const k of Object.keys(v)){if(!/^[^<>"'`&\\]{1,120}$/.test(k)||k=='__proto__'||k=='constructor'||k=='prototype')continue;o[k]=scrub(v[k],d+1)}return o}return typeof v=='number'?(isFinite(v)?v:0):typeof v=='boolean'||v===null?v:null}
 
 /* ===================== 저장: 이 기기 + 계정 ===================== */
 let DBH=null,UID=null;
@@ -2995,7 +2997,7 @@ function tick(){if(typeof spGiftCheck==='function')spGiftCheck();
   if(CL.dirty&&CL.st=='on')cflush();
   titleTick();
   if(!S)return;
-  if(typeof ndCheck==='function'&&!G.on)ndCheck();
+  if(typeof ndCheck==='function'&&!G.on)ndCheck();if(!G.on&&!EV0&&typeof sxColCheck==='function'&&sxColCheck())render();
   if(AWAYCK&&S.gl)Object.keys(S.gl).forEach(k=>{const g=S.gl[k];if(!g.fn&&gpeek(k).full){g.fn=1;chime('w');log(`${KIDS[k].n}가 ${GSP[g.sp].n}에서 더 담을 데가 없다며 쉬고 있다.`);save()}});
   let ch=false;
   if(!AWAYCK&&!EV0&&!POP&&!G.on&&awayCheck())return;
