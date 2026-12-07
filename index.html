@@ -447,7 +447,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v141';
+const K='kalsel2',VER='v142';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -6567,7 +6567,7 @@ const fsize=(f,q)=>{const[a,b]=f.sz;return Math.round((a+(b-a)*Math.min(1,.15+.5
 function fishRecord(id,sz){S.fd=S.fd||{};const o=S.fd[id]||{n:0,mx:0,t:Date.now()},nw=!S.fd[id],rec=sz>o.mx;o.n++;if(rec)o.mx=sz;S.fd[id]=o;
   if(nw)jr(`물고기 도감에 「${FISH[id].n}」이 올랐다. ${sz}cm.`);return{nw,rec}}
 function fishLoot(id){const f=FISH[id];return f.r>=2?2:1}
-function fishTitleNew(sp){if(!fTitle(sp))return '';const T=FTITLE[sp];jr(`${FSPOT[sp].n}의 물고기를 다 만났다. 칭호 「${T[0]}」 — ${T[1]}`);let h=`<div class="card"><b>칭호 「${T[0]}」</b><p class="m">${FSPOT[sp].n}의 물고기를 다 만났다. ${T[1]}</p></div>`;if(fAll()){jr('물고기 서른을 다 만났다. 칭호 「물길을 아는 자」 — 낚시 판정 10% 넓어짐.');h+='<div class="card"><b>칭호 「물길을 아는 자」</b><p class="m">도감 서른 칸이 다 찼다. 낚시 판정이 10% 넓어진다.</p></div>'}return h}
+function fishTitleNew(sp){if(!fTitle(sp))return '';const T=FTITLE[sp];if(sp==='outskirts'&&typeof eqRecalc==='function')eqRecalc();jr(`${FSPOT[sp].n}의 물고기를 다 만났다. 칭호 「${T[0]}」 — ${T[1]}`);let h=`<div class="card"><b>칭호 「${T[0]}」</b><p class="m">${FSPOT[sp].n}의 물고기를 다 만났다. ${T[1]}</p></div>`;if(fAll()){jr('물고기 서른을 다 만났다. 칭호 「물길을 아는 자」 — 낚시 판정 10% 넓어짐.');h+='<div class="card"><b>칭호 「물길을 아는 자」</b><p class="m">도감 서른 칸이 다 찼다. 낚시 판정이 10% 넓어진다.</p></div>'}return h}
 /* 수동 낚시 화면 */
 let FG=null;
 function fishEl(){let o=document.getElementById('fov');if(!o){o=document.createElement('div');o.id='fov';o.className='ovl';o.style.zIndex=36;document.body.appendChild(o)}return o}
