@@ -447,7 +447,7 @@ body:has(#bt.on) #devb{display:none}
    ============================================================ */
 const $=s=>document.querySelector(s),now=()=>performance.now(),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K='kalsel2',VER='v143';
+const K='kalsel2',VER='v144';
 // 테스트: 내 컴퓨터에서 연 파일(file://)에 ?test를 붙였을 때만. 배포 사이트에서는 켜지지 않는다.
 const TEST=location.protocol==='file:'&&/[?&]test\b/.test(location.search);
 // 개발자 모드: claude.ai에서 게임 주인이 열 때(caps에서 켬), 또는 내 컴퓨터(file:·localhost)에서 #dev·?dev로 열 때만. 배포 사이트에서는 켜지지 않는다.
@@ -866,7 +866,7 @@ const BOOK=[
 /* 메인 단계 [제목, 실마리, 끝났나, 실마리의 출처, 막]. 실마리는 누군가의 말·문서·사건으로 이어진다 */
 function a2Clues(s){const q=s.a2s||{},L=[];
   L.push((q.camp||0)>=2?'◆ 천막촌 — 맨발들은 교단 구역 배수로 옆 녹슨 문 아래로 아이들을 데려간다.':(q.camp||0)===1?'◇ 천막촌 — 투리가 명단을 변두리 장로 오르마에게 보이라고 했다.':'◇ 징수 명단 — 이름 절반이 변두리 천막촌 아이들이다.');
-  L.push(a2Done(s,'conf')?'◆ 고해소 — 병마다 「돌아오는 이를 위하여」. 불의 목자와 차를 마셨다.':(q.conf||0)>=1?'◇ 고해소 — 흰 옷 사제가 교단 구역 대성당 회랑에서 차를 청한다.':'◇ 불꽃 봉인 — 교단 구역 고해소의 봉인이다.');
+  L.push(a2Done(s,'conf')?'◆ 고해소 — 병마다 「돌아오는 이를 위하여」. 불의 목자와 차를 마셨다.':(q.conf||0)>=1?'◇ 고해소 — 흰 옷 사제가 고해소 옆 회랑으로 차를 청한다.':'◇ 불꽃 봉인 — 교단 구역 고해소의 봉인이다.');
   L.push((q.bar||0)>=1?'◆ 숙소 — 운반 일지의 마지막 줄은 늘 「지하. 형제단 인계.」':'◇ 회색 돌담 도장 — 병을 실어 간 마차는 교단 구역 정화자 숙소에서 나온다.');
   return `장부의 표식 셋을 쫓는다. (${a2N(s)}/3)<br>`+L.join('<br>')}
 const MS=[
@@ -2045,7 +2045,7 @@ const SX={
 
  /* 구하기 — 서리이끼 */
  moss:{t:'서리이끼',k:'get',j0:'천막촌 약초상 마르타가 열병에 쓸 서리이끼를 부탁했다. 교단 묘지 북쪽 비석에 자란다고 한다.',
-  hook:{arr:'outskirts',when:s=>!!s.acad},
+  hook:{arr:'outskirts',when:s=>!!s.acad&&!!s.outs},
   open:()=>ev('천막촌의 열병','<p>천막 하나에서 기침 소리가 이어지더니 앞치마에 풀물이 든 여자가 뛰어나온다.</p><p>마르타 — “거기 당신. 다리 성해 보이네. 부탁 하나만 하자.”</p><p>마르타 — “애들이 열이 안 내려. 서리이끼가 있으면 달일 수 있어. 교단 묘지 북쪽 오래된 비석에만 자라. 나는 묘지에 못 들어가. 천막 사람이라고 쫓겨나거든.”</p>'+pline({kirien:'여기 애들 다 아는 애들이야. 가자.',oswin:'묘지 이끼라. 학술원 약학 교재에 있던 이름입니다.',ibre:'제가 비석을 들어 드릴 수 있습니다.',kasimir:'묘지라면 제가 길을 압니다. 이백 년 동안 자주 왔습니다.',barg:'…애들이 아프다고. 가자.',eno:'이끼는 죽은 사람 이름을 먹고 자라요. 그래서 차가워.'}),
    [['이끼를 구해 오겠다',()=>sxStart('moss')],['지금은 어렵다',()=>sxNo('moss')]]),
   steps:[
@@ -2227,7 +2227,7 @@ IT.roll=['무색 징수 명단','검사실 장부에서 떼어 낸 명단. 끝�
 /* 곁가지와 부탁 — 구역마다 */
 Object.assign(SX,{
  tag:{t:'유리관의 이름표',k:'inv',j0:'학술원 강의동 뒤뜰에서 깨진 유리관 이름표 하나를 주웠다. 이름 대신 날짜만 적혀 있다.',
-  hook:{x:'academy',p:.35,when:s=>s.mg},
+  hook:{x:'academy',p:.35,when:s=>s.mg&&!!s.outs},
   open:()=>ev('깨진 이름표','<p>뒤뜰 잡초 사이에 유리관에 붙어 있던 놋쇠 이름표가 떨어져 있다. 이름 칸은 긁혀 있고 날짜만 남았다. 겨울이 끝난 해.</p>',[['주인을 찾아본다',()=>sxStart('tag')],['내려놓는다',()=>sxNo('tag')]]),
   steps:[
    {n:'보존실의 장부',d:'보존실에 유리관 목록이 있을지 모른다.',at:'pres',b:['유리관 목록','먼지 쌓인 장부 더미'],run:()=>ev('유리관 목록','<p>같은 날짜를 찾자 한 줄이 나온다. “표본. 이름 없음. 겨울 노래를 부름. 변두리 노래하는 바람 부족 출신.”</p>',[['변두리로',()=>sxNext('tag')]])},
@@ -2298,6 +2298,8 @@ function grantBase(){if(S.base)return;SCENE.manorW();save()}
 function grantPit(){if(S.pit)return;SCENE.pitJoin(1);save()}
 // 저장 이전: 구조를 바꾸면 여기서 옛 저장을 고친다(1편 원칙)
 function migrate(){a3Fix(); // v143
+  if(S&&S.rq&&typeof S.rq==='object'){S.rqo=Object.assign(S.rqo||{},S.rq);S.rq=0} // v144: 공방 부탁(S.rqo)과 잊은 사람(S.rq)이 같은 키를 쓰던 것
+  if(S&&S.bm&&typeof S.bm==='object'){S.bAns=Object.assign(S.bAns||{},S.bm);S.bm=(S.spl||[]).includes('windward')?1:undefined} // v144: 베렌의 병 대답(S.bAns)과 브리타(S.bm)가 같은 키를 쓰던 것
   if(S&&S.h2&&!S.h2s){const h=S.h2;S.h2s=h>=6?{ledger:2,bell:2,bare:1}:{ledger:h>=3?2:h>=2?1:0,bell:h>=4?2:(S.idM?1:0),bare:h>=5?1:0};if(h<6)S.h2=Math.min(5,1+S.h2s.ledger+Math.max(0,S.h2s.bell-1)+S.h2s.bare)} // v127 길 셋
 if(S&&S.a2&&!S.a2s){const a=S.a2;S.a2s=a>=6?{camp:2,conf:1,bar:1}:{camp:a>=3?2:a>=2?1:0,conf:a>=4?1:0,bar:a>=5?1:0}} // v127 실마리 셋
 if(S&&S.romO&&!S.romX&&S.v075!==1){S.romX={};Object.keys(S.romO).forEach(id=>{if(S.rom!==id&&(S.romNo||{})[id]==null&&S.romAsk!==id&&S.romBk!==id)S.romX[id]=1})}if(S)S.v075=1;if(S&&S.v079!==1){const A=S.asked||{};[5,4,3].forEach(i=>{if(A['kasimir:'+i]){A['kasimir:'+(i+2)]=1;delete A['kasimir:'+i]}});S.v079=1}
@@ -2688,7 +2690,7 @@ function placeView(){
   if(typeof rtActs==='function')acts.push(...rtActs(busy));
   if(typeof xtActs==='function')acts.push(...xtActs(busy));
   if(typeof mktActs==='function')acts.push(...mktActs(busy));
-  if(S.loc==='church'&&typeof haldNext==='function'&&haldNext())acts.push(B('hald','대성당 회랑',{sub:'✦ 흰 옷 사제가 손짓한다',dis:busy}));
+  if(typeof haldNext==='function'&&haldNext()){const h1=haldNext()===1;if(S.loc===(h1?'confess':'church'))acts.push(B('hald',h1?'흰 옷 사제의 초대':'대성당 회랑',{sub:h1?'✦ 칸막이 옆에서 사제가 회랑으로 차를 청한다':'✦ 흰 옷 사제가 손짓한다',dis:busy}))} // v144: 회랑 ①은 고해소에서(실마리 셋의 고해소 줄기)
   if(S.loc==='base'&&typeof duoNext==='function'&&duoNext())(AG?AG.comp:acts).push(B('duo',AG?'거실의 말소리':'거실에서 말소리가 들린다',{sub:'✦ 동료들이 무언가 이야기하고 있다',dis:busy}));
   if(S.loc==='sanat'&&!S.kq)acts.push(B('kq1','하얀 요양소',{sub:kirSub('창마다 쇠창살을 단 건물'),dis:busy||!kir}));
   if(S.loc==='sanat'&&S.kq===1)acts.push(B('kq2','밤의 요양소',{sub:kirSub('회색 마차가 드나드는 뒷문'),dis:busy||!kir}));
@@ -2763,7 +2765,7 @@ const MTQ=[
 const GOAL={'가스등 거리를 순찰한다':['street',['patrol']],'칼을 든 도둑':['street',['patrol']],'꺼지지 않는 등불을 든 사람':['street',['patrol']],'여우 머리의 여자':['street',['kirAgain']],
  '대성당 문서고':['church',['archive','oswAgain']],'부두의 내기 결투장':['docks',['ibreM','ibreAgain']],'쉴 곳':[s=>s.comps.length>=2?'inn':null,['rumor']],'노래를 들은 사람':['street',['brita']],
  '오르빌 가문의 무덤':['grave',['tomb']],'납골당의 남자':['grave',['kasM','kasAgain']],'노래하는 저택':['base',['manorIn']],'하수구의 아이':['docks',['explore']],'물길 아이':['docks',['enoM','enoAgain']],'회색 마차의 늑대':['docks',['bargM','bargAgain']],
- '등불을 든 사람의 딸':['street',['eda']],'언덕 위 유리 지붕':['academy',[]],'깨진 돔의 강의실':['dome',['aw1']],'보존실의 약':[s=>s.comps.includes('oswin')?'pres':'church',['oq1','oswAgain']],'되살아난 이름':['base',['oq2']],'3번 방직소':['mill',['oq3']],'공급 검사실':['insp',['a2a']],'실마리 셋':[s=>{const q=s.a2s||{};return !q.camp?'outskirts':q.camp===1?'elder':!q.conf?'confess':!a2Done(s,'conf')?'church':!q.bar?'barracks':'chapel'},['a2b','a2c','a2d','hald','a2e']],'지하 예배실':['chapel',['a2f']],'금서고':['vault',['oq4','vaultS']],'언덕길의 정화자들':['academy',['revOut']],
+ '등불을 든 사람의 딸':['street',['eda']],'언덕 위 유리 지붕':['academy',[]],'깨진 돔의 강의실':['dome',['aw1']],'보존실의 약':[s=>s.comps.includes('oswin')?'pres':'church',['oq1','oswAgain']],'되살아난 이름':['base',['oq2']],'3번 방직소':['mill',['oq3']],'공급 검사실':['insp',['a2a']],'실마리 셋':[s=>{const q=s.a2s||{};return !q.camp?'outskirts':q.camp===1?'elder':!q.conf?'confess':!a2Done(s,'conf')?'confess':!q.bar?'barracks':'chapel'},['a2b','a2c','a2d','hald','a2e']],'지하 예배실':['chapel',['a2f']],'금서고':['vault',['oq4','vaultS']],'언덕길의 정화자들':['academy',['revOut']],
 '바뀐 공고':['street',['br1']],'재가 내려앉은 뒤':[s=>{const r=brNext();return r[0]?r[0][0]:null},['br2','br3','br4']],'빈 의자의 밤':['base',['br5']]};
 /* v110 동료 퀘스트 갈림길(사용자): 키리엔·오스윈·카시미르는 단계 뒤에 갈래 단계 하나, 바르그·이브레·에노는 한 단계를 두 갈래로 푼다. 이미 그 자리를 지난 저장은 갈래 단계를 건너뛴다(S.qbm) */
 const QB={kirien:{k:'kqB',d:'kqBd',L:{deal:['오델의 심부름','기억 전당포 오델이 찾아가지 않은 병 셋을 돌려주면 장부 한 장을 보여 준다고 했다. 키리엔과 함께 가자.'],raid:['밤의 창고','기억 전당포 창고에 숨어들어 미라의 병을 찾는다. 키리엔과 함께 가자.']}},
@@ -3265,17 +3267,17 @@ const CRAFT_CMD={
   lines.push(kv.length?kv.map(k=>{const R0=RCP[k];return `<div class="ms"><b>${R0.n}</b> <span class="m">${fmt(R0.d*SEC())}</span><div class="m">${matTxt(R0.m)}</div><div class="m">${R0.e}</div></div>`}).join(''):`<p class="empty">${kn.length?'지금 만들 것이 없다':'아직 배운 것이 없다'}</p>`);
   const lr=Object.keys(RCP).filter(k=>!L[k]&&(RCP[k].how==='c'||RCP[k].how==='q'));
   const lt=Object.keys(RCP).filter(k=>!L[k]&&RCP[k].how==='t');if(lt.length)lines.push('<h3>우두머리 전리품이 있으면 만들 수 있는 것</h3>'+lt.map(k=>`<div class="ms"><b>${RCP[k].n}</b> <span class="m">${itName(RCP[k].need)} — ${MSRC[RCP[k].need]||''}</span><div class="m">${RCP[k].e}</div></div>`).join(''));
-  if(lr.length)lines.push('<h3>오틸리에에게 배울 수 있는 것</h3>'+lr.map(k=>{const R0=RCP[k];return `<div class="ms"><b>${R0.n}</b> <span class="m">${R0.how==='c'?`동전 ${px(R0.coin)}`:'부탁을 들어주면'}</span><div class="m">${R0.e}</div>${R0.how==='q'&&(S.rq||{})[k]?`<div class="m">오틸리에의 부탁 — ${matTxt(R0.q)}</div>`:''}</div>`}).join(''));
+  if(lr.length)lines.push('<h3>오틸리에에게 배울 수 있는 것</h3>'+lr.map(k=>{const R0=RCP[k];return `<div class="ms"><b>${R0.n}</b> <span class="m">${R0.how==='c'?`동전 ${px(R0.coin)}`:'부탁을 들어주면'}</span><div class="m">${R0.e}</div>${R0.how==='q'&&(S.rqo||{})[k]?`<div class="m">오틸리에의 부탁 — ${matTxt(R0.q)}</div>`:''}</div>`}).join(''));
   const nx=smChNext();
   const b=[];if(!cr)kn.filter(k=>!rcpDone(k)).forEach(k=>b.push([`${RCP[k].n} 만들기${rcpHave(k)?'':' (재료가 모자라다)'}`,()=>CMD.craftgo(k)]));
-  lr.forEach(k=>{const R0=RCP[k];if(R0.how==='c')b.push([`${R0.n} 배우기 (동전 ${px(R0.coin)})`,()=>CMD.rlearn(k)]);else if(!(S.rq||{})[k])b.push([`${R0.n}에 대해 묻는다`,()=>CMD.rask(k)]);else b.push([`부탁한 것을 건넨다 — ${R0.n}`,()=>CMD.rgive(k)])});
+  lr.forEach(k=>{const R0=RCP[k];if(R0.how==='c')b.push([`${R0.n} 배우기 (동전 ${px(R0.coin)})`,()=>CMD.rlearn(k)]);else if(!(S.rqo||{})[k])b.push([`${R0.n}에 대해 묻는다`,()=>CMD.rask(k)]);else b.push([`부탁한 것을 건넨다 — ${R0.n}`,()=>CMD.rgive(k)])});
   b.push([`오틸리에와 이야기한다${nx?' ✦':''}`,()=>CMD.ntalk('otil')],['공방을 나선다',null]);
   ev('공방',`<p class="m">${cr?'화덕에 불이 들어 있다.':'화덕이 식어 있다.'} 가진 재료 — ${MATS.filter(m=>S.inv[m]>0).map(m=>`${itName(m)} ${S.inv[m]}`).join(' · ')||'없다'}</p>`+lines.join(''),b,1)},
  rlearn:k=>{const R0=RCP[k];if(!R0||R0.how!=='c'||(S.rcpL||{})[k])return;if(S.coin<px(R0.coin)){ev('공방','<p>동전이 모자라다.</p>',[['돌아간다',()=>CMD.shop()]],1);return}
   S.coin-=px(R0.coin);S.rcpL[k]=1;log(`오틸리에에게 「${R0.n}」을(를) 배웠다.`);
   ev('공방',`<p>오틸리에가 화덕 앞에서 손을 한 번 움직여 보인다. 두 번은 보여 주지 않는다.</p><p>오틸리에 — “${{band:'천은 결대로 찢으시오. 거꾸로 찢으면 상처에 실밥이 남소.',salve:'들풀은 짓이기지 말고 칼등으로 누르시오. 기름이 끓기 전에 넣어야 하오.',candle:'심지는 한가운데. 한쪽으로 쏠리면 초가 우오.'}[k]}”</p><p class="m">「${R0.n}」을(를) 배웠다.</p>`,[['공방으로 돌아간다',()=>CMD.shop()]],1);save()},
- rask:k=>{const R0=RCP[k];if(!R0||R0.how!=='q')return;S.rq=S.rq||{};S.rq[k]=1;save();ev('공방',`<p>오틸리에 — “${R0.qt}”</p><p class="m">오틸리에의 부탁 — ${matTxt(R0.q)}</p>`,[['공방으로 돌아간다',()=>CMD.shop()]],1)},
- rgive:k=>{const R0=RCP[k];if(!R0||!(S.rq||{})[k]||S.rcpL[k])return;if(!Object.entries(R0.q).every(([m,n])=>(S.inv[m]||0)>=n)){ev('공방',`<p>아직 모자라다.</p><p class="m">${matTxt(R0.q)}</p>`,[['공방으로 돌아간다',()=>CMD.shop()]],1);return}
+ rask:k=>{const R0=RCP[k];if(!R0||R0.how!=='q')return;S.rqo=S.rqo||{};S.rqo[k]=1;save();ev('공방',`<p>오틸리에 — “${R0.qt}”</p><p class="m">오틸리에의 부탁 — ${matTxt(R0.q)}</p>`,[['공방으로 돌아간다',()=>CMD.shop()]],1)},
+ rgive:k=>{const R0=RCP[k];if(!R0||!(S.rqo||{})[k]||S.rcpL[k])return;if(!Object.entries(R0.q).every(([m,n])=>(S.inv[m]||0)>=n)){ev('공방',`<p>아직 모자라다.</p><p class="m">${matTxt(R0.q)}</p>`,[['공방으로 돌아간다',()=>CMD.shop()]],1);return}
   Object.entries(R0.q).forEach(([m,n])=>add(m,-n));S.rcpL[k]=1;log(`오틸리에의 부탁을 들어주고 「${R0.n}」을(를) 배웠다.`);
   const t=k==='coat'?'<p>오틸리에가 병마개를 따고 손가락을 담근 채 한참을 그대로 둔다.</p><p>오틸리에 — “…서른 해 동안 이 물로 쇠를 식혔소. 한 번도 식은 적이 없지. 이 물은 데워지는 게 아니오. 무언가가 계속 데우고 있는 거요.”</p><p>오틸리에 — “약속은 지키겠소. 가죽은 이렇게 펴는 거요.”</p>':'<p>오틸리에가 실타래를 하나씩 손바닥에 감아 본다.</p><p>오틸리에 — “좋은 실이오. 아이들 발은 금방 크니까 넉넉하게 지으시오. 작은 신발은 맨발보다 나쁘오.”</p>';
   ev('공방',t+`<p class="m">「${R0.n}」을(를) 배웠다.</p>`,[['공방으로 돌아간다',()=>CMD.shop()]],1);save()},
@@ -4975,7 +4977,7 @@ function R4EP(k){const o=S.r4o||[],f=o[0],L=[];
     if(S.shc==='keep'&&S.shHn)L.push('할데온은 그 뒤로 누가 제 이름을 부르면 대답하기 전에 한 박자 쉰다. 축일 광장에서 수천 번 불렸던 날을 세는 것 같다.');else if(S.shc==='keep'&&S.shFq)L.push('축일 광장에서는 이제 종이를 불에 던지지 않는다. 이름은 소리로만 바친다. 할데온은 그 소리를 발코니에서 끝까지 듣는다.');else if(S.shc!=='keep'&&S.shc!=='turn'&&S.shFq)L.push('하늘의 불 아래서도 축일이면 누군가 종이를 태우기 전에 이름을 한 번 소리 내어 부른다. 할데온은 그 소리가 나는 쪽을 끝내 꾸짖지 않는다.');
     if(S.shAk)L.push('표본실에서 나온 칼라쉬 후예 셋은 같은 방에서 산다. 셋의 비늘이 같은 박자로 번쩍인다.');else if(S.shAn)L.push('그해 겨울 멈춘 노의 거리는 끝내 다시 켜지지 않았다. 그 골목 사람들은 등 대신 서로의 문을 두드린다.');else if(S.shA)L.push('표본실 유리관 둘은 비어 있다. 셋째 유리관 앞에는 누가 두고 가는지 모를 빵이 놓인다.');
     if(f==='alley')L.push('꺼진 골목에서 살아난 아이는 해마다 그 밤 그 골목 등 아래에 촛불 하나를 둔다.');else if(f==='walk')L.push('흰 옷 둘이 나란히 걷던 첫 거리 사람들은 그날 이야기를 오래 한다.');else if(f==='ulrik')L.push('맨발들은 울릭이 끌려가던 날을 그해 겨울의 첫날로 센다.');
-    const n=Object.values(S.bm||{}).filter(v=>v===2).length;if(n>=4)L.push(`병 속의 기억은 바뀌지 않았다. 다만 그때와 다르게 대답한 밤이 ${['','하나','둘','셋','넷','다섯','여섯','일곱'][n]}이었다.`)}
+    const n=Object.values(S.bAns||{}).filter(v=>v===2).length;if(n>=4)L.push(`병 속의 기억은 바뀌지 않았다. 다만 그때와 다르게 대답한 밤이 ${['','하나','둘','셋','넷','다섯','여섯','일곱'][n]}이었다.`)}
   if(/^ret/.test(k)){
     if(S.rtR)L.push('표본실에서 이름을 받은 마르와 솔과 겨울은 천막촌에서 그 이름으로 산다.');
     if(f==='raid')L.push('맨발들은 표본실을 연 날을 돌아오는 이의 첫 기적으로 센다.');else if(f==='tent')L.push('울릭의 천막에는 그 뒤로 끈이 반듯하게 걸려 있다.');else if(f==='lesson')L.push('불 속에서 처음 배운 말은 끝내 혀끝을 떠나지 않았다.');
@@ -5143,7 +5145,7 @@ Object.assign(SCENE,{
 Object.assign(CMD,{shwalk:()=>{if(!S.act&&shOpen().includes('walk')&&HWALK[S.loc]&&!(S.shWkL||[]).includes(S.loc)){r4Mark('walk');SCENE.shwalk()}},shx:a=>{if(!S.act)SCENE.shx(a)}});
 Object.defineProperty(ACTS,4,{get(){return '4막 · '+({shep:'흰 천의 안쪽',ret:'빈 이마',ext:'찬 밤'}[S&&S.route]||'갈래')},enumerable:true});
 
-/* ===== v097 목자의 길 보강 (설계: 「목자의 길 보강 설계」) — 베렌의 병 일곱(S.bd 마신 수, S.bm[n] 1 그때의 대답 · 2 지금의 대답) · 멈춘 마차(shCt) · 할데온의 선물(shGf 1 받음 · 2 돌려보냄) · 꺼진 등의 골목(shAl) · 기다린 방(shRm, 편지 shLt) · 흰 옷을 벗어(shRw 1 벗음 · 2 안 벗음) · 불 앞의 고백 → 셋째 고름 keep → 엔딩 「둘째 의자」 ===== */
+/* ===== v097 목자의 길 보강 (설계: 「목자의 길 보강 설계」) — 베렌의 병 일곱(S.bd 마신 수, S.bAns[n] 1 그때의 대답 · 2 지금의 대답) · 멈춘 마차(shCt) · 할데온의 선물(shGf 1 받음 · 2 돌려보냄) · 꺼진 등의 골목(shAl) · 기다린 방(shRm, 편지 shLt) · 흰 옷을 벗어(shRw 1 벗음 · 2 안 벗음) · 불 앞의 고백 → 셋째 고름 keep → 엔딩 「둘째 의자」 ===== */
 const BOTTLE=[
  {t:'첫 불',pre:['*할데온이 소매에서 작은 병을 꺼낸다. 흰 끈 일곱 매듭이 아니라 낡은 실 한 가닥으로 묶였다.','그대가 떠나기 전 제게 맡긴 것이 일곱 있습니다. 불에 넣지 않았습니다. 백 번이 넘는 겨울 동안 한 번도.','하나씩 돌려드리겠습니다. 걸음마다 하나씩. 한꺼번에 드리면 그대가 다시 사라질 것 같아서요.'],
   S:[['눈이 성벽보다 높이 쌓인 겨울이다.','숨을 쉴 때마다 콧속이 얼어붙는다. 성벽 안 광장에 사람들이 한 덩어리로 모여 있다.','가운데에 불이 없다. 어젯밤 마지막 장작이 탔다.'],
@@ -5214,11 +5216,11 @@ const BOTTLE=[
   jr:'베렌의 병 — 떠나던 밤. 마력을 사람들 기억에 묻으려고 나를 나눴다. 사람만 한 조각이 남의 생을 빌려 문을 나섰다. 그 조각은 생을 갈아입으며 걸어왔고 지금의 나는 그 마지막 생이다. 큰 쪽은 옛 불 속에 남아 온전해지기를 기다린다. 할데온은 기다리겠다고 했다.'}];
 const bAvail=(s=S)=>[s.shW,s.shC,(s.shWk||0)>=3,(s.sh||0)>=3,s.shAl,s.shR,s.shRm].filter(Boolean).length;
 const bDue=(s=S)=>s.route==='shep'&&(s.sh||0)<4&&s.hg===1&&bAvail(s)>(s.bd||0);
-const bNow=()=>(Object.values(S.bm||{}).filter(v=>v===2).length);
+const bNow=()=>(Object.values(S.bAns||{}).filter(v=>v===2).length);
 const keepOK=()=>(S.bd||0)>=7&&(S.hald||0)>=3;
 function bottleDex(){const n=S.bd||0;if(S.route!=='shep'||!n)return '';
   const[bo,bhd]=sfh('bdex','베렌의 병',` <span class="m">${n}/7</span>`);if(!bo)return `<div class="card">${bhd}</div>`;
-  return `<div class="card">${bhd}`+BOTTLE.slice(0,n).map((b,i)=>`<details class="ms"><summary><b>${['①','②','③','④','⑤','⑥','⑦'][i]} ${b.t}</b> <span class="m">${(S.bm||{})[i+1]===2?'지금의 나로 대답하려 했다':'그때의 나로 대답했다'}</span></summary><div class="m">${b.jr.replace(/^베렌의 병 — [^.]*\. /,'')}</div></details>`).join('')+(n<7?`<p class="m">할데온이 아직 ${7-n}병을 지니고 있다.</p>`:'')+'</div>'}
+  return `<div class="card">${bhd}`+BOTTLE.slice(0,n).map((b,i)=>`<details class="ms"><summary><b>${['①','②','③','④','⑤','⑥','⑦'][i]} ${b.t}</b> <span class="m">${(S.bAns||{})[i+1]===2?'지금의 나로 대답하려 했다':'그때의 나로 대답했다'}</span></summary><div class="m">${b.jr.replace(/^베렌의 병 — [^.]*\. /,'')}</div></details>`).join('')+(n<7?`<p class="m">할데온이 아직 ${7-n}병을 지니고 있다.</p>`:'')+'</div>'}
 const hl2=L=>L.map(x=>x[0]==='*'?`<p class="m">${x.slice(1)}</p>`:`<p>${x}</p>`).join('');
 const SHCART={kirien:'저 마차에 실려 갔었어. 냄새가 아직 그대로야. …멈춘다니까 다리가 풀리네.',oswin:'저 바퀴 소리를 꿈에서 아직 듣습니다. 오늘부터는 안 듣게 될지도 모르겠군요.',barg:'…저 자루 속에 내가 있었다. 끈을 묶는 놈이 이번엔 그쪽이군.',kasimir:'제가 실렸던 마차군요. 고마운 일입니다. 고마워해야 한다는 게 불쾌할 뿐.',ibre:'저 마차에서 셈 하나를 잃었습니다. 멈춘다면 셈 하나가 맞습니다.',eno:'저 안에서 추웠어요. 이제 아무도 안 추웠으면 좋겠어요.'};
 const SHGIFT={kirien:()=>'키리엔에게는 놋쇠 패 하나. 「교단 출입 금지 해제 — 변두리 점술 천막」.|그대 어머니를 쫓아낸 것은 제 사제들이었습니다. 그 천막에 다시 불을 켜도 됩니다.',
@@ -5250,7 +5252,7 @@ Object.assign(SCENE,{
  shbot:()=>{const n=(S.bd||0)+1,b=BOTTLE[n-1];if(!b)return;
   ev(`베렌의 병 — ${b.t}`,hln(b.pre),[['병을 마신다',()=>cine(b.S.map((L,i)=>({h:i?'':`${['①','②','③','④','⑤','⑥','⑦'][n-1]} ${b.t}`,L})),()=>SCENE.shbotQ(n),'그 순간으로',{sepia:1})]],1)},
  shbotQ:n=>{const b=BOTTLE[n-1];document.body.classList.add('mem');ev(`베렌의 병 — ${b.t}`,`<p class="m">${b.q}</p>`,[[b.a[0],()=>SCENE.shbotE(n,1)],[b.a[1],()=>SCENE.shbotE(n,2)]])},
- shbotE:(n,k)=>{const b=BOTTLE[n-1];document.body.classList.remove('mem');S.bd=n;(S.bm=S.bm||{})[n]=k;jr(b.jr);save();
+ shbotE:(n,k)=>{const b=BOTTLE[n-1];document.body.classList.remove('mem');S.bd=n;(S.bAns=S.bAns||{})[n]=k;jr(b.jr);save();
   ev(`베렌의 병 — ${b.t}`,hl2(k===1?b.th:b.nw)+'<p class="m">눈을 뜬다. 빈 병이 손 안에서 식어 간다. 할데온이 곁에 있다.</p>'+hln(k===1?b.p1:b.p2)+(S.idE&&typeof IDBOT!=='undefined'?hl2([IDBOT[n-1]].map(x=>x.replace(/ \*/,'|*')).join('|').split('|')):''),[['빈 병을 돌려준다',null]],1)},
  sx_cart:()=>{const id=S.rqId&&S.rqId!=='pit'&&S.comps.includes(S.rqId)&&!(S.left||{})[S.rqId]?S.rqId:null;
   ev('회색 마차 마구간','<p>부두 일곱 번 창고 옆 회색 마차 마구간. 검은 말들이 김을 뿜는다. 마부들이 자루를 싣다가 흰 옷을 보고 손을 멈춘다.</p><p class="m">할데온이 마구간 문 앞에 선다. 흰 끈을 꺼내 문고리에 감고 매듭을 하나씩 묶는다. 일곱.</p>'+hln(['그대 숨들을 데려가는 바퀴는 오늘로 멈춥니다.','덜어 내는 일은 고해소에서만 합니다. 스스로 걸어온 숨에게서만. 그대가 예전에 정한 대로.'])+(id?`<p>${cn(id)} — “${SHCART[id]}”</p>`:S.rqId==='pit'?'<p class="m">피트가 이 소식을 들으면 갈고리를 내던지고 울 것이다.</p>':'')+'<p class="m">마부 하나가 자루를 내려놓는다. 자루 속에서 누군가 기침을 한다. 할데온이 직접 자루 끈을 푼다.</p>',

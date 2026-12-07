@@ -29,8 +29,8 @@ with sync_playwright() as p:
     go(pg,'elder');pg.click('button[data-c=a2c]');assert '오르마' in pg.inner_text('#ov');choose(pg,'밖으로 나간다');assert E(pg,"window.__k2.G.foe")=='preacher';win(pg)
     pg.wait_for_selector('#ov.on h2:has-text("장로의 천막")',timeout=5000);t=pg.inner_text('#ov');assert '재의 형제단' in t and '등잔 불꽃' in t;okpop(pg)
     go(pg,'outskirts');go(pg,'street');go(pg,'church');go(pg,'confess');pg.click('button[data-c=a2d]');assert '돌아오는 이를 위하여' in pg.inner_text('#ov');choose(pg,'노인을 말린다');okpop(pg);assert E(pg,"window.__k2.S.cfs")=='stop'
-    t=pg.inner_text('.goalc');assert '실마리 셋' in t and '대성당 회랑에서 차를 청한다' in t and '(1/3)' in t,t
-    go(pg,'church');pg.click('button[data-c=hald]');choose(pg,'불은 있어야 해');choose(pg,'회랑을 나선다')
+    t=pg.inner_text('.goalc');assert '실마리 셋' in t and '고해소 옆 회랑으로 차를 청한다' in t and '(1/3)' in t,t
+    pg.click('button[data-c=hald]');choose(pg,'불은 있어야 해');choose(pg,'회랑을 나선다')
     go(pg,'barracks');pg.click('button[data-c=a2e]');assert '울릭 놈 자리' in pg.inner_text('#ov');choose(pg,'맞선다');assert E(pg,"window.__k2.G.foe")=='pilgrim';win(pg)
     pg.wait_for_selector('#ov.on h2:has-text("운반 일지")',timeout=5000);okpop(pg);assert E(pg,"window.__k2.S.vk")==1
     go(pg,'chapel');pg.click('button[data-c=a2f]');assert '돌아오셨다' in pg.inner_text('#ov');choose(pg,'제단 앞으로');assert E(pg,"window.__k2.G.foe")=='penitent';win(pg)

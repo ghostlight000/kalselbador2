@@ -20,13 +20,13 @@ with sync_playwright() as p:
     pg.click('button[data-c=start]');pg.click('#pv [data-pv=skip]');pg.click('#pv .eo');pg.click('#pv [data-pv=close]');pg.click('#ov.on button:has-text("막대를 쥔 노인을 따라간다")');pg.click('#ov.on button:has-text("막대 앞에 선다")');pg.wait_for_function('window.__k2.G.on');pg.evaluate("window.__k2.endBattle('tut')");pg.click('#ov.on .btn.pri')
     E(pg,"()=>{const K=window.__k2;K.S.night=3;K.S.mort=2;K.joinComp('kasimir');K.joinComp('ibre');K.S.party='kasimir';K.grantBase()}");okpop(pg)
     E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{pit:1,manor:1,mr:3,eda:1,acad:1,fac:1,mg:1,mgh:'hide',rev:1,revd:1,a2:6,h2:5,orx:{kasimir:1,ibre:1},mgt:{kasimir:1,ibre:1},rvt:{kasimir:1,ibre:1},loc:'base'});K.S.vis.academy=1;K.render()}")
-    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{archM:1,rev:0,revd:0,a2:2,h2:0,loc:'church',party:'kirien'});K.joinComp('kirien');K.S.party='kirien';K.render()}")
+    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{archM:1,rev:0,revd:0,a2:2,h2:0,loc:'confess',party:'kirien'});K.joinComp('kirien');K.S.party='kirien';K.render()}")
     assert pg.locator('button[data-c=hald]').count()==1
     pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '겨울 시대' in t and '키리엔' in t;oil=E(pg,"window.__k2.S.inv.oil||0")
     a0=E(pg,"window.__k2.S.aff.kirien");choose(pg,'불은 있어야 해');assert '기름 두 병' in pg.inner_text('#ov');choose(pg,'회랑을 나선다')
     s=E(pg,"window.__k2.S");assert s['hdq']==1 and s['hald']==1 and s['inv']['oil']==oil+2 and s['aff']['kirien']==a0-1
     assert pg.locator('button[data-c=hald]').count()==0
-    E(pg,"()=>{const K=window.__k2;K.S.a2=5;K.render()}");pg.click('button[data-c=hald]');assert '먼저 등을 돌렸습니다' in pg.inner_text('#ov');choose(pg,'그 벗이 누군데');choose(pg,'회랑을 나선다')
+    E(pg,"()=>{const K=window.__k2;K.S.a2=5;K.S.loc='church';K.render()}");pg.click('button[data-c=hald]');assert '먼저 등을 돌렸습니다' in pg.inner_text('#ov');choose(pg,'그 벗이 누군데');choose(pg,'회랑을 나선다')
     assert E(pg,"window.__k2.S.hdq")==2 and E(pg,"window.__k2.S.hald")==1
     assert pg.locator('button[data-c=hald]').count()==0
     E(pg,"()=>{const K=window.__k2;K.S.h2=1;K.render()}");pg.click('button[data-c=hald]');t=pg.inner_text('#ov');assert '아직 들어야 할 대답' in t;choose(pg,'고마워');choose(pg,'회랑을 나선다')

@@ -35,7 +35,7 @@ with sync_playwright() as p:
     choose(pg,'이불을 걷는다');okpop(pg);assert E(pg,"window.__k2.S.drm[3]")==1
     act(pg,'rest');okpop(pg);pg.wait_for_timeout(600);assert pg.locator('#ov.on').count()==0 or '선생님' not in pg.inner_text('#ov')
     # 옛 저장: 하그를 끝낸 기록(hq=3)에서도 회랑이 열린다
-    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{hq:3,hm:1,archM:1,eda:1,a2:2,h2:0,loc:'church'});delete K.S.hdq;K.S.jr=[{t:1,x:'하그에게 주문책을 돌려주었다.'}];K.save();K.load();K.render()}")
+    E(pg,"()=>{const K=window.__k2;Object.assign(K.S,{hq:3,hm:1,archM:1,eda:1,a2:2,h2:0,loc:'confess'});delete K.S.hdq;K.S.jr=[{t:1,x:'하그에게 주문책을 돌려주었다.'}];K.save();K.load();K.render()}")
     assert E(pg,"window.__k2.S.hdq")==0 and E(pg,"window.__k2.S.hq")==3
     assert pg.locator('.M button[data-c=hald]').count()==1
     print('dream ok',errs);assert not errs

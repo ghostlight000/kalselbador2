@@ -78,7 +78,7 @@ with sync_playwright() as p:
     assert E(pg,"window.__k2.S.shWk")==3
     pg.click('.M button[data-c=shbot]');choose(pg,'병을 마신다');pg.click('#pv [data-pv=skip]');pg.wait_for_timeout(100);pg.click('#pv [data-pv=close]');pg.wait_for_timeout(150)
     assert '숯을 쥔 채' in pg.inner_text('#ov');choose(pg,'입을 다문다');assert '입을 다물려 한다' in pg.inner_text('#ov') and '서른이 식었을' in pg.inner_text('#ov');choose(pg,'빈 병을')
-    assert E(pg,"window.__k2.S.bm")['3']==2
+    assert E(pg,"window.__k2.S.bAns")['3']==2
     go(pg,'silver','ibre');pg.click('button[data-c=sh2]');choose(pg,'아이 것은 빼 줘');assert '예전에도' in pg.inner_text('#ov');choose(pg,'홀을 나선다');drink(pg)
     go(pg,'base','ibre');pg.click('.M button[data-c=shx]');t=pg.inner_text('#ov');assert '놋쇠 패' in t and '3번 천막' in t,t;choose(pg,'받는다');choose(pg,'불을 끈다')
     go(pg,'church','ibre');pg.click('.M button[data-c=shx]');assert '다섯째입니다' in pg.inner_text('#ov');choose(pg,'창밖으로 쫓는다');chase(pg)

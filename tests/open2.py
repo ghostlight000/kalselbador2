@@ -44,7 +44,7 @@ with sync_playwright() as p:
     # 고해소 둘째 (경계 1: 장부를 먼저 덮는다)
     E(pg,"()=>{const K=window.__k2;K.S.loc='confess';K.render()}");pg.click('button[data-c=a2d]');t=pg.inner_text('#ov');assert '장부부터 덮는다' in t;choose(pg,'고해가 끝나기를 기다린다');okpop(pg)
     t=pg.inner_text('.goalc');assert '(1/3)' in t and '차를 청한다' in t,t
-    E(pg,"()=>{const K=window.__k2;K.S.loc='church';K.render()}");pg.click('button[data-c=hald]');choose(pg,'불은 있어야 해');choose(pg,'회랑을 나선다')
+    E(pg,"()=>{const K=window.__k2;K.S.loc='confess';K.render()}");pg.click('button[data-c=hald]');choose(pg,'불은 있어야 해');choose(pg,'회랑을 나선다')
     assert '(2/3)' in pg.inner_text('.goalc')
     assert E(pg,"window.__k2.PL.chapel.hide(window.__k2.S)")
     # 천막촌 셋째 (경계 2: 아이 하나가 이미 끌려갔다) · 오르마는 고해소를 다녀온 걸 안다
