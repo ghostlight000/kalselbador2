@@ -152,6 +152,8 @@ def main():
             key=g['t']+'|'+g['d']
             if key!=last:
                 note('goals',key);print('GOAL',len(LOG['goals']),key[:50],flush=True);last=key;same=0;miss=0
+                gc=E(pg,"typeof goalCheck==='function'?goalCheck():null")
+                if gc:note('stuck',{'goalcheck':gc});print('GOALCHECK',gc,flush=True)
                 if os.environ.get('SNAPDIR'):pathlib.Path(os.environ['SNAPDIR'],f"{len(LOG['goals']):03d}.json").write_text(E(pg,"JSON.stringify(S)"))
             else:same+=1
             if g['at'] and E(pg,"S.loc")!=g['at']:travel(pg,g['at']);continue
